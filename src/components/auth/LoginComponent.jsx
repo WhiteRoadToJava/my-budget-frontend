@@ -8,6 +8,7 @@ import { Link, useNavigate } from "react-router-dom";
 import LoadingSpinner from "../displays/LoadingSpinner.jsx";
 import { useAuth } from "../../contexts/AuthContext.jsx";
 import i18n from "../../configuration/i18n.js";
+import { minutesToWait } from "../../utils/auth/tooManyAttempts.js";
 
 export default function LoginComponent() {
   const [user, setUser] = useState({ username: "", password: "" });
@@ -46,7 +47,10 @@ export default function LoginComponent() {
     } catch (error) {
       const status = error.response?.status;
       const code = error.response?.data?.code;
-      if (status === 403 && code === "ACCOUNT_NOT_ACTIVATED") {
+      const wait = minutesToWait(error);
+      if (wait !== null) {
+        setErrorMessage(i18n.t("login.tooManyAttempts", { count: wait }));
+      } else if (status === 403 && code === "ACCOUNT_NOT_ACTIVATED") {
         setNeedsActivation(true);
         setErrorMessage(i18n.t("activation.notActivated"));
       } else if (status === 401) {
@@ -54,6 +58,7 @@ export default function LoginComponent() {
       } else {
         setErrorMessage(i18n.t("login.genericError"));
       }
+      
     } finally {
       setIsLoading(false);
     }

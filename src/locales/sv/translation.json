@@ -97,7 +97,8 @@
     "noAccount": "Har du inget konto?",
     "registerLink": "Registrera dig",
     "invalidCredentials": "Fel användarnamn eller lösenord",
-    "genericError": "Något gick fel. Försök igen."
+    "genericError": "Något gick fel. Försök igen.",
+    "tooManyAttempts": "För många försök. Försök igen om {{count}} min."
   },
   "register": {
     "header": "Skapa ditt konto",
@@ -810,7 +811,7 @@
       "resend": "Skicka inbjudan igen",
       "resent": "En ny inbjudan har skickats."
     },
-        "currencies": {
+    "currencies": {
       "title": "Valutor",
       "hint": "Valutorna som användarna kan välja. En valuta tas aldrig bort: stäng av den så fungerar kontona som använder den som vanligt.",
       "list": "Appens valutor",

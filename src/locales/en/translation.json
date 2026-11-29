@@ -97,7 +97,8 @@
     "noAccount": "Don't have an account?",
     "registerLink": "Sign up",
     "invalidCredentials": "Incorrect username or password",
-    "genericError": "Something went wrong. Please try again."
+    "genericError": "Something went wrong. Please try again.",
+    "tooManyAttempts": "Too many tries. Try again in {{count}} min."
   },
   "register": {
     "header": "Create your account",
@@ -826,7 +827,7 @@
       "resend": "Send the invitation again",
       "resent": "A new invitation was sent."
     },
-        "currencies": {
+    "currencies": {
       "title": "Currencies",
       "hint": "The currencies users can choose. A currency is never deleted: switch it off and the accounts that use it keep working.",
       "list": "The app's currencies",
