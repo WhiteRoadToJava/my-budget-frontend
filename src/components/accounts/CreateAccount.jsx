@@ -14,6 +14,7 @@ import i18n from "../../configuration/i18n";
 import { useBaseCurrency } from "../../hooks/usePreferences";
 import CurrencyLabel from "../currencies/CurrencyLabel";
 import { useCurrencies } from "../../hooks/useCurrencies";
+import { quotaMessage } from "../../utils/quota";
 
 // The form lives in its own component and is rendered only while open,
 // so every opening starts empty without resetting state by hand.
@@ -33,7 +34,8 @@ const CreateAccountForm = ({ onClose }) => {
       queryClient.invalidateQueries({ queryKey: ["accounts"] });
       onClose();
     },
-    onError: (err) => setError(i18n.t(accountErrorKey(err))),
+    onError: (err) => setError(quotaMessage(err) ?? i18n.t(accountErrorKey(err))),
+    
   });
 
   const set = (name, value) => {

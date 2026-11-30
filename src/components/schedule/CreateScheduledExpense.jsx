@@ -11,6 +11,7 @@ import { addSchedule } from "../../api/scheduleService";
 import Datepicker from "../inputs/Datepicker";
 import i18n from "../../configuration/i18n";
 import { useDefaultAccount } from "../../hooks/usePreferences";
+import { quotaMessage } from "../../utils/quota";
 
 const interval = ["DAILY", "WEEKLY", "MONTHLY", "YEARLY"];
 
@@ -34,20 +35,19 @@ const CreateScheduledExpense = ({
   const [error, setError] = useState({ hasError: false, message: "" });
   const queryClient = useQueryClient();
 
-  const mutation = useMutation({
+    const mutation = useMutation({
     mutationFn: addSchedule,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["schedules"] });
       cleanData();
     },
-    onError: () => {
+    onError: (err) => {
       setError({
         hasError: true,
-        message: i18n.t("messages.errorCreateExpense"),
+        message: quotaMessage(err) ?? i18n.t("messages.errorCreateExpense"),
       });
     },
   });
-
   // Fix 1: accountsList declared BEFORE it is used
   const accountsList = accounts?.accounts || [];
   // no account chosen yet: the user's default account

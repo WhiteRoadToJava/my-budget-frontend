@@ -189,6 +189,13 @@
     "noSchedules": "Inga scheman än.",
     "errorSameAccountTransfer": "Från- och tillkonto måste vara olika."
   },
+  "quota": {
+  "accounts": "Du har nått gränsen på {{count}} konton.",
+  "categories": "Du har nått gränsen på {{count}} kategorier.",
+  "schedules": "Du har nått gränsen på {{count}} schemalagda transaktioner.",
+  "debts": "Du har nått gränsen på {{count}} skulder.",
+  "other": "Du har nått gränsen på {{count}}."
+},
   "userDashboard": {
     "title": "konton"
   },
