@@ -4,6 +4,7 @@ import FileCode from "../../components/icons/file_code/FolderCode";
 import SettingsIcon from "../../components/sidebar/icons/SettingsIcon";
 import Database from "../../components/icons/file_code/Database";
 import i18n from "../../configuration/i18n.js";
+import SupportIcon from "../../components/sidebar/icons/SupportIcon";
 
 // The user's menu: the six daily pages on top, settings and support at the bottom.
 // `also`: other pages that light up the same item (the calendar is a view of the
@@ -28,5 +29,5 @@ export const getUserMenuItems = () => [
     also: ["/user/categories", "/user/exchange-rates", "/user/subscription"],
     place: "bottom",
   },
-  { label: i18n.t("menu.support"), icon: <SettingsIcon />, link: "/user/support", place: "bottom" },
+    { label: i18n.t("menu.support"), icon: <SupportIcon />, link: "/user/support", place: "bottom" },
 ];
