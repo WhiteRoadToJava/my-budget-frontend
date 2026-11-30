@@ -5,6 +5,7 @@ import { closeProject, deleteProject, getProject, reopenProject } from "../../..
 import { getAccounts, getUserAllTransactions } from "../../../api/accountService";
 import ProjectFormModal from "../../../components/projects/ProjectFormModal";
 import ProjectTotals from "../../../components/projects/ProjectTotals";
+import ProjectQuickAdd from "../../../components/projects/ProjectQuickAdd";
 import TransactionList from "../../../components/transactions/TransactionList";
 import TransactionInfo from "../../../components/transactions/TransactionInfo";
 import Button from "../../../components/btns/Button";
@@ -21,6 +22,8 @@ const ProjectPage = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
+  // "expense" | "incomse" while the quick add is open
+  const [adding, setAdding] = useState(null);
   const [selected, setSelected] = useState(null);
   const [error, setError] = useState("");
 
@@ -134,7 +137,15 @@ const ProjectPage = () => {
       )}
 
       <section className={overview.card} aria-labelledby="project-rows">
-        <h3 id="project-rows" className={overview.cardTitle}>{i18n.t("projects.transactions")}</h3>
+        <div className={overview.cardHeader}>
+          <h3 id="project-rows" className={overview.cardTitle}>{i18n.t("projects.transactions")}</h3>
+          {!closed && (
+            <div className={styles.actions}>
+              <Button variant="secondary" text={i18n.t("projects.addExpense")} onClick={() => setAdding("expense")} />
+              <Button variant="secondary" text={i18n.t("projects.addIncome")} onClick={() => setAdding("incomse")} />
+            </div>
+          )}
+        </div>
         {transactionsQuery.isLoading ? (
           <p className={overview.empty}>{i18n.t("messages.loading")}</p>
         ) : (
@@ -146,6 +157,10 @@ const ProjectPage = () => {
       <TransactionInfo isOpen={!!selected} onClose={() => setSelected(null)} transaction={selected || {}}
         accounts={accountsData?.accounts ?? []} transactions={transactions} />
       {editing && <ProjectFormModal project={project} onClose={() => setEditing(false)} />}
+      {adding && (
+        <ProjectQuickAdd kind={adding} projectId={id} accounts={accountsData?.accounts ?? []}
+          onClose={() => setAdding(null)} />
+      )}
     </div>
   );
 };

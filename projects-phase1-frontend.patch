@@ -304,6 +304,61 @@ index 0000000..2d73bc0
 +};
 +
 +export default ProjectPicker;
+diff --git a/src/components/projects/ProjectQuickAdd.jsx b/src/components/projects/ProjectQuickAdd.jsx
+new file mode 100644
+index 0000000..954dda7
+--- /dev/null
++++ b/src/components/projects/ProjectQuickAdd.jsx
+@@ -0,0 +1,49 @@
++import React, { useState } from "react";
++import Modal from "../modals/Modal";
++import CreateIncome from "../incomes/CreateIncome";
++import CreateExpense from "../expenses/CreateExpense";
++import { isArchived } from "../../utils/accounts/accountList";
++import formStyles from "../../styles/components/debts/debtForm.module.scss";
++import styles from "../../styles/pages/projects/projects.module.scss";
++import i18n from "../../configuration/i18n";
++
++// "+ Expense" / "+ Income" on a project's page: the user picks the account the money
++// came from or went to, then the usual form opens with this project already chosen.
++// kind: "expense" | "incomse"
++const ProjectQuickAdd = ({ kind, projectId, accounts = [], onClose }) => {
++  const [account, setAccount] = useState(null);
++  const open = accounts.filter((a) => !isArchived(a));
++
++  if (account) {
++    const Form = kind === "incomse" ? CreateIncome : CreateExpense;
++    return <Form isOpen isClose={onClose} account={account} initialData={{ projectId }} />;
++  }
++
++  return (
++    <Modal isOpen onClose={onClose}>
++      <div className={formStyles.formContainer}>
++        <h2 className={formStyles.title}>
++          {i18n.t(kind === "incomse" ? "projects.addIncome" : "projects.addExpense")}
++        </h2>
++        <p className={formStyles.hint}>
++          {i18n.t(kind === "incomse" ? "projects.chooseAccountIn" : "projects.chooseAccountOut")}
++        </p>
++        {open.length === 0 ? (
++          <p className={formStyles.hint}>{i18n.t("projects.noAccounts")}</p>
++        ) : (
++          <ul className={styles.accountList}>
++            {open.map((a) => (
++              <li key={a.id}>
++                <button type="button" className={styles.accountChoice} onClick={() => setAccount(a)}>
++                  {a.name}
++                </button>
++              </li>
++            ))}
++          </ul>
++        )}
++      </div>
++    </Modal>
++  );
++};
++
++export default ProjectQuickAdd;
 diff --git a/src/components/projects/ProjectTotals.jsx b/src/components/projects/ProjectTotals.jsx
 new file mode 100644
 index 0000000..c36834a
@@ -617,7 +672,7 @@ index 0000000..5620bff
 +  return { projects: query.data ?? [], enabled, isLoading: query.isLoading, isError: query.isError };
 +};
 diff --git a/src/locales/ar/translation.json b/src/locales/ar/translation.json
-index cd1821a..fa0977b 100644
+index cd1821a..28b16a0 100644
 --- a/src/locales/ar/translation.json
 +++ b/src/locales/ar/translation.json
 @@ -1,5 +1,8 @@
@@ -673,7 +728,7 @@ index cd1821a..fa0977b 100644
        "baseCurrency": "العملة الأساسية",
        "firstDayOfWeek": "أول يوم في الأسبوع",
        "defaultAccount": "الحساب الافتراضي",
-@@ -1108,7 +1118,74 @@
+@@ -1108,7 +1118,79 @@
        "noAccounts": "لا توجد لديك حسابات نشطة بعد.",
        "saved": "تم الحفظ.",
        "saveError": "تعذّر الحفظ. حاول مرة أخرى.",
@@ -683,7 +738,7 @@ index cd1821a..fa0977b 100644
 +      "projectsOff": "مطفأة",
 +      "projectsOn": "مشغّلة",
 +      "projectsHint": "للمال الذي يخص مشروعاً (سيارة للبيع، حفار، أرض). عند التشغيل تظهر «المشاريع» في القائمة وحقل «المشروع» في النماذج."
-+    }
+     }
 +  },
 +  "projects": {
 +    "title": "المشاريع",
@@ -714,7 +769,7 @@ index cd1821a..fa0977b 100644
 +    "budgetUse": "صُرف {{spent}} من الميزانية {{budget}}",
 +    "transactions": "المعاملات",
 +    "noTransactions": "لم تُربط معاملات بهذا المشروع.",
-+    "noTransactionsHint": "لا شيء مربوط بعد. اختر هذا المشروع في نموذج الدخل أو المصروف أو التحويل.",
++    "noTransactionsHint": "لا شيء مربوط بعد. سجّل أول مصروف أو دخل بالزرّين في الأعلى.",
 +    "transactionsCount": "{{count}} معاملة",
 +    "name": "الاسم",
 +    "namePlaceholder": "سيارة مستعملة، حفار، أرض...",
@@ -746,11 +801,16 @@ index cd1821a..fa0977b 100644
 +      "budgetPositive": "الميزانية يجب أن تكون مبلغاً موجباً.",
 +      "budgetCurrency": "اختر عملة الميزانية.",
 +      "notesTooLong": "الحد الأقصى 1000 حرف."
-     }
++    },
++    "addExpense": "+ مصروف",
++    "addIncome": "+ دخل",
++    "chooseAccountOut": "من أي حساب خرج المال؟",
++    "chooseAccountIn": "في أي حساب دخل المال؟",
++    "noAccounts": "لا حساب مفتوحاً عندك. أنشئ حساباً أولاً من صفحة الحسابات."
    }
  }
 diff --git a/src/locales/en/translation.json b/src/locales/en/translation.json
-index ce5ca11..445ad5f 100644
+index ce5ca11..0d2d3da 100644
 --- a/src/locales/en/translation.json
 +++ b/src/locales/en/translation.json
 @@ -1,5 +1,8 @@
@@ -837,7 +897,7 @@ index ce5ca11..445ad5f 100644
    },
    "transferFees": {
      "sendFee": "Sending fee",
-@@ -1093,7 +1109,74 @@
+@@ -1093,7 +1109,79 @@
        "noAccounts": "You have no active accounts yet.",
        "saved": "Saved.",
        "saveError": "Could not save. Try again.",
@@ -847,7 +907,7 @@ index ce5ca11..445ad5f 100644
 +      "projectsOff": "Off",
 +      "projectsOn": "On",
 +      "projectsHint": "For money that belongs to a project (a car to sell, an excavator, land). On: the menu gets Projects and the forms a Project field."
-+    }
+     }
 +  },
 +  "projects": {
 +    "title": "Projects",
@@ -878,7 +938,7 @@ index ce5ca11..445ad5f 100644
 +    "budgetUse": "Spent {{spent}} of the budget {{budget}}",
 +    "transactions": "Transactions",
 +    "noTransactions": "No transactions were linked to this project.",
-+    "noTransactionsHint": "Nothing linked yet. In the income, expense or transfer form, choose this project.",
++    "noTransactionsHint": "Nothing linked yet. Add the first expense or income with the buttons above.",
 +    "transactionsCount": "{{count}} transactions",
 +    "name": "Name",
 +    "namePlaceholder": "Used car, excavator, land...",
@@ -910,11 +970,16 @@ index ce5ca11..445ad5f 100644
 +      "budgetPositive": "The budget must be a positive amount.",
 +      "budgetCurrency": "Choose the budget's currency.",
 +      "notesTooLong": "At most 1000 characters."
-     }
++    },
++    "addExpense": "+ Expense",
++    "addIncome": "+ Income",
++    "chooseAccountOut": "Which account did the money go out of?",
++    "chooseAccountIn": "Which account did the money come into?",
++    "noAccounts": "You have no open account. Make one first on the accounts page."
    }
  }
 diff --git a/src/locales/sv/translation.json b/src/locales/sv/translation.json
-index 7d0e3cd..84cdaa3 100644
+index 7d0e3cd..a863303 100644
 --- a/src/locales/sv/translation.json
 +++ b/src/locales/sv/translation.json
 @@ -1,5 +1,8 @@
@@ -1001,7 +1066,7 @@ index 7d0e3cd..84cdaa3 100644
    },
    "transferFees": {
      "sendFee": "Avgift vid sändning",
-@@ -1077,7 +1093,74 @@
+@@ -1077,7 +1093,79 @@
        "noAccounts": "Du har inga aktiva konton än.",
        "saved": "Sparat.",
        "saveError": "Kunde inte spara. Försök igen.",
@@ -1011,7 +1076,7 @@ index 7d0e3cd..84cdaa3 100644
 +      "projectsOff": "Av",
 +      "projectsOn": "På",
 +      "projectsHint": "För pengar som hör till ett projekt (en bil att sälja, en grävmaskin, mark). På: menyn får Projekt och formulären ett Projekt-fält."
-+    }
+     }
 +  },
 +  "projects": {
 +    "title": "Projekt",
@@ -1042,7 +1107,7 @@ index 7d0e3cd..84cdaa3 100644
 +    "budgetUse": "{{spent}} använt av budgeten {{budget}}",
 +    "transactions": "Transaktioner",
 +    "noTransactions": "Inga transaktioner kopplades till projektet.",
-+    "noTransactionsHint": "Inget kopplat än. Välj projektet i formuläret för inkomst, utgift eller överföring.",
++    "noTransactionsHint": "Inget kopplat än. Lägg till den första utgiften eller inkomsten med knapparna ovan.",
 +    "transactionsCount": "{{count}} transaktioner",
 +    "name": "Namn",
 +    "namePlaceholder": "Begagnad bil, grävmaskin, mark...",
@@ -1074,15 +1139,20 @@ index 7d0e3cd..84cdaa3 100644
 +      "budgetPositive": "Budgeten måste vara ett positivt belopp.",
 +      "budgetCurrency": "Välj budgetens valuta.",
 +      "notesTooLong": "Högst 1000 tecken."
-     }
++    },
++    "addExpense": "+ Utgift",
++    "addIncome": "+ Inkomst",
++    "chooseAccountOut": "Från vilket konto gick pengarna?",
++    "chooseAccountIn": "Till vilket konto kom pengarna?",
++    "noAccounts": "Du har inget öppet konto. Skapa ett först på kontosidan."
    }
  }
 diff --git a/src/pages/user/projects/ProjectPage.jsx b/src/pages/user/projects/ProjectPage.jsx
 new file mode 100644
-index 0000000..0ddbbb9
+index 0000000..fae17ab
 --- /dev/null
 +++ b/src/pages/user/projects/ProjectPage.jsx
-@@ -0,0 +1,153 @@
+@@ -0,0 +1,168 @@
 +import React, { useEffect, useMemo, useRef, useState } from "react";
 +import { Link, useNavigate, useParams } from "react-router-dom";
 +import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -1090,6 +1160,7 @@ index 0000000..0ddbbb9
 +import { getAccounts, getUserAllTransactions } from "../../../api/accountService";
 +import ProjectFormModal from "../../../components/projects/ProjectFormModal";
 +import ProjectTotals from "../../../components/projects/ProjectTotals";
++import ProjectQuickAdd from "../../../components/projects/ProjectQuickAdd";
 +import TransactionList from "../../../components/transactions/TransactionList";
 +import TransactionInfo from "../../../components/transactions/TransactionInfo";
 +import Button from "../../../components/btns/Button";
@@ -1106,6 +1177,8 @@ index 0000000..0ddbbb9
 +  const navigate = useNavigate();
 +  const queryClient = useQueryClient();
 +  const [editing, setEditing] = useState(false);
++  // "expense" | "incomse" while the quick add is open
++  const [adding, setAdding] = useState(null);
 +  const [selected, setSelected] = useState(null);
 +  const [error, setError] = useState("");
 +
@@ -1219,7 +1292,15 @@ index 0000000..0ddbbb9
 +      )}
 +
 +      <section className={overview.card} aria-labelledby="project-rows">
-+        <h3 id="project-rows" className={overview.cardTitle}>{i18n.t("projects.transactions")}</h3>
++        <div className={overview.cardHeader}>
++          <h3 id="project-rows" className={overview.cardTitle}>{i18n.t("projects.transactions")}</h3>
++          {!closed && (
++            <div className={styles.actions}>
++              <Button variant="secondary" text={i18n.t("projects.addExpense")} onClick={() => setAdding("expense")} />
++              <Button variant="secondary" text={i18n.t("projects.addIncome")} onClick={() => setAdding("incomse")} />
++            </div>
++          )}
++        </div>
 +        {transactionsQuery.isLoading ? (
 +          <p className={overview.empty}>{i18n.t("messages.loading")}</p>
 +        ) : (
@@ -1231,6 +1312,10 @@ index 0000000..0ddbbb9
 +      <TransactionInfo isOpen={!!selected} onClose={() => setSelected(null)} transaction={selected || {}}
 +        accounts={accountsData?.accounts ?? []} transactions={transactions} />
 +      {editing && <ProjectFormModal project={project} onClose={() => setEditing(false)} />}
++      {adding && (
++        <ProjectQuickAdd kind={adding} projectId={id} accounts={accountsData?.accounts ?? []}
++          onClose={() => setAdding(null)} />
++      )}
 +    </div>
 +  );
 +};
@@ -1308,10 +1393,10 @@ index 0000000..f0ba2fc
 +export default ProjectsPage;
 diff --git a/src/styles/pages/projects/projects.module.scss b/src/styles/pages/projects/projects.module.scss
 new file mode 100644
-index 0000000..a40b728
+index 0000000..82df34d
 --- /dev/null
 +++ b/src/styles/pages/projects/projects.module.scss
-@@ -0,0 +1,120 @@
+@@ -0,0 +1,148 @@
 +@use "../../variables" as variable;
 +
 +/* The projects page (cards) and a project's page; the rest comes from overview.module.scss. */
@@ -1430,6 +1515,34 @@ index 0000000..a40b728
 +
 +  p {
 +    margin: 0;
++  }
++}
++
++// the quick add: one button per account
++.accountList {
++  display: flex;
++  flex-direction: column;
++  gap: 0.5rem;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++
++.accountChoice {
++  width: 100%;
++  padding: 0.7rem 0.9rem;
++  color: variable.$color-text;
++  font: inherit;
++  text-align: start;
++  background: variable.$surface-1;
++  border: 1px solid variable.$color-border;
++  border-radius: variable.$radius-small;
++  cursor: pointer;
++
++  &:hover,
++  &:focus-visible {
++    border-color: variable.$color-tennis;
++    outline: none;
 +  }
 +}
 diff --git a/src/styles/pages/report/report.module.scss b/src/styles/pages/report/report.module.scss
