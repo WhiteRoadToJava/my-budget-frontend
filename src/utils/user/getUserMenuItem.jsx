@@ -5,12 +5,14 @@ import SettingsIcon from "../../components/sidebar/icons/SettingsIcon";
 import Database from "../../components/icons/file_code/Database";
 import i18n from "../../configuration/i18n.js";
 import SupportIcon from "../../components/sidebar/icons/SupportIcon";
+import ProjectIcon from "../../components/sidebar/icons/ProjectIcon";
 
 // The user's menu: the six daily pages on top, settings and support at the bottom.
 // `also`: other pages that light up the same item (the calendar is a view of the
 // transactions; categories, rates and subscription are opened from the settings).
 // A function, so the labels follow the current language.
-export const getUserMenuItems = () => [
+// projects: the projects feature is on (settings), so its page gets a menu item.
+export const getUserMenuItems = ({ projects = false } = {}) => [
   { label: i18n.t("menu.overview"), icon: <Home />, link: "/user/" },
   {
     label: i18n.t("menu.transactions"),
@@ -22,6 +24,9 @@ export const getUserMenuItems = () => [
   { label: i18n.t("menu.debts"), icon: <Database />, link: "/user/debts" },
   { label: i18n.t("menu.schedule"), icon: <Calendar />, link: "/user/schedule" },
   { label: i18n.t("menu.reports"), icon: <FileCode />, link: "/user/accounts/search" },
+  ...(projects
+    ? [{ label: i18n.t("menu.projects"), icon: <ProjectIcon />, link: "/user/projects", prefix: "/user/projects/" }]
+    : []),
   {
     label: i18n.t("menu.settings"),
     icon: <SettingsIcon />,

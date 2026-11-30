@@ -10,6 +10,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import i18n from "../../configuration/i18n";
 import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
+import ProjectPicker from "../projects/ProjectPicker";
 import { createdAtFor, isFutureDay, todayString } from "../../utils/transactions/transactionDate.js";
 import TransactionDateField from "../inputs/TransactionDateField.jsx";
 
@@ -21,6 +22,7 @@ const CreateExpense = ({ isOpen, isClose, account, initialData, currency }) => {
     category: initialData?.category ?? "",
     amount: initialData?.amount ?? "", description: initialData?.description ?? "",
     image: null,
+    projectId: initialData?.projectId ?? "",
   });
   const [imageUrls, setImageUrls] = useState(null);
   const [date, setDate] = useState(todayString);
@@ -114,6 +116,7 @@ const CreateExpense = ({ isOpen, isClose, account, initialData, currency }) => {
             <div>
               <CategoryPicker type="expense" value={expenseData.category} onChange={handleCategoryChange} />
             </div>
+            <ProjectPicker value={expenseData.projectId} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id }))} />
             <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
 
             <div className={styles.inputContainer}>

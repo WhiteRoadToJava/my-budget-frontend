@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../sidebar/Sidebar.jsx";
 import { getUserMenuItems } from "../../utils/user/getUserMenuItem.jsx";
@@ -8,11 +8,18 @@ import SubscriptionBanner from "./SubscriptionBanner.jsx";
 import styles from "../../styles/layout/layout.module.scss";
 import { useLanguageSync } from "../../hooks/useLanguageSync.js";
 import { useCurrencies } from "../../hooks/useCurrencies.js";
-import { useAmountDisplay } from "../../hooks/usePreferences.js";
+import { useAmountDisplay, useProjectsEnabled } from "../../hooks/usePreferences.js";
 import { configureAmounts } from "../../utils/currencies/amountFormat.js";
 
 const UserLayout = () => {
-  const [menuItems, setMenuItems] = useState(getUserMenuItems());
+  // the menu follows the language and the projects switch of the settings
+  const [language, setLanguage] = useState(i18n.language);
+  const projectsEnabled = useProjectsEnabled();
+  const menuItems = useMemo(
+    () => getUserMenuItems({ projects: projectsEnabled }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the labels are read again when the language changes
+    [language, projectsEnabled],
+  );
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   useLanguageSync();
   // loads the currency list early, so the forms have it when they open
@@ -28,7 +35,7 @@ const UserLayout = () => {
   });
 
   useEffect(() => {
-    const handleLanguageChange = () => setMenuItems(getUserMenuItems());
+    const handleLanguageChange = (code) => setLanguage(code);
     const handleProfileChange = () => {
       try {
         setProfile(JSON.parse(localStorage.getItem("profiles")) || null);

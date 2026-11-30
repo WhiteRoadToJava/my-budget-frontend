@@ -5,7 +5,9 @@ import styles from "../../styles/layout/sidebar/menuItem.module.scss";
 export default function MenuItem({ item, isOpen, onClick }) {
   const location = useLocation();
   // `also`: other pages that belong to this item
-  const isActive = location.pathname === item.link || Boolean(item.also?.includes(location.pathname));
+  // `prefix`: pages under this item (a project's page under "Projects")
+  const isActive = location.pathname === item.link || Boolean(item.also?.includes(location.pathname))
+    || Boolean(item.prefix && location.pathname.startsWith(item.prefix));
   const menuItemClasses = [
     styles.menuItem,
     isActive ? styles.active : "",

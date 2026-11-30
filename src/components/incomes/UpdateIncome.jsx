@@ -12,6 +12,7 @@ import i18n from "../../configuration/i18n";
 import Datepicker from "../inputs/Datepicker";
 import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
+import ProjectPicker from "../projects/ProjectPicker";
 
 const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
   const [incomseData, setIncomseData] = useState({
@@ -120,6 +121,7 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
                 onChange={(key) => setIncomseData((prev) => ({ ...prev, category: key }))}
               />
             </div>
+            <ProjectPicker value={incomseData.projectId ?? ""} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id }))} />
             <div className={styles.inputContainer}>
               <FormInput
                 label={i18n.t("updateIncomse.description")}

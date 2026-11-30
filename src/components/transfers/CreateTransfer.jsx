@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Modal from "../modals/Modal";
 import FormInput from "../inputs/FormInput";
+import ProjectPicker from "../projects/ProjectPicker";
 import SearchableDropDown from "../elements/SearchableDropDown.jsx";
 import Button from "../btns/Button";
 import { ImagePicker } from "../ImagePicker.jsx";
@@ -44,6 +45,7 @@ const emptyTransfer = (sourceId = "", sourceCurrency = "") => ({
   exChangeRate: 1,
   amountReceived: "",
   description: "",
+  projectId: "",
 });
 
 const hasAnyFee = (fees) =>
@@ -466,6 +468,7 @@ const TransferForm = ({
           value={date}
           onChange={setDate}
         />
+        <ProjectPicker value={transferData.projectId ?? ""} onChange={(id) => set({ projectId: id })} />
         <FormInput
           label={i18n.t("createTransfer.description")}
           name="description"

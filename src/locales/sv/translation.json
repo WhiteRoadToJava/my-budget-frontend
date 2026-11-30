@@ -1,5 +1,8 @@
 {
-  "password": { "show": "Visa lösenord", "hide": "Dölj lösenord" },
+  "password": {
+    "show": "Visa lösenord",
+    "hide": "Dölj lösenord"
+  },
   "captcha": {
     "needed": "Bekräfta att du är en människa och försök sedan igen.",
     "failed": "Kontrollen gick inte igenom. Försök igen."
@@ -64,25 +67,31 @@
     "calendar": "Kalender",
     "settings": "Inställningar",
     "exchangeRates": "Växelkurser",
-    "support": "Support"
+    "support": "Support",
+    "projects": "Projekt"
   },
   "support": {
-  "title": "Support",
-  "ask": "Fråga oss",
-  "hint": "Välj ett ämne och skriv din fråga. WhatsApp öppnas med meddelandet klart; tryck skicka där, så svarar vi dig i WhatsApp.",
-  "topicLabel": "Ämne",
-  "topics": { "question": "En fråga", "problem": "Ett problem", "suggestion": "Ett förslag", "subscription": "Prenumeration" },
-  "messageLabel": "Ditt meddelande",
-  "placeholder": "Vad hände, på vilken sida, och vad förväntade du dig?",
-  "counter": "{{count}} / {{max}}",
-  "privacy": "Skicka aldrig ditt lösenord. Kontots e-post och språk läggs till så att vi hittar ditt konto.",
-  "send": "Öppna WhatsApp",
-  "emailLabel": "Konto",
-  "languageLabel": "Språk",
-  "chooseTopic": "Välj ett ämne.",
-  "writeMessage": "Skriv ditt meddelande.",
-  "tooLong": "Högst {{count}} tecken."
-},
+    "title": "Support",
+    "ask": "Fråga oss",
+    "hint": "Välj ett ämne och skriv din fråga. WhatsApp öppnas med meddelandet klart; tryck skicka där, så svarar vi dig i WhatsApp.",
+    "topicLabel": "Ämne",
+    "topics": {
+      "question": "En fråga",
+      "problem": "Ett problem",
+      "suggestion": "Ett förslag",
+      "subscription": "Prenumeration"
+    },
+    "messageLabel": "Ditt meddelande",
+    "placeholder": "Vad hände, på vilken sida, och vad förväntade du dig?",
+    "counter": "{{count}} / {{max}}",
+    "privacy": "Skicka aldrig ditt lösenord. Kontots e-post och språk läggs till så att vi hittar ditt konto.",
+    "send": "Öppna WhatsApp",
+    "emailLabel": "Konto",
+    "languageLabel": "Språk",
+    "chooseTopic": "Välj ett ämne.",
+    "writeMessage": "Skriv ditt meddelande.",
+    "tooLong": "Högst {{count}} tecken."
+  },
   "sidebar": {
     "logout": "Logga ut",
     "openMenu": "Öppna meny",
@@ -601,7 +610,10 @@
     "byMonth": "In och ut per månad",
     "biggest": "Största transaktionerna",
     "nothingInPeriod": "Inget under perioden.",
-    "rules": "Överföringar mellan dina egna konton räknas inte, men deras avgifter gör det. En makulerad transaktion räknas på sitt eget datum och tas tillbaka det datum den makulerades."
+    "rules": "Överföringar mellan dina egna konton räknas inte, men deras avgifter gör det. En makulerad transaktion räknas på sitt eget datum och tas tillbaka det datum den makulerades.",
+    "projects": "Projekt",
+    "withoutProjects": "Utan projekt",
+    "allProjects": "Allt, projekt inräknade"
   },
   "dashboard": {
     "overview": "Översikt"
@@ -637,7 +649,11 @@
     "noMatch": "Inga transaktioner matchar filtren.",
     "backToAccounts": "Alla konton",
     "transferFee": "Avgift: {{from}} → {{to}}",
-    "views": { "label": "Visa transaktioner som", "list": "Lista", "calendar": "Kalender" }
+    "views": {
+      "label": "Visa transaktioner som",
+      "list": "Lista",
+      "calendar": "Kalender"
+    }
   },
   "transferFees": {
     "sendFee": "Avgift vid sändning",
@@ -1077,7 +1093,74 @@
       "noAccounts": "Du har inga aktiva konton än.",
       "saved": "Sparat.",
       "saveError": "Kunde inte spara. Försök igen.",
-      "loadError": "Kunde inte hämta dina inställningar. Försök senare."
+      "loadError": "Kunde inte hämta dina inställningar. Försök senare.",
+      "projects": "Projekt",
+      "projectsOff": "Av",
+      "projectsOn": "På",
+      "projectsHint": "För pengar som hör till ett projekt (en bil att sälja, en grävmaskin, mark). På: menyn får Projekt och formulären ett Projekt-fält."
+    }
+  },
+  "projects": {
+    "title": "Projekt",
+    "new": "Nytt projekt",
+    "edit": "Redigera",
+    "hint": "Ett projekt samlar inkomster, utgifter och överföringsavgifter för något som tjänar pengar: en bil att sälja, en grävmaskin per timme, mark med delägare. Pengarna ligger kvar på dina konton; välj projektet i deras formulär.",
+    "turnedOff": "Projekt är avstängda, så menyn och formulären visar dem inte. Slå på dem i",
+    "empty": "Inga projekt än. Skapa ditt första.",
+    "errorLoad": "Projekten kunde inte laddas.",
+    "errorSave": "Projektet kunde inte sparas. Försök igen.",
+    "notFound": "Projektet hittades inte.",
+    "back": "Alla projekt",
+    "closed": "Stängt",
+    "close": "Stäng projektet",
+    "reopen": "Öppna igen",
+    "delete": "Ta bort",
+    "deleteConfirm": "Ta bort projektet \"{{name}}\"?",
+    "deleteInUse": "Projektet har transaktioner och kan inte tas bort. Stäng det i stället.",
+    "closedHint": "Stängt: siffrorna finns kvar och nya transaktioner kan inte kopplas till det. Öppna det igen för att koppla fler.",
+    "money": "Pengar",
+    "moneyIn": "In",
+    "moneyOut": "Ut",
+    "profit": "Vinst",
+    "noMoneyYet": "Inga pengar kopplade än.",
+    "moneyRules": "Per valuta. Inkomster och mottagna avgifter är in; utgifter och betalda avgifter är ut. Makulerade rader räknas inte; själva beloppet i en överföring är fortfarande ditt.",
+    "about": "Om projektet",
+    "dates": "Från {{start}} till {{end}}",
+    "budgetUse": "{{spent}} använt av budgeten {{budget}}",
+    "transactions": "Transaktioner",
+    "noTransactions": "Inga transaktioner kopplades till projektet.",
+    "noTransactionsHint": "Inget kopplat än. Välj projektet i formuläret för inkomst, utgift eller överföring.",
+    "transactionsCount": "{{count}} transaktioner",
+    "name": "Namn",
+    "namePlaceholder": "Begagnad bil, grävmaskin, mark...",
+    "kind": "Typ",
+    "startDate": "Start",
+    "endDate": "Slut",
+    "budget": "Budget",
+    "budgetCurrency": "Budgetens valuta",
+    "optional": "Valfritt",
+    "notes": "Anteckningar",
+    "field": "Projekt",
+    "none": "Inget projekt",
+    "kinds": {
+      "DEAL": "En affär",
+      "SERVICE": "Arbete per enhet",
+      "TRADING": "Varuhandel",
+      "MIXED": "Annat"
+    },
+    "kindHints": {
+      "DEAL": "Köp, gör i ordning och sälj: en bil, ett hus.",
+      "SERVICE": "Betalt per timme, dag eller resa: en grävmaskin, en lastbil.",
+      "TRADING": "Köp varor och sälj dem till flera kunder.",
+      "MIXED": "Allt annat, till exempel mark med delägare."
+    },
+    "validation": {
+      "nameRequired": "Skriv ett namn.",
+      "nameTooLong": "Högst 100 tecken.",
+      "endBeforeStart": "Slutet är före starten.",
+      "budgetPositive": "Budgeten måste vara ett positivt belopp.",
+      "budgetCurrency": "Välj budgetens valuta.",
+      "notesTooLong": "Högst 1000 tecken."
     }
   }
 }

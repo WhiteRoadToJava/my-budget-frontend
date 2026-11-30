@@ -3,6 +3,7 @@ import styles from "../../styles/components/expenses/createExpense.module.scss";
 import Button from "../btns/Button.jsx";
 import Modal from "../modals/Modal.jsx";
 import FormInput from "../inputs/FormInput.jsx";
+import ProjectPicker from "../projects/ProjectPicker";
 import DropDown from "../elements/DropDown.jsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { getTransferById, updateTransfer } from "../../api/transferServce.js";
@@ -219,6 +220,9 @@ useEffect(() => {
             fees={fees}
             accounts={accountsList}
           />
+
+          <ProjectPicker value={transferData.projectId ?? ""}
+            onChange={(id) => setTransferData((prev) => ({ ...prev, projectId: id }))} />
 
           <FormInput
             label={i18n.t("updateTransfer.description")}
