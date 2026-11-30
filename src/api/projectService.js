@@ -19,3 +19,7 @@ export const reopenProject = async (id) => (await api.patch(`/user/projects/${id
 export const deleteProject = async (id) => {
   await api.delete(`/user/projects/${id}`);
 };
+
+// the whole partners list: [{ id?, name, accountId?, share }], shares adding up to 100
+export const updatePartners = async (id, partners) =>
+  (await api.put(`/user/projects/${id}/partners`, partners)).data;

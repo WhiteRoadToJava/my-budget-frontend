@@ -11,6 +11,7 @@ import i18n from "../../configuration/i18n";
 import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
 import ProjectPicker from "../projects/ProjectPicker";
+import PartnerPicker from "../projects/PartnerPicker";
 import AccountField from "../inputs/AccountField";
 import { createdAtFor, isFutureDay, todayString } from "../../utils/transactions/transactionDate.js";
 import TransactionDateField from "../inputs/TransactionDateField.jsx";
@@ -27,6 +28,7 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
     description: initialData?.description ?? "",
     image: null,
     projectId: initialData?.projectId ?? "",
+    partnerId: initialData?.partnerId ?? "",
   });
   const [imageUrls, setImageUrls] = useState(null);
   const [date, setDate] = useState(todayString);
@@ -129,7 +131,9 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
           <div>
             <CategoryPicker type="incomse" value={incomseData.category} onChange={handleCategoryChange} />
           </div>
-          <ProjectPicker value={incomseData.projectId} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id }))} />
+          <ProjectPicker value={incomseData.projectId} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id, partnerId: "" }))} />
+          <PartnerPicker kind="incomse" projectId={incomseData.projectId} value={incomseData.partnerId ?? ""}
+            onChange={(id) => setIncomseData((prev) => ({ ...prev, partnerId: id }))} />
                     <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
           <div className={styles.inputContainer}>
             <FormInput

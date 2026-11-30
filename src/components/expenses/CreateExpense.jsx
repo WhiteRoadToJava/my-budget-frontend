@@ -11,6 +11,7 @@ import i18n from "../../configuration/i18n";
 import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
 import ProjectPicker from "../projects/ProjectPicker";
+import PartnerPicker from "../projects/PartnerPicker";
 import AccountField from "../inputs/AccountField";
 import { createdAtFor, isFutureDay, todayString } from "../../utils/transactions/transactionDate.js";
 import TransactionDateField from "../inputs/TransactionDateField.jsx";
@@ -27,6 +28,7 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
     amount: initialData?.amount ?? "", description: initialData?.description ?? "",
     image: null,
     projectId: initialData?.projectId ?? "",
+    partnerId: initialData?.partnerId ?? "",
   });
   const [imageUrls, setImageUrls] = useState(null);
   const [date, setDate] = useState(todayString);
@@ -135,7 +137,9 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
             <div>
               <CategoryPicker type="expense" value={expenseData.category} onChange={handleCategoryChange} />
             </div>
-            <ProjectPicker value={expenseData.projectId} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id }))} />
+            <ProjectPicker value={expenseData.projectId} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "" }))} />
+            <PartnerPicker kind="expense" projectId={expenseData.projectId} value={expenseData.partnerId ?? ""}
+              onChange={(id) => setExpenseData((prev) => ({ ...prev, partnerId: id }))} />
             <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
 
             <div className={styles.inputContainer}>

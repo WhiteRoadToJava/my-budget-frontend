@@ -6,6 +6,7 @@ import { getAccounts, getUserAllTransactions } from "../../../api/accountService
 import ProjectFormModal from "../../../components/projects/ProjectFormModal";
 import ProjectTotals from "../../../components/projects/ProjectTotals";
 import ProjectQuickAdd from "../../../components/projects/ProjectQuickAdd";
+import PartnersSection from "../../../components/projects/PartnersSection";
 import TransactionList from "../../../components/transactions/TransactionList";
 import TransactionInfo from "../../../components/transactions/TransactionInfo";
 import Button from "../../../components/btns/Button";
@@ -108,6 +109,8 @@ const ProjectPage = () => {
         <ProjectTotals totals={project.totals} />
         <p className={overview.muted}>{i18n.t("projects.moneyRules")}</p>
       </section>
+
+      <PartnersSection project={project} accounts={accountsData?.accounts ?? []} transactions={transactions} />
 
       {(budget || project.notes || project.startDate || project.endDate) && (
         <section className={overview.card} aria-labelledby="project-about">

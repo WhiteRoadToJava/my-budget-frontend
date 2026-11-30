@@ -13,6 +13,7 @@ import Datepicker from "../inputs/Datepicker";
 import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
 import ProjectPicker from "../projects/ProjectPicker";
+import PartnerPicker from "../projects/PartnerPicker";
 
 const UpdateExpense = ({ isOpen, isClose, expense }) => {
   const [expwnseData, setExpenseData] = useState({
@@ -123,7 +124,9 @@ useEffect(() => {
                 onChange={(key) => setExpenseData((prev) => ({ ...prev, category: key }))}
               />
             </div>
-            <ProjectPicker value={expwnseData.projectId ?? ""} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id }))} />
+            <ProjectPicker value={expwnseData.projectId ?? ""} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "" }))} />
+            <PartnerPicker kind="expense" projectId={expwnseData.projectId} value={expwnseData.partnerId ?? ""}
+              onChange={(id) => setExpenseData((prev) => ({ ...prev, partnerId: id }))} />
             <div className={styles.inputContainer}>
               <FormInput
                 label={i18n.t("updateExpense.description")}

@@ -1168,5 +1168,55 @@
     },
     "addExpense": "+ Utgift",
     "addIncome": "+ Inkomst"
+  },
+  "partners": {
+    "title": "Delägare",
+    "edit": "Ändra delägare",
+    "addFirst": "Lägg till delägare",
+    "none": "Inga delägare. Lägg till de som delar projektet och deras del av vinsten, så visas deras pengar in och ut här.",
+    "formHint": "Varje delägares procent av vinsten. Tillsammans 100. Koppla en delägare till kontot du skapat för honom för att fylla i överföringar snabbare.",
+    "partner": "Delägare {{n}}",
+    "name": "Namn",
+    "account": "Hans konto",
+    "noAccount": "Inget konto",
+    "share": "Andel %",
+    "remove": "Ta bort",
+    "add": "+ Delägare",
+    "splitEvenly": "Dela lika",
+    "total": "Totalt: {{total}}%",
+    "inUse": "En delägare med transaktioner i projektet kan inte tas bort.",
+    "errorSave": "Delägarna kunde inte sparas. Försök igen.",
+    "partnerColumn": "Delägare",
+    "capital": "Kapital",
+    "profitShare": "Del av vinsten",
+    "received": "Fått",
+    "due": "Kvar att få",
+    "overpaid": "Fått mer än sin del",
+    "rules": "Kapital: det han satt in och kostnader han betalat själv. Fått: det han fått utbetalt och inkomster han tagit själv. Kvar att få = kapital + del av vinsten − fått.",
+    "shareOf": "{{share}} % av vinsten",
+    "movements": "Hans transaktioner",
+    "noMovements": "Inget än.",
+    "kinds": {
+      "capital": "Satt in",
+      "received": "Fått"
+    },
+    "field": {
+      "incomse": "Togs av delägare",
+      "expense": "Betalades av delägare",
+      "transfer": "Delägare"
+    },
+    "nobody": "Ingen delägare",
+    "role": "För delägaren",
+    "chooseRole": "Välj: sätter han in pengar, eller får han betalt?",
+    "roles": {
+      "CAPITAL": "Sätter in pengar (kapital)",
+      "DISTRIBUTION": "Får betalt (sin del)"
+    },
+    "validation": {
+      "tooMany": "Högst 20 delägare.",
+      "nameRequired": "Skriv varje delägares namn.",
+      "shareRange": "Varje andel är mellan 0 och 100.",
+      "total": "Andelarna måste bli 100 %."
+    }
   }
 }

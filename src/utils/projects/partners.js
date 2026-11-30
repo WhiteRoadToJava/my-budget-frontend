@@ -1,0 +1,73 @@
+// Partners (investors) of a project: pure helpers for the partners form, the fields in the
+// transaction forms and a partner's statement.
+
+export const PARTNER_ROLES = ["CAPITAL", "DISTRIBUTION"];
+
+export const emptyPartner = () => ({ id: "", name: "", accountId: "", share: "" });
+
+// the form rows from the project's partners (the server sends them with their balances)
+export const partnerRowsOf = (project) =>
+  (project?.partners ?? []).map((p) => ({ id: p.id, name: p.name, accountId: p.accountId ?? "", share: String(p.share) }));
+
+export const sharesTotal = (rows = []) =>
+  Math.round(rows.reduce((sum, r) => sum + (Number(r.share) || 0), 0) * 100) / 100;
+
+// "" when the list can be saved, else an i18n key (the server checks the same)
+export const validatePartners = (rows = []) => {
+  if (rows.length > 20) return "partners.validation.tooMany";
+  for (const row of rows) {
+    if (!String(row.name ?? "").trim()) return "partners.validation.nameRequired";
+    const share = Number(row.share);
+    if (!(share > 0 && share <= 100)) return "partners.validation.shareRange";
+  }
+  if (rows.length > 0 && Math.abs(sharesTotal(rows) - 100) > 0.01) return "partners.validation.total";
+  return "";
+};
+
+export const toPartnerRequests = (rows = []) =>
+  rows.map((r) => ({
+    id: r.id || null,
+    name: String(r.name).trim(),
+    accountId: r.accountId || null,
+    share: Number(r.share),
+  }));
+
+// shares split evenly, the rest of the rounding on the last one (3 partners: 33.33, 33.33, 33.34)
+export const evenShares = (count) => {
+  if (count <= 0) return [];
+  const each = Math.floor((100 / count) * 100) / 100;
+  const shares = Array(count).fill(each);
+  shares[count - 1] = Math.round((100 - each * (count - 1)) * 100) / 100;
+  return shares;
+};
+
+// a transfer linked to a partner: from his account he puts money in, to his account he is paid
+export const roleForTransfer = (partner, sourceAccountId, destinationAccountId) => {
+  if (!partner?.accountId) return "";
+  if (partner.accountId === sourceAccountId) return "CAPITAL";
+  if (partner.accountId === destinationAccountId) return "DISTRIBUTION";
+  return "";
+};
+
+// what a row means for the partner: "capital" (he put it in or paid it) or "received"
+export const partnerRowKind = (row) => {
+  if (row.partnerRole === "CAPITAL") return "capital";
+  if (row.partnerRole === "DISTRIBUTION") return "received";
+  return row.type === "expense" ? "capital" : "received";
+};
+
+// the row of a transfer that is the partner's side: what he sent (capital) or got (distribution);
+// the other rows of the same transfer (the other account, fees) are not his
+const isPartnerSide = (t) => {
+  if (t.partnerRole === "CAPITAL") return t.type === "out-transfer";
+  if (t.partnerRole === "DISTRIBUTION") return t.type === "in-transfer";
+  return t.type === "incomse" || t.type === "expense";
+};
+
+// a partner's rows in one project, oldest first (for his statement); cancelled rows and
+// their reversals are left out, like in his numbers
+export const partnerStatementRows = (transactions = [], projectId, partnerId) =>
+  transactions
+    .filter((t) => t.projectId === projectId && t.partnerId === partnerId)
+    .filter((t) => !t.cancelled && !t.reversal && isPartnerSide(t))
+    .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));

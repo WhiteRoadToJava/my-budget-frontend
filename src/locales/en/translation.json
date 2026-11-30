@@ -1184,5 +1184,55 @@
     },
     "addExpense": "+ Expense",
     "addIncome": "+ Income"
+  },
+  "partners": {
+    "title": "Partners",
+    "edit": "Edit partners",
+    "addFirst": "Add partners",
+    "none": "No partners. Add the people who share this project and their part of the profit; their money in and out is then shown here.",
+    "formHint": "Each partner's percent of the profit. Together 100. Link a partner to the account you made for him to fill in transfers faster.",
+    "partner": "Partner {{n}}",
+    "name": "Name",
+    "account": "His account",
+    "noAccount": "No account",
+    "share": "Share %",
+    "remove": "Remove",
+    "add": "+ Partner",
+    "splitEvenly": "Split evenly",
+    "total": "Total: {{total}}%",
+    "inUse": "A partner who has transactions in the project cannot be removed.",
+    "errorSave": "The partners could not be saved. Try again.",
+    "partnerColumn": "Partner",
+    "capital": "Capital",
+    "profitShare": "Part of the profit",
+    "received": "Received",
+    "due": "Still due",
+    "overpaid": "Got more than his part",
+    "rules": "Capital: what he put in, and costs he paid himself. Received: what he was paid, and income he took himself. Still due = capital + part of the profit − received.",
+    "shareOf": "{{share}}% of the profit",
+    "movements": "His transactions",
+    "noMovements": "Nothing yet.",
+    "kinds": {
+      "capital": "Put in",
+      "received": "Received"
+    },
+    "field": {
+      "incomse": "Taken by partner",
+      "expense": "Paid by partner",
+      "transfer": "Partner"
+    },
+    "nobody": "No partner",
+    "role": "For the partner",
+    "chooseRole": "Choose: he puts money in, or he is paid.",
+    "roles": {
+      "CAPITAL": "He puts money in (capital)",
+      "DISTRIBUTION": "He is paid (his part)"
+    },
+    "validation": {
+      "tooMany": "At most 20 partners.",
+      "nameRequired": "Write each partner's name.",
+      "shareRange": "Each share is between 0 and 100.",
+      "total": "The shares must add up to 100%."
+    }
   }
 }
