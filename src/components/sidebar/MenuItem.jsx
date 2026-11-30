@@ -4,7 +4,8 @@ import styles from "../../styles/layout/sidebar/menuItem.module.scss";
 
 export default function MenuItem({ item, isOpen, onClick }) {
   const location = useLocation();
-  const isActive = location.pathname === item.link;
+  // `also`: other pages that belong to this item
+  const isActive = location.pathname === item.link || Boolean(item.also?.includes(location.pathname));
   const menuItemClasses = [
     styles.menuItem,
     isActive ? styles.active : "",
@@ -18,8 +19,8 @@ export default function MenuItem({ item, isOpen, onClick }) {
           <div className={styles.menuIcon}>
             {item.icon
               ? React.cloneElement(item.icon, {
-                  fill: isActive ? "#0b1020" : "#aeb8cb",
-                })
+                fill: isActive ? "#0b1020" : "#aeb8cb",
+              })
               : item.component || null}
           </div>
           {isOpen && <span className={styles.menuText}>{item.label}</span>}

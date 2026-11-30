@@ -63,8 +63,26 @@
     "reports": "reporter",
     "calendar": "Kalender",
     "settings": "Inställningar",
-    "exchangeRates": "Växelkurser"
+    "exchangeRates": "Växelkurser",
+    "support": "Support"
   },
+  "support": {
+  "title": "Support",
+  "ask": "Fråga oss",
+  "hint": "Välj ett ämne och skriv din fråga. WhatsApp öppnas med meddelandet klart; tryck skicka där, så svarar vi dig i WhatsApp.",
+  "topicLabel": "Ämne",
+  "topics": { "question": "En fråga", "problem": "Ett problem", "suggestion": "Ett förslag", "subscription": "Prenumeration" },
+  "messageLabel": "Ditt meddelande",
+  "placeholder": "Vad hände, på vilken sida, och vad förväntade du dig?",
+  "counter": "{{count}} / {{max}}",
+  "privacy": "Skicka aldrig ditt lösenord. Kontots e-post och språk läggs till så att vi hittar ditt konto.",
+  "send": "Öppna WhatsApp",
+  "emailLabel": "Konto",
+  "languageLabel": "Språk",
+  "chooseTopic": "Välj ett ämne.",
+  "writeMessage": "Skriv ditt meddelande.",
+  "tooLong": "Högst {{count}} tecken."
+},
   "sidebar": {
     "logout": "Logga ut",
     "openMenu": "Öppna meny",
@@ -618,7 +636,8 @@
     "empty": "Inga transaktioner än. Lägg till en inkomst eller utgift från ett konto.",
     "noMatch": "Inga transaktioner matchar filtren.",
     "backToAccounts": "Alla konton",
-    "transferFee": "Avgift: {{from}} → {{to}}"
+    "transferFee": "Avgift: {{from}} → {{to}}",
+    "views": { "label": "Visa transaktioner som", "list": "Lista", "calendar": "Kalender" }
   },
   "transferFees": {
     "sendFee": "Avgift vid sändning",

@@ -63,8 +63,26 @@
     "reports": "reports",
     "calendar": "Calendar",
     "settings": "Settings",
-    "exchangeRates": "Exchange rate"
+    "exchangeRates": "Exchange rate",
+    "support": "Support"
   },
+  "support": {
+  "title": "Support",
+  "ask": "Ask us",
+  "hint": "Choose a topic and write your question. WhatsApp opens with your message ready; press send there, and we answer you in WhatsApp.",
+  "topicLabel": "Topic",
+  "topics": { "question": "A question", "problem": "A problem", "suggestion": "A suggestion", "subscription": "Subscription" },
+  "messageLabel": "Your message",
+  "placeholder": "What happened, on which page, and what did you expect?",
+  "counter": "{{count}} / {{max}}",
+  "privacy": "Never send your password. Your account email and language are added so we can find your account.",
+  "send": "Open WhatsApp",
+  "emailLabel": "Account",
+  "languageLabel": "Language",
+  "chooseTopic": "Choose a topic.",
+  "writeMessage": "Write your message.",
+  "tooLong": "At most {{count}} characters."
+},
   "sidebar": {
     "logout": "Logout",
     "openMenu": "Open menu",
@@ -634,7 +652,8 @@
     "empty": "No transactions yet. Add an income or an expense from an account.",
     "noMatch": "No transactions match these filters.",
     "backToAccounts": "All accounts",
-    "transferFee": "Fee: {{from}} → {{to}}"
+    "transferFee": "Fee: {{from}} → {{to}}",
+    "views": { "label": "Show transactions as", "list": "List", "calendar": "Calendar" }
   },
   "transferFees": {
     "sendFee": "Sending fee",

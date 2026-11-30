@@ -32,6 +32,7 @@ import CategoriesPage from "./pages/user/categories/CategoriesPage.jsx";
 import ExchangeRatesPage from "./pages/user/exchangeRates/ExchangeRatesPage.jsx";
 import AdminCurrenciesPage from "./pages/admin/AdminCurrenciesPage.jsx";
 import AdminUsagePage from "./pages/admin/AdminUsagePage.jsx";
+import SupportPage from "./pages/user/SupportPage.jsx";
 
 function App() {
   // re-renders the whole app when the language changes; most components call
@@ -83,6 +84,7 @@ function App() {
                     path="/user/subscription"
                     element={<SubscriptionPage />}
                   />
+                  <Route path="/user/support" element={<SupportPage />} />
                   <Route path="/user/accounts" element={<Account />} />
                   <Route
                     path="/user/exchange-rates"

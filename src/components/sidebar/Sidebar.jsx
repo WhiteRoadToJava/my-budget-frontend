@@ -1,19 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../contexts/AuthContext.jsx";
 import styles from "../../styles/layout/sidebar/sidebar.module.scss";
-import LogoutIcon from "../icons/interface/Logout";
 import Close from "../icons/interface/Close";
 import MenuItem from "./MenuItem";
 import SidebarTop from "./SidebarTop";
 import DoubleChevronLeft from "../icons/chevrons/DoubleChevronLeft.jsx";
 import DoubleChevronRight from "../icons/chevrons/DoubleChevronRight.jsx";
 import i18n from "../../configuration/i18n.js";
-import { onEnterOrSpace } from "../../utils/accessibility";
 
 export default function Sidebar({ menuItems, isMobileOpen = false, onMobileClose }) {
   const navigate = useNavigate();
-  const { logout } = useAuth();
+
   const [isOpen, setIsOpen] = useState(window.innerWidth >= 1024);
   const [activeItem, setActiveItem] = useState(null);
 
@@ -39,17 +36,25 @@ export default function Sidebar({ menuItems, isMobileOpen = false, onMobileClose
     onMobileClose?.();
   };
 
-  const handleLogout = async () => {
-    try {
-      await logout();
-      navigate("/auth/login");
-      onMobileClose?.();
-    } catch (err) { console.error(i18n.t("messages.logoutError"), err); }
-  };
 
   // على الموبايل الـ drawer دايماً بيبان كامل (أيقونة + نص)، بغض النظر
   // عن حالة الطي المستقلة المستخدمة على الديسكتوب (isOpen).
   const showFullContent = isOpen || isMobileOpen;
+
+  // items marked place: "bottom" (settings, support) sit above the logout
+  const renderItems = (bottom) => menuItems
+    .map((item, index) => ({ item, index }))
+    .filter(({ item }) => (item.place === "bottom") === bottom)
+    .map(({ item, index }) => (
+      <MenuItem
+        key={index}
+        item={item}
+        isOpen={showFullContent}
+        isActive={activeItem === index}
+        onClick={() => handleMenuItemClick(index, item.link)}
+      />
+    ));
+  const bottomItems = renderItems(true);
 
   return (
     <>
@@ -69,7 +74,7 @@ export default function Sidebar({ menuItems, isMobileOpen = false, onMobileClose
           onClick={() => setIsOpen(!isOpen)}
           aria-label={i18n.t(isOpen ? "sidebar.collapseMenu" : "sidebar.expandMenu")}
         >
-          {isOpen ? <DoubleChevronLeft  /> : <DoubleChevronRight />}
+          {isOpen ? <DoubleChevronLeft /> : <DoubleChevronRight />}
         </button>
 
         <button
@@ -82,29 +87,10 @@ export default function Sidebar({ menuItems, isMobileOpen = false, onMobileClose
         </button>
 
         <div className={styles.menuContainer}>
-        <ul className={styles.menu}>
-          {menuItems.map((item, index) => (
-            <MenuItem
-              key={index}
-              item={item}
-              isOpen={showFullContent}
-              isActive={activeItem === index}
-              onClick={() => handleMenuItemClick(index, item.link)}
-            />
-          ))}
-        </ul>
+          <ul className={styles.menu}>{renderItems(false)}</ul>
         </div>
 
-        <div
-          className={styles.logout}
-          onClick={handleLogout}
-          role="button"
-          tabIndex={0}
-          onKeyDown={onEnterOrSpace(handleLogout)}
-        >
-          <LogoutIcon />
-          {showFullContent && <p>{i18n.t("sidebar.logout")}</p>}
-        </div>
+        {bottomItems.length > 0 && <ul className={`${styles.menu} ${styles.bottomMenu}`}>{bottomItems}</ul>}
       </div>
     </>
   );

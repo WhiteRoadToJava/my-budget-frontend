@@ -9,6 +9,7 @@ import { categoryName } from "../../../utils/transactionTypes";
 import { useCategories } from "../../../hooks/useCategories";
 import styles from "../../../styles/components/transactions/transactionsPage.module.scss";
 import i18n from "../../../configuration/i18n";
+import TransactionsViewSwitch from "../../../components/transactions/TransactionsViewSwitch";
 
 
 const AllTransactions = () => {
@@ -43,6 +44,7 @@ const AllTransactions = () => {
   return (
     <div className={styles.page}>
       <h2 className={styles.title}>{i18n.t("transactionsPage.title")}</h2>
+      <TransactionsViewSwitch />
       <TransactionFilters type={type} onTypeChange={setType} query={query} onQueryChange={setQuery}
         hideCancelled={hideCancelled} onHideCancelledChange={setHideCancelled} />
       <TransactionList

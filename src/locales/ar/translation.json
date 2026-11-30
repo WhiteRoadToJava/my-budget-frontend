@@ -63,7 +63,30 @@
     "reports": "التقارير",
     "calendar": "التقويم",
     "settings": "الإعدادات",
-    "exchangeRates": "أسعار الصرف"
+    "exchangeRates": "أسعار الصرف",
+    "support": "الدعم"
+  },
+  "support": {
+    "title": "الدعم",
+    "ask": "اسألنا",
+    "hint": "اختر الموضوع واكتب سؤالك. سيُفتح واتساب ورسالتك جاهزة، اضغط إرسال هناك، ونرد عليك في واتساب.",
+    "topicLabel": "الموضوع",
+    "topics": {
+      "question": "سؤال",
+      "problem": "مشكلة",
+      "suggestion": "اقتراح",
+      "subscription": "الاشتراك"
+    },
+    "messageLabel": "رسالتك",
+    "placeholder": "ماذا حدث، وفي أي صفحة، وماذا كنت تتوقع؟",
+    "counter": "{{count}} / {{max}}",
+    "privacy": "لا ترسل كلمة السر أبداً. يُضاف إيميل حسابك ولغتك لنجد حسابك.",
+    "send": "فتح واتساب",
+    "emailLabel": "الحساب",
+    "languageLabel": "اللغة",
+    "chooseTopic": "اختر الموضوع.",
+    "writeMessage": "اكتب رسالتك.",
+    "tooLong": "الحد الأقصى {{count}} حرف."
   },
   "sidebar": {
     "logout": "تسجيل الخروج",
@@ -626,7 +649,8 @@
     "empty": "لا توجد معاملات بعد. أضف دخلاً أو مصروفاً من أحد الحسابات.",
     "noMatch": "لا توجد معاملات تطابق هذه الفلاتر.",
     "backToAccounts": "كل الحسابات",
-    "transferFee": "عمولة: {{from}} ← {{to}}"
+    "transferFee": "عمولة: {{from}} ← {{to}}",
+    "views": { "label": "عرض المعاملات", "list": "قائمة", "calendar": "تقويم" }
   },
   "transferFees": {
     "sendFee": "عمولة الإرسال(الشركة)",

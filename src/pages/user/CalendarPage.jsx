@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getUserAllTransactions, getAccounts } from "../../api/accountService";
 import CalendarComponent from "../../components/calendar/CalendarComponent";
 import i18n from "../../configuration/i18n";
-
+import TransactionsViewSwitch from "../../components/transactions/TransactionsViewSwitch";
 const CalendarPage = () => {
   const {
     data: transactions = [],
@@ -35,12 +35,14 @@ const CalendarPage = () => {
     );
   }
 
-  return (
-    <CalendarComponent
-      transactions={transactions}
-      accounts={accountsData.accounts}
-    />
+    return (
+    <>
+      <TransactionsViewSwitch />
+      <CalendarComponent
+        transactions={transactions}
+        accounts={accountsData.accounts}
+      />
+    </>
   );
-};
-
+}
 export default CalendarPage;
