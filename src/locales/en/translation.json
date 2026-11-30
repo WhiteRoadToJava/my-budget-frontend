@@ -859,7 +859,21 @@
       "done": "{{email}} and all their data were deleted. The subscription payment history was kept.",
       "typeHint": "Type it by hand; pasting is turned off.",
       "noPaste": "Pasting is turned off here. Type the email by hand."
-    }
+    },
+    "usage": {
+        "title": "Flest poster",
+        "hint": "Användare med flest sparade poster först. Ett antal nära sin gräns markeras ⚠. Inaktivera eller ta bort en användare på dess sida.",
+        "show": "Visa",
+        "user": "Användare",
+        "accounts": "Konton",
+        "categories": "Kategorier",
+        "schedules": "Scheman",
+        "debts": "Skulder",
+        "transactions": "Transaktioner",
+        "total": "Totalt",
+        "disabled": "Inaktiverad",
+        "nearLimit": "Nära gränsen på {{count}}"
+      }
   },
   "nav": {
     "userMenu": "Account menu",
@@ -1057,19 +1071,5 @@
       "saveError": "Could not save. Try again.",
       "loadError": "Could not load your preferences. Try again later."
     }
-  },
-  "usage": {
-    "title": "Most records",
-    "hint": "Users with the most stored records first. A count near its limit is marked ⚠. Disable or delete a user on their page.",
-    "show": "Show",
-    "user": "User",
-    "accounts": "Accounts",
-    "categories": "Categories",
-    "schedules": "Schedules",
-    "debts": "Debts",
-    "transactions": "Transactions",
-    "total": "Total",
-    "disabled": "Disabled",
-    "nearLimit": "Close to the limit of {{count}}"
   }
 }

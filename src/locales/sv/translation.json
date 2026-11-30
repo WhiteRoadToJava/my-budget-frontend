@@ -843,7 +843,21 @@
       "done": "{{email}} och all deras data har tagits bort. Historiken över abonnemangsbetalningar sparades.",
       "typeHint": "Skriv den för hand; inklistring är avstängd.",
       "noPaste": "Inklistring är avstängd här. Skriv e-postadressen för hand."
-    }
+    },
+    "usage": {
+  "title": "Flest poster",
+  "hint": "Användare med flest sparade poster först. Ett antal nära sin gräns markeras ⚠. Inaktivera eller ta bort en användare på dess sida.",
+  "show": "Visa",
+  "user": "Användare",
+  "accounts": "Konton",
+  "categories": "Kategorier",
+  "schedules": "Scheman",
+  "debts": "Skulder",
+  "transactions": "Transaktioner",
+  "total": "Totalt",
+  "disabled": "Inaktiverad",
+  "nearLimit": "Nära gränsen på {{count}}"
+}
   },
   "nav": {
     "userMenu": "Kontomeny",
@@ -1041,19 +1055,5 @@
       "saveError": "Kunde inte spara. Försök igen.",
       "loadError": "Kunde inte hämta dina inställningar. Försök senare."
     }
-  },
-  "usage": {
-    "title": "Flest poster",
-    "hint": "Användare med flest sparade poster först. Ett antal nära sin gräns markeras ⚠. Inaktivera eller ta bort en användare på dess sida.",
-    "show": "Visa",
-    "user": "Användare",
-    "accounts": "Konton",
-    "categories": "Kategorier",
-    "schedules": "Scheman",
-    "debts": "Skulder",
-    "transactions": "Transaktioner",
-    "total": "Totalt",
-    "disabled": "Inaktiverad",
-    "nearLimit": "Nära gränsen på {{count}}"
   }
 }
