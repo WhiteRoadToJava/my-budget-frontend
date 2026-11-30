@@ -219,7 +219,8 @@
     "deleteConfirmation": "Är du säker på att du vill ta bort detta? Det går inte att ångra.",
     "errorLoadingAccounts": "Det gick inte att ladda kontona.",
     "noSchedules": "Inga scheman än.",
-    "errorSameAccountTransfer": "Från- och tillkonto måste vara olika."
+    "errorSameAccountTransfer": "Från- och tillkonto måste vara olika.",
+    "chooseAccount": "Välj kontot."
   },
   "quota": {
     "accounts": "Du har nått gränsen på {{count}} konton.",
@@ -272,7 +273,8 @@
     "amount": "Belopp",
     "currency": "Valuta",
     "description": "Beskrivning",
-    "category": "Kategori"
+    "category": "Kategori",
+    "account": "Konto"
   },
   "updateAccount": {
     "title": "Uppdatera konto",
@@ -287,7 +289,8 @@
     "description": "Beskrivning",
     "date": "Datum",
     "category": "Kategori",
-    "name": "Namn"
+    "name": "Namn",
+    "account": "Konto"
   },
   "createSchedule": {
     "title": "Skapa planering",
@@ -320,7 +323,8 @@
     "description": "Ange beskrivning",
     "date": "Välj datum",
     "balance": "Ange saldo",
-    "nextExecutionDate": "Välj nästa körning"
+    "nextExecutionDate": "Välj nästa körning",
+    "chooseAccount": "Välj ett konto"
   },
   "CreateScheduledIncome": {
     "title": "Skapa planerad inkomst",
@@ -1163,9 +1167,6 @@
       "notesTooLong": "Högst 1000 tecken."
     },
     "addExpense": "+ Utgift",
-    "addIncome": "+ Inkomst",
-    "chooseAccountOut": "Från vilket konto gick pengarna?",
-    "chooseAccountIn": "Till vilket konto kom pengarna?",
-    "noAccounts": "Du har inget öppet konto. Skapa ett först på kontosidan."
+    "addIncome": "+ Inkomst"
   }
 }

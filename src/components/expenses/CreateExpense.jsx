@@ -11,11 +11,15 @@ import i18n from "../../configuration/i18n";
 import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
 import ProjectPicker from "../projects/ProjectPicker";
+import AccountField from "../inputs/AccountField";
 import { createdAtFor, isFutureDay, todayString } from "../../utils/transactions/transactionDate.js";
 import TransactionDateField from "../inputs/TransactionDateField.jsx";
 
 // currency: the currency of the account the money is in (empty = the account's first one)
-const CreateExpense = ({ isOpen, isClose, account, initialData, currency }) => {
+// accounts: opened without an account (from a project's page), the user picks one of these
+const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, currency, accounts }) => {
+  const [pickedAccount, setPickedAccount] = useState(null);
+  const account = givenAccount ?? pickedAccount;
   const queryClient = useQueryClient();
 
   const [expenseData, setExpenseData] = useState({
@@ -76,6 +80,10 @@ const CreateExpense = ({ isOpen, isClose, account, initialData, currency }) => {
   };
 
   const handleValidation = () => {
+    if (!account) {
+      setError({ hasError: true, message: i18n.t("messages.chooseAccount") });
+      return false;
+    }
     if (!expenseData.amount || parseFloat(expenseData.amount) <= 0) {
       setError({ hasError: true, message: i18n.t("messages.amountless") });
       return false;
@@ -102,6 +110,17 @@ const CreateExpense = ({ isOpen, isClose, account, initialData, currency }) => {
         <div className={styles.formContainer}>
           <h2>{i18n.t("createExpense.title")}</h2>
           <form onSubmit={handleCreateExpense}>
+            {!givenAccount && accounts && (
+              <div className={styles.inputContainer}>
+                <AccountField label={i18n.t("createExpense.account")} accounts={accounts} value={account}
+                  onChange={(picked) => {
+                    setPickedAccount(picked);
+                    setError({ hasError: false, message: "" });
+                    // the currency belongs to the account: the new account's first one
+                    setExpenseData((prev) => ({ ...prev, currency: "" }));
+                  }} />
+              </div>
+            )}
             <div className={styles.inputContainer}>
               <AmountWithCurrency
                 label={i18n.t("createExpense.amount")}
