@@ -1,0 +1,29 @@
+@use "../../variables" as variable;
+
+/* The admin's "most records" page; the table comes from admin.module.scss. */
+
+.size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  select {
+    width: auto;
+  }
+}
+
+// a count at 80% of its limit or more
+.near {
+  color: variable.$color-error;
+  font-weight: 600;
+}
+
+.userLink {
+  color: variable.$color-text;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}

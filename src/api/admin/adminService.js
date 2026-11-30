@@ -53,3 +53,12 @@ export const orderCurrencies = async (codes) => {
   const response = await api.put("/admin/currencies/order", { codes });
   return response.data;
 };
+
+
+// ---------- usage ----------
+
+// the users with the most records, most first
+export const getTopUsage = async (size = 20) => {
+  const response = await api.get("/admin/usage", { params: { size } });
+  return response.data;
+};
