@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Modal from "../modals/Modal";
 import FormInput from "../inputs/FormInput";
+import ProjectPicker from "../projects/ProjectPicker";
+import PartnerPicker from "../projects/PartnerPicker";
 import SearchableDropDown from "../elements/SearchableDropDown.jsx";
 import Button from "../btns/Button";
 import { ImagePicker } from "../ImagePicker.jsx";
@@ -44,6 +46,9 @@ const emptyTransfer = (sourceId = "", sourceCurrency = "") => ({
   exChangeRate: 1,
   amountReceived: "",
   description: "",
+  projectId: "",
+  partnerId: "",
+  partnerRole: "",
 });
 
 const hasAnyFee = (fees) =>
@@ -260,6 +265,7 @@ const TransferForm = ({
     if (feeError) return setError(i18n.t(feeError));
 
     if(isFutureDay(date)) return setError(i18n.t("transactionDate.future"));
+    if (transferData.partnerId && !transferData.partnerRole) return setError(i18n.t("partners.chooseRole"));
     mutation.mutate({
       ...transferData,
       sourceCurrency,
@@ -466,6 +472,10 @@ const TransferForm = ({
           value={date}
           onChange={setDate}
         />
+        <ProjectPicker value={transferData.projectId ?? ""} onChange={(id) => set({ projectId: id, partnerId: "", partnerRole: "" })} />
+        <PartnerPicker kind="transfer" projectId={transferData.projectId} value={transferData.partnerId ?? ""}
+          onChange={(id) => set({ partnerId: id })} role={transferData.partnerRole ?? ""} onRoleChange={(r) => set({ partnerRole: r })}
+          sourceAccountId={transferData.sourceAccount?.id} destinationAccountId={transferData.destinationAccount?.id} />
         <FormInput
           label={i18n.t("createTransfer.description")}
           name="description"

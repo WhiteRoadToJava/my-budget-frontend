@@ -10,17 +10,25 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import i18n from "../../configuration/i18n";
 import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
+import ProjectPicker from "../projects/ProjectPicker";
+import PartnerPicker from "../projects/PartnerPicker";
+import AccountField from "../inputs/AccountField";
 import { createdAtFor, isFutureDay, todayString } from "../../utils/transactions/transactionDate.js";
 import TransactionDateField from "../inputs/TransactionDateField.jsx";
 
 // currency: the currency of the account the money is in (empty = the account's first one)
-const CreateIncomse = ({ isOpen, isClose, account, initialData, currency }) => {
+// accounts: opened without an account (from a project's page), the user picks one of these
+const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, currency, accounts }) => {
+  const [pickedAccount, setPickedAccount] = useState(null);
+  const account = givenAccount ?? pickedAccount;
   const queryClient = useQueryClient();
   const [incomseData, setIncomseData] = useState({
     category: initialData?.category ?? "",
     amount: initialData?.amount ?? "",
     description: initialData?.description ?? "",
     image: null,
+    projectId: initialData?.projectId ?? "",
+    partnerId: initialData?.partnerId ?? "",
   });
   const [imageUrls, setImageUrls] = useState(null);
   const [date, setDate] = useState(todayString);
@@ -67,6 +75,10 @@ const CreateIncomse = ({ isOpen, isClose, account, initialData, currency }) => {
     setError({ hasError: false, message: "" }); // Clear error on input change
   };
   const handleValidation = () => {
+    if (!account) {
+      setError({ hasError: true, message: i18n.t("messages.chooseAccount") });
+      return false;
+    }
     if (!incomseData.amount || parseFloat(incomseData.amount) <= 0) {
       setError({
         hasError: true,
@@ -94,6 +106,17 @@ const CreateIncomse = ({ isOpen, isClose, account, initialData, currency }) => {
         <div className={styles.formContainer}>
         <h2>{i18n.t("createIncomse.title")}</h2>
         <form>
+          {!givenAccount && accounts && (
+            <div className={styles.inputContainer}>
+              <AccountField label={i18n.t("createIncomse.account")} accounts={accounts} value={account}
+                onChange={(picked) => {
+                  setPickedAccount(picked);
+                  setError({ hasError: false, message: "" });
+                  // the currency belongs to the account: the new account's first one
+                  setIncomseData((prev) => ({ ...prev, currency: "" }));
+                }} />
+            </div>
+          )}
           <div className={styles.inputContainer}>
             <AmountWithCurrency
               label={i18n.t("createIncomse.amount")}
@@ -108,6 +131,9 @@ const CreateIncomse = ({ isOpen, isClose, account, initialData, currency }) => {
           <div>
             <CategoryPicker type="incomse" value={incomseData.category} onChange={handleCategoryChange} />
           </div>
+          <ProjectPicker value={incomseData.projectId} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id, partnerId: "" }))} />
+          <PartnerPicker kind="incomse" projectId={incomseData.projectId} value={incomseData.partnerId ?? ""}
+            onChange={(id) => setIncomseData((prev) => ({ ...prev, partnerId: id }))} />
                     <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
           <div className={styles.inputContainer}>
             <FormInput

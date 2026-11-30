@@ -1,0 +1,171 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { closeProject, deleteProject, getProject, reopenProject } from "../../../api/projectService";
+import { getAccounts, getUserAllTransactions } from "../../../api/accountService";
+import ProjectFormModal from "../../../components/projects/ProjectFormModal";
+import ProjectTotals from "../../../components/projects/ProjectTotals";
+import ProjectQuickAdd from "../../../components/projects/ProjectQuickAdd";
+import PartnersSection from "../../../components/projects/PartnersSection";
+import TransactionList from "../../../components/transactions/TransactionList";
+import TransactionInfo from "../../../components/transactions/TransactionInfo";
+import Button from "../../../components/btns/Button";
+import { budgetUse, isClosed, projectRows } from "../../../utils/projects/projects";
+import { formatAmount } from "../../../utils/currencies/amountFormat";
+import overview from "../../../styles/components/overview/overview.module.scss";
+import styles from "../../../styles/pages/projects/projects.module.scss";
+import i18n from "../../../configuration/i18n";
+
+// One project: its money per currency, the budget, and the transactions linked to it.
+// The transactions come from the shared "transactions" query, so they are always up to date.
+const ProjectPage = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [editing, setEditing] = useState(false);
+  // "expense" | "incomse" while the quick add is open
+  const [adding, setAdding] = useState(null);
+  const [selected, setSelected] = useState(null);
+  const [error, setError] = useState("");
+
+  const projectQuery = useQuery({ queryKey: ["projects", id], queryFn: () => getProject(id) });
+  const transactionsQuery = useQuery({ queryKey: ["transactions"], queryFn: getUserAllTransactions });
+  const { data: accountsData } = useQuery({ queryKey: ["accounts"], queryFn: getAccounts });
+  const transactions = useMemo(() => transactionsQuery.data ?? [], [transactionsQuery.data]);
+  const rows = useMemo(() => projectRows(transactions, id), [transactions, id]);
+  // a transaction added, changed or cancelled (here or elsewhere) changes the project's numbers
+  // (the first load is skipped: the project was just fetched with them)
+  const transactionsUpdatedAt = transactionsQuery.dataUpdatedAt;
+  const seenUpdate = useRef(0);
+  useEffect(() => {
+    if (!transactionsUpdatedAt) return;
+    if (seenUpdate.current) queryClient.invalidateQueries({ queryKey: ["projects"] });
+    seenUpdate.current = transactionsUpdatedAt;
+  }, [transactionsUpdatedAt, queryClient]);
+
+  const refresh = (saved) => {
+    queryClient.setQueryData(["projects", id], saved);
+    queryClient.invalidateQueries({ queryKey: ["projects"] });
+  };
+  const status = useMutation({
+    mutationFn: (close) => (close ? closeProject(id) : reopenProject(id)),
+    onSuccess: refresh,
+    onError: () => setError(i18n.t("projects.errorSave")),
+  });
+  const removal = useMutation({
+    mutationFn: () => deleteProject(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
+      navigate("/user/projects");
+    },
+    onError: (err) =>
+      setError(i18n.t(err?.response?.status === 409 ? "projects.deleteInUse" : "projects.errorSave")),
+  });
+
+  const project = projectQuery.data;
+  if (projectQuery.isLoading) return <div className={overview.page}>{i18n.t("messages.loading")}</div>;
+  if (projectQuery.isError || !project) {
+    return (
+      <div className={overview.page}>
+        <p className={overview.empty}>{i18n.t("projects.notFound")}</p>
+        <Link className={overview.link} to="/user/projects">{i18n.t("projects.back")}</Link>
+      </div>
+    );
+  }
+
+  const closed = isClosed(project);
+  const budget = budgetUse(project);
+  const askDelete = () => {
+    setError("");
+    if (window.confirm(i18n.t("projects.deleteConfirm", { name: project.name }))) removal.mutate();
+  };
+
+  return (
+    <div className={overview.page}>
+      <Link className={overview.link} to="/user/projects">← {i18n.t("projects.back")}</Link>
+      <div className={styles.header}>
+        <h2 className={overview.title}>
+          {project.name}{" "}
+          <span className={`${styles.badge} ${closed ? styles.closed : ""}`}>
+            {closed ? i18n.t("projects.closed") : i18n.t(`projects.kinds.${project.kind ?? "MIXED"}`)}
+          </span>
+        </h2>
+        <div className={styles.actions}>
+          <Button variant="edit-outlined" text={i18n.t("projects.edit")} onClick={() => setEditing(true)} />
+          <Button variant={closed ? "secondary" : "cancel-outlined"} disabled={status.isPending}
+            text={i18n.t(closed ? "projects.reopen" : "projects.close")}
+            onClick={() => { setError(""); status.mutate(!closed); }} />
+          {project.transactions === 0 && (
+            <Button variant="delete-outlined" text={i18n.t("projects.delete")} onClick={askDelete}
+              disabled={removal.isPending} />
+          )}
+        </div>
+      </div>
+      {error && <p className={overview.negative} role="alert">{error}</p>}
+      {closed && <p className={overview.muted}>{i18n.t("projects.closedHint")}</p>}
+
+      <section className={overview.card} aria-labelledby="project-money">
+        <h3 id="project-money" className={overview.cardTitle}>{i18n.t("projects.money")}</h3>
+        <ProjectTotals totals={project.totals} />
+        <p className={overview.muted}>{i18n.t("projects.moneyRules")}</p>
+      </section>
+
+      <PartnersSection project={project} accounts={accountsData?.accounts ?? []} transactions={transactions} />
+
+      {(budget || project.notes || project.startDate || project.endDate) && (
+        <section className={overview.card} aria-labelledby="project-about">
+          <h3 id="project-about" className={overview.cardTitle}>{i18n.t("projects.about")}</h3>
+          {(project.startDate || project.endDate) && (
+            <p className={overview.muted}>
+              {i18n.t("projects.dates", { start: project.startDate || "…", end: project.endDate || "…" })}
+            </p>
+          )}
+          {budget && (
+            <div className={styles.budget}>
+              <p className={overview.muted}>
+                {i18n.t("projects.budgetUse", {
+                  spent: formatAmount(budget.spent, budget.currency),
+                  budget: formatAmount(budget.budget, budget.currency),
+                })}
+              </p>
+              <div className={overview.barTrack} role="progressbar" aria-valuemin={0} aria-valuemax={100}
+                aria-valuenow={Math.round(Math.min(budget.ratio, 1) * 100)}>
+                <div className={`${overview.barFill} ${budget.ratio > 1 ? styles.budgetOver : ""}`}
+                  style={{ width: `${Math.min(budget.ratio, 1) * 100}%` }} />
+              </div>
+            </div>
+          )}
+          {project.notes && <p className={styles.notes}>{project.notes}</p>}
+        </section>
+      )}
+
+      <section className={overview.card} aria-labelledby="project-rows">
+        <div className={overview.cardHeader}>
+          <h3 id="project-rows" className={overview.cardTitle}>{i18n.t("projects.transactions")}</h3>
+          {!closed && (
+            <div className={styles.actions}>
+              <Button variant="secondary" text={i18n.t("projects.addExpense")} onClick={() => setAdding("expense")} />
+              <Button variant="secondary" text={i18n.t("projects.addIncome")} onClick={() => setAdding("incomse")} />
+            </div>
+          )}
+        </div>
+        {transactionsQuery.isLoading ? (
+          <p className={overview.empty}>{i18n.t("messages.loading")}</p>
+        ) : (
+          <TransactionList transactions={rows} onSelect={setSelected} showAccount
+            emptyText={i18n.t(closed ? "projects.noTransactions" : "projects.noTransactionsHint")} />
+        )}
+      </section>
+
+      <TransactionInfo isOpen={!!selected} onClose={() => setSelected(null)} transaction={selected || {}}
+        accounts={accountsData?.accounts ?? []} transactions={transactions} />
+      {editing && <ProjectFormModal project={project} onClose={() => setEditing(false)} />}
+      {adding && (
+        <ProjectQuickAdd kind={adding} projectId={id} accounts={accountsData?.accounts ?? []}
+          onClose={() => setAdding(null)} />
+      )}
+    </div>
+  );
+};
+
+export default ProjectPage;

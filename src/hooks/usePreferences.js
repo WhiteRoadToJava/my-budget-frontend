@@ -43,3 +43,6 @@ export const useDefaultAccount = (accounts = []) => {
     const id = useSavedPreferences().defaultAccountId;
     return accounts.find((account) => account.id === id && !isArchived(account));
 };
+
+// the projects feature is on: menu item, "Project" field in the forms, report filter
+export const useProjectsEnabled = () => Boolean(useSavedPreferences().projectsEnabled);
