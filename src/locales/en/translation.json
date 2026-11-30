@@ -1,4 +1,8 @@
 {
+  "captcha": {
+    "needed": "Confirm that you are a person, then try again.",
+    "failed": "The check did not pass. Try again."
+  },
   "passwordPolicy": {
     "title": "Your password must have:",
     "length": "At least 8 characters",
@@ -861,19 +865,19 @@
       "noPaste": "Pasting is turned off here. Type the email by hand."
     },
     "usage": {
-        "title": "Flest poster",
-        "hint": "Användare med flest sparade poster först. Ett antal nära sin gräns markeras ⚠. Inaktivera eller ta bort en användare på dess sida.",
-        "show": "Visa",
-        "user": "Användare",
-        "accounts": "Konton",
-        "categories": "Kategorier",
-        "schedules": "Scheman",
-        "debts": "Skulder",
-        "transactions": "Transaktioner",
-        "total": "Totalt",
-        "disabled": "Inaktiverad",
-        "nearLimit": "Nära gränsen på {{count}}"
-      }
+      "title": "Flest poster",
+      "hint": "Användare med flest sparade poster först. Ett antal nära sin gräns markeras ⚠. Inaktivera eller ta bort en användare på dess sida.",
+      "show": "Visa",
+      "user": "Användare",
+      "accounts": "Konton",
+      "categories": "Kategorier",
+      "schedules": "Scheman",
+      "debts": "Skulder",
+      "transactions": "Transaktioner",
+      "total": "Totalt",
+      "disabled": "Inaktiverad",
+      "nearLimit": "Nära gränsen på {{count}}"
+    }
   },
   "nav": {
     "userMenu": "Account menu",

@@ -9,6 +9,8 @@ import LoadingSpinner from "../displays/LoadingSpinner.jsx";
 import { useAuth } from "../../contexts/AuthContext.jsx";
 import i18n from "../../configuration/i18n.js";
 import { minutesToWait } from "../../utils/auth/tooManyAttempts.js";
+import Turnstile from "./Turnstile.jsx";
+import { TURNSTILE_SITE_KEY } from "../../utils/auth/turnstile.js";
 
 export default function LoginComponent() {
   const [user, setUser] = useState({ username: "", password: "" });
@@ -16,6 +18,11 @@ export default function LoginComponent() {
   // true when the backend answered 403 ACCOUNT_NOT_ACTIVATED
   const [needsActivation, setNeedsActivation] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  // after wrong passwords the backend wants the Cloudflare check; a token works once
+  const [wrongTries, setWrongTries] = useState(0);
+  const [captchaNeeded, setCaptchaNeeded] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaRound, setCaptchaRound] = useState(0);
   const navigation = useNavigate();
   const { login, currentUser, loading } = useAuth();
 
@@ -41,24 +48,34 @@ export default function LoginComponent() {
     e.preventDefault();
     setErrorMessage("");
     setNeedsActivation(false);
+    if (captchaNeeded && TURNSTILE_SITE_KEY && !captchaToken) {
+      setErrorMessage(i18n.t("captcha.needed"));
+      return;
+    }
     setIsLoading(true);
     try {
-      await login(user);
+      await login({ ...user, captchaToken });
     } catch (error) {
+      if (captchaNeeded) setCaptchaRound((r) => r + 1);
       const status = error.response?.status;
       const code = error.response?.data?.code;
       const wait = minutesToWait(error);
-      if (wait !== null) {
+      if (status === 400 && code === "CAPTCHA_REQUIRED") {
+        setCaptchaNeeded(true);
+        setErrorMessage(i18n.t("captcha.needed"));
+      } else if (wait !== null) {
         setErrorMessage(i18n.t("login.tooManyAttempts", { count: wait }));
       } else if (status === 403 && code === "ACCOUNT_NOT_ACTIVATED") {
         setNeedsActivation(true);
         setErrorMessage(i18n.t("activation.notActivated"));
       } else if (status === 401) {
+        // the backend asks for the check from the second wrong password: show it already
+        if (wrongTries + 1 >= 2) setCaptchaNeeded(true);
+        setWrongTries((n) => n + 1);
         setErrorMessage(i18n.t("login.invalidCredentials"));
       } else {
         setErrorMessage(i18n.t("login.genericError"));
       }
-      
     } finally {
       setIsLoading(false);
     }
@@ -75,6 +92,7 @@ export default function LoginComponent() {
           <Link to="/auth/forgot-password" className={styles.forgotPassword}>{i18n.t("login.forgotPassword")}</Link>
           {errorMessage && <p className={styles.errorMessage} role="alert">{errorMessage}</p>}
           {needsActivation && <ResendActivation email={user.username} />}
+          {captchaNeeded && <Turnstile onToken={setCaptchaToken} round={captchaRound} />}
           {isLoading ? (
             <div className={styles.spinner}><LoadingSpinner /></div>
           ) : (
