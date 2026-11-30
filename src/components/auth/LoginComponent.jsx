@@ -11,6 +11,7 @@ import i18n from "../../configuration/i18n.js";
 import { minutesToWait } from "../../utils/auth/tooManyAttempts.js";
 import Turnstile from "./Turnstile.jsx";
 import { TURNSTILE_SITE_KEY } from "../../utils/auth/turnstile.js";
+import PasswordInput from "../inputs/PasswordInput.jsx";
 
 export default function LoginComponent() {
   const [user, setUser] = useState({ username: "", password: "" });
@@ -88,8 +89,7 @@ export default function LoginComponent() {
       <div className={styles.lForm}>
         <form className={styles.form} onSubmit={handleSubmit}>
           <input className={styles.input} type="text" placeholder={i18n.t("login.username")} value={user.username} onChange={handleInputChange} name="username" autoComplete="username" required />
-          <input className={styles.input} type="password" placeholder={i18n.t("login.password")} value={user.password} name="password" onChange={handleInputChange} autoComplete="current-password" required />
-          <Link to="/auth/forgot-password" className={styles.forgotPassword}>{i18n.t("login.forgotPassword")}</Link>
+          <PasswordInput className={styles.input} placeholder={i18n.t("login.password")} value={user.password} name="password" onChange={handleInputChange} autoComplete="current-password" required />          <Link to="/auth/forgot-password" className={styles.forgotPassword}>{i18n.t("login.forgotPassword")}</Link>
           {errorMessage && <p className={styles.errorMessage} role="alert">{errorMessage}</p>}
           {needsActivation && <ResendActivation email={user.username} />}
           {captchaNeeded && <Turnstile onToken={setCaptchaToken} round={captchaRound} />}

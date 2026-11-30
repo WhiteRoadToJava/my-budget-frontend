@@ -1,4 +1,5 @@
 {
+  "password": { "show": "Visa lösenord", "hide": "Dölj lösenord" },
   "captcha": {
     "needed": "Bekräfta att du är en människa och försök sedan igen.",
     "failed": "Kontrollen gick inte igenom. Försök igen."

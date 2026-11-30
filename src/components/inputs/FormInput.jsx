@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import styles from "../../styles/inputs/formInput.module.scss";
 import Error from "../../components/icons/states/Error.jsx";
 import Success from "../../components/icons/states/Success.jsx";
+import PasswordInput from "./PasswordInput.jsx";
 
 export default function FormInput({
   label,
@@ -18,6 +19,8 @@ export default function FormInput({
   success,
   ...restProps
 }) {
+    // a password field gets the eye button
+  const Field = type === "password" ? PasswordInput : "input";
   return (
     <div
       className={`${styles.formInput} ${error ? styles.hasError : ""} ${

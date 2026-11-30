@@ -11,6 +11,7 @@ import { validateRegisterUser } from "../../validators/validateRegisterUser.js";
 import i18n from "../../configuration/i18n.js";
 import Turnstile from "./Turnstile.jsx";
 import { TURNSTILE_SITE_KEY } from "../../utils/auth/turnstile.js";
+import PasswordInput from "../inputs/PasswordInput.jsx";
 
 const initialProfile = {
   username: "",
@@ -173,9 +174,8 @@ export default function RegisterComponent() {
             <p className={styles.fieldError} role="alert">{fieldError.message}</p>
           )}
 
-          <input
+          <PasswordInput
             className={inputClass("password")}
-            type="password"
             placeholder={i18n.t("register.password")}
             value={profile.password}
             onChange={handleInputChange}
