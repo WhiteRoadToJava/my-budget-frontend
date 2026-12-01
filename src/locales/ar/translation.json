@@ -1192,7 +1192,9 @@
       "notesTooLong": "الحد الأقصى 1000 حرف."
     },
     "addExpense": "+ مصروف",
-    "addIncome": "+ دخل"
+    "addIncome": "+ دخل",
+    "reportPdf": "تقرير PDF",
+    "reportFile": "تقرير-مشروع"
   },
   "partners": {
     "title": "الشركاء",

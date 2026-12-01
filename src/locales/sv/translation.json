@@ -1167,7 +1167,9 @@
       "notesTooLong": "Högst 1000 tecken."
     },
     "addExpense": "+ Utgift",
-    "addIncome": "+ Inkomst"
+    "addIncome": "+ Inkomst",
+    "reportPdf": "Rapport PDF",
+    "reportFile": "projektrapport"
   },
   "partners": {
     "title": "Delägare",

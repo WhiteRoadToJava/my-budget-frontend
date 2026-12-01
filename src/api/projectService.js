@@ -53,3 +53,15 @@ export const updateSale = async (id, saleId, sale) =>
 export const deleteSale = async (id, saleId) => {
   await api.delete(`/user/projects/${id}/sales/${saleId}`);
 };
+
+// ---------- phase 4: PDFs ----------
+
+// one client's statement in a project, as a PDF Blob in the user's language
+export const downloadClientStatementPdf = async (projectId, clientId, lang) =>
+  (await api.get(`/user/projects/${projectId}/clients/${clientId}/statement.pdf`, {
+    params: { lang }, responseType: "blob",
+  })).data;
+
+// the project report (money, sales, stock, clients, partners), as a PDF Blob
+export const downloadProjectReportPdf = async (projectId, lang) =>
+  (await api.get(`/user/projects/${projectId}/report.pdf`, { params: { lang }, responseType: "blob" })).data;

@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { closeProject, deleteProject, getProject, reopenProject } from "../../../api/projectService";
+import { closeProject, deleteProject, downloadProjectReportPdf, getProject, reopenProject } from "../../../api/projectService";
+import { usePdf } from "../../../hooks/usePdf";
+import { pdfFileName } from "../../../utils/projects/pdf";
 import { getAccounts, getUserAllTransactions } from "../../../api/accountService";
 import ProjectFormModal from "../../../components/projects/ProjectFormModal";
 import ProjectTotals from "../../../components/projects/ProjectTotals";
@@ -64,6 +66,8 @@ const ProjectPage = () => {
   });
 
   const project = projectQuery.data;
+  const report = usePdf(() => downloadProjectReportPdf(id, i18n.language),
+    pdfFileName(project?.name, i18n.t("projects.reportFile")));
   if (projectQuery.isLoading) return <div className={overview.page}>{i18n.t("messages.loading")}</div>;
   if (projectQuery.isError || !project) {
     return (
@@ -92,6 +96,11 @@ const ProjectPage = () => {
           </span>
         </h2>
         <div className={styles.actions}>
+          <Button variant="secondary" disabled={report.busy} onClick={report.download}
+            text={report.busy ? i18n.t("share.pdfPreparing") : i18n.t("projects.reportPdf")} />
+          {report.canShare && (
+            <Button variant="secondary" disabled={report.busy} text={i18n.t("share.pdfShare")} onClick={report.share} />
+          )}
           <Button variant="edit-outlined" text={i18n.t("projects.edit")} onClick={() => setEditing(true)} />
           <Button variant={closed ? "secondary" : "cancel-outlined"} disabled={status.isPending}
             text={i18n.t(closed ? "projects.reopen" : "projects.close")}
@@ -103,6 +112,7 @@ const ProjectPage = () => {
         </div>
       </div>
       {error && <p className={overview.negative} role="alert">{error}</p>}
+      {report.error && <p className={overview.negative} role="alert">{report.error}</p>}
       {closed && <p className={overview.muted}>{i18n.t("projects.closedHint")}</p>}
 
       <section className={overview.card} aria-labelledby="project-money">

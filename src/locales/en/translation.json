@@ -1183,7 +1183,9 @@
       "notesTooLong": "At most 1000 characters."
     },
     "addExpense": "+ Expense",
-    "addIncome": "+ Income"
+    "addIncome": "+ Income",
+    "reportPdf": "Report PDF",
+    "reportFile": "project-report"
   },
   "partners": {
     "title": "Partners",

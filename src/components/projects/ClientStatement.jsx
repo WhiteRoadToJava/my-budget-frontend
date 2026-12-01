@@ -1,6 +1,9 @@
 import React from "react";
 import Modal from "../modals/Modal";
 import Button from "../btns/Button";
+import { downloadClientStatementPdf } from "../../api/projectService";
+import { usePdf } from "../../hooks/usePdf";
+import { pdfFileName } from "../../utils/projects/pdf";
 import { formatAmount } from "../../utils/currencies/amountFormat";
 import { clientStatementRows, clientStatementText } from "../../utils/projects/sales";
 import formStyles from "../../styles/components/debts/debtForm.module.scss";
@@ -21,6 +24,8 @@ const ClientStatement = ({ client, project, sales = [], transactions = [], onClo
   });
   const text = clientStatementText({ projectName: project.name, client, rows, money: formatAmount, day, t });
   const phone = String(client.phone ?? "").replace(/[^\d]/g, "");
+  const pdf = usePdf(() => downloadClientStatementPdf(project.id, client.id, i18n.language),
+    pdfFileName(client.name, project.name));
   const openWhatsApp = () =>
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 
@@ -57,8 +62,13 @@ const ClientStatement = ({ client, project, sales = [], transactions = [], onClo
           </ul>
         )}
 
+        {pdf.error && <p className={formStyles.errorMessage} role="alert">{pdf.error}</p>}
         <div className={`${styles.actions} ${styles.statementActions}`}>
-          <Button variant="cancel" type="button" text={i18n.t("buttons.close")} onClick={onClose} />
+          <Button variant="secondary" type="button" disabled={pdf.busy}
+            text={pdf.busy ? i18n.t("share.pdfPreparing") : i18n.t("share.pdfDownload")} onClick={pdf.download} />
+          {pdf.canShare && (
+            <Button variant="secondary" type="button" disabled={pdf.busy} text={i18n.t("share.pdfShare")} onClick={pdf.share} />
+          )}
           <Button type="button" text={i18n.t("share.whatsapp")} onClick={openWhatsApp} />
         </div>
       </div>
