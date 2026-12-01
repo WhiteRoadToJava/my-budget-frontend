@@ -103,3 +103,40 @@ export const partnerStatementText = ({ projectName, partner, rows, money, day, t
   }
   return lines.join("\n");
 };
+
+
+
+// The same person in several projects: grouped by the account linked to him, else by his
+// name (spaces and letter case ignored). Each person: his projects and his totals per currency.
+export const partnersAcrossProjects = (projects = []) => {
+  const people = new Map();
+  for (const project of projects) {
+    for (const partner of project.partners ?? []) {
+      const key = partner.accountId
+        ? `account:${partner.accountId}`
+        : `name:${String(partner.name).trim().toLowerCase().replace(/\s+/g, " ")}`;
+      if (!people.has(key)) {
+        people.set(key, { key, name: partner.name, accountId: partner.accountId ?? null, projects: [], totals: [] });
+      }
+      const person = people.get(key);
+      person.projects.push({
+        projectId: project.id,
+        projectName: project.name,
+        closed: project.status === "CLOSED",
+        share: partner.share,
+        amounts: partner.amounts ?? [],
+      });
+      for (const a of partner.amounts ?? []) {
+        let total = person.totals.find((t) => t.currency === a.currency);
+        if (!total) {
+          total = { currency: a.currency, capital: 0, profitShare: 0, received: 0, due: 0 };
+          person.totals.push(total);
+        }
+        for (const field of ["capital", "profitShare", "received", "due"]) {
+          total[field] = Math.round((total[field] + a[field]) * 100) / 100;
+        }
+      }
+    }
+  }
+  return [...people.values()].sort((a, b) => a.name.localeCompare(b.name));
+};

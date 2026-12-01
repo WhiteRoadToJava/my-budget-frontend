@@ -23,3 +23,12 @@ export const deleteProject = async (id) => {
 // the whole partners list: [{ id?, name, accountId?, share }], shares adding up to 100
 export const updatePartners = async (id, partners) =>
   (await api.put(`/user/projects/${id}/partners`, partners)).data;
+
+
+
+// one partner's statement in a project as a PDF (made by the backend): a Blob to save or share
+export const downloadPartnerStatementPdf = async (projectId, partnerId, lang) =>
+  (await api.get(`/user/projects/${projectId}/partners/${partnerId}/statement.pdf`, {
+    params: { lang },
+    responseType: "blob",
+  })).data;

@@ -1219,6 +1219,9 @@
       "total": "Andelarna måste bli 100 %."
     },
     "statementTitle": "Delägarutdrag",
-    "project": "Projekt"
+    "project": "Projekt",
+    "pageTitle": "Alla delägare",
+    "pageHint": "Varje person i alla sina projekt: vad han har kvar att få totalt och hans andel i varje projekt. Samma person känns igen på kontot som är kopplat till honom, annars på namnet.",
+    "pageEmpty": "Inget projekt har delägare än."
   }
 }

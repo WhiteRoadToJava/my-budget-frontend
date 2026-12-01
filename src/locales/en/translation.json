@@ -1235,6 +1235,9 @@
       "total": "The shares must add up to 100%."
     },
     "statementTitle": "Partner statement",
-    "project": "Project"
+    "project": "Project",
+    "pageTitle": "All partners",
+    "pageHint": "Each person in all his projects: what is still due to him in total, and his share in each project. The same person is found by the account linked to him, else by his name.",
+    "pageEmpty": "No project has partners yet."
   }
 }

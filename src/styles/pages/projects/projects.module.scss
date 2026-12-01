@@ -224,3 +224,18 @@
 .statementActions {
   margin-top: 1rem;
 }
+
+
+
+
+// a person's projects on the partners page
+.personProjects {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid variable.$color-border;
+  padding-top: 0.6rem;
+}
