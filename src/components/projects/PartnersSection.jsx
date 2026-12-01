@@ -72,8 +72,8 @@ const PartnersSection = ({ project, accounts, transactions }) => {
 
       {editing && <PartnersFormModal project={project} accounts={accounts} onClose={() => setEditing(false)} />}
       {open && (
-        <PartnerStatement partner={open} projectId={project.id} transactions={transactions} onClose={() => setOpen(null)} />
-      )}
+        <PartnerStatement partner={open} projectId={project.id} projectName={project.name} transactions={transactions}
+          onClose={() => setOpen(null)} />      )}
     </section>
   );
 };

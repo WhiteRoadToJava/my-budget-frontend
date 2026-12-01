@@ -1233,6 +1233,8 @@
       "nameRequired": "Write each partner's name.",
       "shareRange": "Each share is between 0 and 100.",
       "total": "The shares must add up to 100%."
-    }
+    },
+    "statementTitle": "Partner statement",
+    "project": "Project"
   }
 }

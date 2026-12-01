@@ -69,3 +69,35 @@ describe("partner rows", () => {
     expect(json.partners.roles.DISTRIBUTION).toBeTruthy();
   });
 });
+
+
+
+
+
+describe("partner statement text", () => {
+  it("has his numbers and his lines", async () => {
+    const { partnerStatementText } = await import("../projects/partners");
+    const text = partnerStatementText({
+      projectName: "Land",
+      partner: { name: "Ahmad", share: 50, amounts: [{ currency: "USD", capital: 3000, profitShare: 1000, received: 4500, due: -500 }] },
+      rows: [{ type: "out-transfer", partnerRole: "CAPITAL", amount: 3000, currency: "USD", createdAt: "2026-11-02", description: "his part" }],
+      money: (a, c) => `${a} ${c}`,
+      day: (d) => d,
+      t: (key, v) => (v ? `${key}:${JSON.stringify(v)}` : key),
+    });
+    expect(text.split("\n")).toEqual([
+      "partners.statementTitle: Ahmad",
+      "partners.project: Land",
+      'partners.shareOf:{"share":50}',
+      "",
+      "— USD —",
+      "partners.capital: 3000 USD",
+      "partners.profitShare: 1000 USD",
+      "partners.received: 4500 USD",
+      "partners.overpaid: 500 USD",
+      "",
+      "partners.movements:",
+      "2026-11-02  partners.kinds.capital  3000 USD · his part",
+    ]);
+  });
+});

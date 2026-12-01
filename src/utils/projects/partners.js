@@ -71,3 +71,35 @@ export const partnerStatementRows = (transactions = [], projectId, partnerId) =>
     .filter((t) => t.projectId === projectId && t.partnerId === partnerId)
     .filter((t) => !t.cancelled && !t.reversal && isPartnerSide(t))
     .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
+
+
+
+
+
+// The partner's statement as text for WhatsApp: his numbers per currency, then his lines.
+// money(amount, currency) formats an amount; t is i18n.t
+export const partnerStatementText = ({ projectName, partner, rows, money, day, t }) => {
+  const lines = [
+    `${t("partners.statementTitle")}: ${partner.name}`,
+    `${t("partners.project")}: ${projectName}`,
+    t("partners.shareOf", { share: partner.share }),
+  ];
+  for (const a of partner.amounts) {
+    lines.push(
+      "",
+      `— ${a.currency} —`,
+      `${t("partners.capital")}: ${money(a.capital, a.currency)}`,
+      `${t("partners.profitShare")}: ${money(a.profitShare, a.currency)}`,
+      `${t("partners.received")}: ${money(a.received, a.currency)}`,
+      `${t(a.due < 0 ? "partners.overpaid" : "partners.due")}: ${money(Math.abs(a.due), a.currency)}`,
+    );
+  }
+  if (rows.length > 0) {
+    lines.push("", t("partners.movements") + ":");
+    for (const row of rows) {
+      const note = row.description ? ` · ${row.description}` : "";
+      lines.push(`${day(row.createdAt)}  ${t(`partners.kinds.${partnerRowKind(row)}`)}  ${money(row.amount, row.currency)}${note}`);
+    }
+  }
+  return lines.join("\n");
+};

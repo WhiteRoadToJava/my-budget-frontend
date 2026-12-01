@@ -1217,6 +1217,8 @@
       "nameRequired": "Skriv varje delägares namn.",
       "shareRange": "Varje andel är mellan 0 och 100.",
       "total": "Andelarna måste bli 100 %."
-    }
+    },
+    "statementTitle": "Delägarutdrag",
+    "project": "Projekt"
   }
 }
