@@ -7,6 +7,7 @@ import ProjectFormModal from "../../../components/projects/ProjectFormModal";
 import ProjectTotals from "../../../components/projects/ProjectTotals";
 import ProjectQuickAdd from "../../../components/projects/ProjectQuickAdd";
 import PartnersSection from "../../../components/projects/PartnersSection";
+import SalesSection from "../../../components/projects/SalesSection";
 import TransactionList from "../../../components/transactions/TransactionList";
 import TransactionInfo from "../../../components/transactions/TransactionInfo";
 import Button from "../../../components/btns/Button";
@@ -23,7 +24,7 @@ const ProjectPage = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
-  // "expense" | "incomse" while the quick add is open
+  // "expense" | "incomse" while the quick add is open, "sale" while the sale form is open
   const [adding, setAdding] = useState(null);
   const [selected, setSelected] = useState(null);
   const [error, setError] = useState("");
@@ -95,7 +96,7 @@ const ProjectPage = () => {
           <Button variant={closed ? "secondary" : "cancel-outlined"} disabled={status.isPending}
             text={i18n.t(closed ? "projects.reopen" : "projects.close")}
             onClick={() => { setError(""); status.mutate(!closed); }} />
-          {project.transactions === 0 && (
+          {project.transactions === 0 && !project.saleLines && (
             <Button variant="delete-outlined" text={i18n.t("projects.delete")} onClick={askDelete}
               disabled={removal.isPending} />
           )}
@@ -109,6 +110,9 @@ const ProjectPage = () => {
         <ProjectTotals totals={project.totals} />
         <p className={overview.muted}>{i18n.t("projects.moneyRules")}</p>
       </section>
+
+      <SalesSection project={project} accounts={accountsData?.accounts ?? []} transactions={transactions}
+        closed={closed} adding={adding === "sale"} onAddingDone={() => setAdding(null)} />
 
       <PartnersSection project={project} accounts={accountsData?.accounts ?? []} transactions={transactions} />
 
@@ -146,6 +150,7 @@ const ProjectPage = () => {
             <div className={styles.actions}>
               <Button variant="secondary" text={i18n.t("projects.addExpense")} onClick={() => setAdding("expense")} />
               <Button variant="secondary" text={i18n.t("projects.addIncome")} onClick={() => setAdding("incomse")} />
+              <Button variant="secondary" text={i18n.t("sales.addSale")} onClick={() => setAdding("sale")} />
             </div>
           )}
         </div>
@@ -160,7 +165,7 @@ const ProjectPage = () => {
       <TransactionInfo isOpen={!!selected} onClose={() => setSelected(null)} transaction={selected || {}}
         accounts={accountsData?.accounts ?? []} transactions={transactions} />
       {editing && <ProjectFormModal project={project} onClose={() => setEditing(false)} />}
-      {adding && (
+      {(adding === "expense" || adding === "incomse") && (
         <ProjectQuickAdd kind={adding} projectId={id} accounts={accountsData?.accounts ?? []}
           onClose={() => setAdding(null)} />
       )}

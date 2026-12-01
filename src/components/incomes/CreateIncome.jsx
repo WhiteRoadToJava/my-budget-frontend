@@ -12,6 +12,8 @@ import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
 import ProjectPicker from "../projects/ProjectPicker";
 import PartnerPicker from "../projects/PartnerPicker";
+import ClientPicker from "../projects/ClientPicker";
+import { clientFields, validateClientPayment } from "../../utils/projects/sales";
 import AccountField from "../inputs/AccountField";
 import { createdAtFor, isFutureDay, todayString } from "../../utils/transactions/transactionDate.js";
 import TransactionDateField from "../inputs/TransactionDateField.jsx";
@@ -29,6 +31,9 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
     image: null,
     projectId: initialData?.projectId ?? "",
     partnerId: initialData?.partnerId ?? "",
+    clientId: initialData?.clientId ?? "",
+    settledCurrency: "",
+    settledAmount: "",
   });
   const [imageUrls, setImageUrls] = useState(null);
   const [date, setDate] = useState(todayString);
@@ -59,6 +64,7 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
     // Implement the logic to create an incomse using the API
     nutation.mutate({
       ...incomseData,
+      ...clientFields(incomseData, chosenCurrency),
       account: { id: account?.id || "" },
       currency: chosenCurrency,
       image: imageUrls || null,
@@ -88,6 +94,11 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
     }
     if (!incomseData.category) {
       setError({ hasError: true, message: i18n.t("messages.categoryRequired") });
+      return false;
+    }
+    const clientProblem = validateClientPayment(incomseData, chosenCurrency);
+    if (clientProblem) {
+      setError({ hasError: true, message: i18n.t(clientProblem) });
       return false;
     }
     if(isFutureDay(date)){
@@ -131,9 +142,11 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
           <div>
             <CategoryPicker type="incomse" value={incomseData.category} onChange={handleCategoryChange} />
           </div>
-          <ProjectPicker value={incomseData.projectId} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id, partnerId: "" }))} />
+          <ProjectPicker value={incomseData.projectId} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id, partnerId: "", clientId: "" }))} />
           <PartnerPicker kind="incomse" projectId={incomseData.projectId} value={incomseData.partnerId ?? ""}
             onChange={(id) => setIncomseData((prev) => ({ ...prev, partnerId: id }))} />
+          <ClientPicker projectId={incomseData.projectId} value={incomseData} incomeCurrency={chosenCurrency}
+            onChange={(patch) => { setIncomseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
                     <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
           <div className={styles.inputContainer}>
             <FormInput

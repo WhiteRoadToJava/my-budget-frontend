@@ -14,6 +14,8 @@ import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
 import ProjectPicker from "../projects/ProjectPicker";
 import PartnerPicker from "../projects/PartnerPicker";
+import ClientPicker from "../projects/ClientPicker";
+import { clientFields, validateClientPayment } from "../../utils/projects/sales";
 
 const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
   const [incomseData, setIncomseData] = useState({
@@ -79,7 +81,13 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
 
   const handleUpdateIncomse = async (e) => {
     e.preventDefault(); // avoid form submission causing page reload
-    nutation.mutate(incomseData);
+    const incomeCurrency = incomseData.currency || firstCurrency(recordAccount);
+    const clientProblem = validateClientPayment(incomseData, incomeCurrency);
+    if (clientProblem) {
+      setError({ hasError: true, message: i18n.t(clientProblem) });
+      return;
+    }
+    nutation.mutate({ ...incomseData, ...clientFields(incomseData, incomeCurrency) });
   };
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -122,9 +130,12 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
                 onChange={(key) => setIncomseData((prev) => ({ ...prev, category: key }))}
               />
             </div>
-            <ProjectPicker value={incomseData.projectId ?? ""} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id, partnerId: "" }))} />
+            <ProjectPicker value={incomseData.projectId ?? ""} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id, partnerId: "", clientId: "" }))} />
             <PartnerPicker kind="incomse" projectId={incomseData.projectId} value={incomseData.partnerId ?? ""}
               onChange={(id) => setIncomseData((prev) => ({ ...prev, partnerId: id }))} />
+            <ClientPicker projectId={incomseData.projectId} value={incomseData}
+              incomeCurrency={incomseData.currency || firstCurrency(recordAccount)}
+              onChange={(patch) => { setIncomseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
             <div className={styles.inputContainer}>
               <FormInput
                 label={i18n.t("updateIncomse.description")}
