@@ -3,6 +3,8 @@ import styles from "../../styles/components/expenses/createExpense.module.scss";
 import Button from "../btns/Button.jsx";
 import Modal from "../modals/Modal.jsx";
 import FormInput from "../inputs/FormInput.jsx";
+import ProjectPicker from "../projects/ProjectPicker";
+import PartnerPicker from "../projects/PartnerPicker";
 import DropDown from "../elements/DropDown.jsx";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { getTransferById, updateTransfer } from "../../api/transferServce.js";
@@ -145,6 +147,9 @@ useEffect(() => {
     if (feeError) {
       return setError({ hasError: true, message: i18n.t(feeError) });
     }
+    if (transferData.partnerId && !transferData.partnerRole) {
+      return setError({ hasError: true, message: i18n.t("partners.chooseRole") });
+    }
     mutation.mutate({
       ...transferData,
       amountSent: Number(transferData.amountSent),
@@ -219,6 +224,13 @@ useEffect(() => {
             fees={fees}
             accounts={accountsList}
           />
+
+          <ProjectPicker value={transferData.projectId ?? ""}
+            onChange={(id) => setTransferData((prev) => ({ ...prev, projectId: id, partnerId: "", partnerRole: "" }))} />
+          <PartnerPicker kind="transfer" projectId={transferData.projectId} value={transferData.partnerId ?? ""}
+            onChange={(id) => setTransferData((prev) => ({ ...prev, partnerId: id }))}
+            role={transferData.partnerRole ?? ""} onRoleChange={(r) => setTransferData((prev) => ({ ...prev, partnerRole: r }))}
+            sourceAccountId={transferData.sourceAccount?.id} destinationAccountId={transferData.destinationAccount?.id} />
 
           <FormInput
             label={i18n.t("updateTransfer.description")}

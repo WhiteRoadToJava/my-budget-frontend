@@ -71,3 +71,7 @@
 .incomeFill {
   background: variable.$color-success;
 }
+// with the projects feature on: without projects / all / one project
+.projectFilter {
+  max-width: 20rem;
+}

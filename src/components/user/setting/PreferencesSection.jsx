@@ -132,7 +132,24 @@ const PreferencesSection = () => {
             <p className={styles.label}>{i18n.t("settings.preferences.amountDisplayHint")}</p>
           </div>
 
-                    <div className={styles.accountPicker}>
+          <div>
+            <Choices
+              id="settings-projects"
+              title={i18n.t("settings.preferences.projects")}
+              options={[
+                { value: "OFF", label: i18n.t("settings.preferences.projectsOff") },
+                { value: "ON", label: i18n.t("settings.preferences.projectsOn") },
+              ]}
+              value={preferences.projectsEnabled ? "ON" : "OFF"}
+              onChoose={(choice) => {
+                if ((choice === "ON") !== Boolean(preferences.projectsEnabled)) mutate({ projectsEnabled: choice === "ON" });
+              }}
+              disabled={busy}
+            />
+            <p className={styles.label}>{i18n.t("settings.preferences.projectsHint")}</p>
+          </div>
+
+          <div className={styles.accountPicker}>
             <SearchableDropDown
               label={i18n.t("settings.preferences.defaultAccount")}
               placeholder={i18n.t("settings.preferences.notChosen")}

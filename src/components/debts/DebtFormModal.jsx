@@ -16,6 +16,7 @@ import {
 } from "../../utils/debts/debtForms";
 import i18n from "../../configuration/i18n";
 import { useBaseCurrency } from "../../hooks/usePreferences";
+import { quotaMessage } from "../../utils/quota";
 
 // Create (no debt) or edit (debt given). After movements exist the backend
 // refuses to change direction and currency, so those fields are locked.
@@ -35,7 +36,7 @@ const DebtFormModal = ({ onClose, debt, hasMovements = false, onSaved }) => {
       onSaved?.(saved);
       onClose();
     },
-    onError: (err) => setError(i18n.t(debtErrorKey(err, "debts.errorSave"))),
+    onError: (err) => setError(quotaMessage(err) ?? i18n.t(debtErrorKey(err, "debts.errorSave"))),
   });
 
   const set = (name, value) => {

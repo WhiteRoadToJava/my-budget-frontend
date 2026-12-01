@@ -7,6 +7,7 @@ import { EMOJI_CHOICES, categoryLabel } from "../../utils/categories/categories"
 import sheet from "../../styles/components/forms/formSheet.module.scss";
 import styles from "../../styles/components/categories/categoriesPage.module.scss";
 import i18n from "../../configuration/i18n";
+import { quotaMessage } from "../../utils/quota";
 
 const MAX_NAME = 40;
 
@@ -27,7 +28,7 @@ const CategoryFormModal = ({ category, type, onClose, onDone }) => {
     queryClient.invalidateQueries({ queryKey: ["categories"] });
     onDone(message);
   };
-  const failed = () => setError(i18n.t("categories.page.error"));
+  const failed = (err) => setError(quotaMessage(err) ?? i18n.t("categories.page.error"));
 
   const save = useMutation({
     mutationFn: () =>

@@ -11,6 +11,7 @@ import i18n from "../../configuration/i18n.js";
 import layout from "../../styles/pages/auth/register.module.scss";
 import styles from "../../styles/auth/activation.module.scss";
 import form from "../../styles/auth/resetPassword.module.scss";
+import PasswordInput from "../../components/inputs/PasswordInput.jsx";
 
 // form | success | invalid | expired
 export default function ResetPassword() {
@@ -72,9 +73,8 @@ export default function ResetPassword() {
               <p>{i18n.t(isInvite ? "resetPassword.inviteHeader" : "resetPassword.header")}</p>
             </div>
             <form className={form.form} onSubmit={handleSubmit} noValidate>
-              <input
+              <PasswordInput
                 className={styles.input}
-                type="password"
                 name="newPassword"
                 placeholder={i18n.t("resetPassword.newPassword")}
                 value={newPassword}
@@ -91,9 +91,8 @@ export default function ResetPassword() {
                   ))}
                 </ul>
               </div>
-              <input
+              <PasswordInput
                 className={styles.input}
-                type="password"
                 name="confirmPassword"
                 placeholder={i18n.t("resetPassword.confirmPassword")}
                 value={confirmPassword}

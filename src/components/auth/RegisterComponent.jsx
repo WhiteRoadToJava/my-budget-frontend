@@ -9,6 +9,9 @@ import ResendActivation from "./ResendActivation.jsx";
 import { useAuth } from "../../contexts/AuthContext.jsx";
 import { validateRegisterUser } from "../../validators/validateRegisterUser.js";
 import i18n from "../../configuration/i18n.js";
+import Turnstile from "./Turnstile.jsx";
+import { TURNSTILE_SITE_KEY } from "../../utils/auth/turnstile.js";
+import PasswordInput from "../inputs/PasswordInput.jsx";
 
 const initialProfile = {
   username: "",
@@ -23,6 +26,9 @@ export default function RegisterComponent() {
   const [fieldError, setFieldError] = useState({ position: "", message: "" });
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  // the Cloudflare check; its token works once, so a new round after each failed send
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaRound, setCaptchaRound] = useState(0);
   // set after a successful registration: we show "check your email" instead of the form
   const [registeredEmail, setRegisteredEmail] = useState("");
   const { register } = useAuth();
@@ -49,7 +55,10 @@ export default function RegisterComponent() {
       return;
     }
     setFieldError({ position: "", message: "" });
-
+    if (TURNSTILE_SITE_KEY && !captchaToken) {
+      setErrorMessage(i18n.t("captcha.needed"));
+      return;
+    }
     // the backend DTO uses firstName / lastName (camelCase), the form uses firstname / lastname
     const payload = {
       username: profile.username.trim(),
@@ -58,6 +67,7 @@ export default function RegisterComponent() {
       lastName: profile.lastname.trim(),
       phone: profile.phone.trim(),
       language: i18n.language || "en",
+      captchaToken,
     };
 
     setIsLoading(true);
@@ -65,12 +75,17 @@ export default function RegisterComponent() {
       await register(payload);
       setRegisteredEmail(payload.username);
     } catch (error) {
+      setCaptchaRound((r) => r + 1);
+      if (error.response?.data?.code === "CAPTCHA_FAILED") {
+        setErrorMessage(i18n.t("captcha.failed"));
+        return;
+      }
       // the backend answers with a plain string (409, 400) or with { message }
       const data = error.response?.data;
       const serverMessage = typeof data === "string" ? data : data?.message;
       setErrorMessage(
         serverMessage ||
-          i18n.t("register.genericError", { defaultValue: "Registration failed. Please try again." })
+        i18n.t("register.genericError", { defaultValue: "Registration failed. Please try again." })
       );
     } finally {
       setIsLoading(false);
@@ -159,9 +174,8 @@ export default function RegisterComponent() {
             <p className={styles.fieldError} role="alert">{fieldError.message}</p>
           )}
 
-          <input
+          <PasswordInput
             className={inputClass("password")}
-            type="password"
             placeholder={i18n.t("register.password")}
             value={profile.password}
             onChange={handleInputChange}
@@ -175,7 +189,7 @@ export default function RegisterComponent() {
           {errorMessage && (
             <p className={styles.errorMessage} role="alert">{errorMessage}</p>
           )}
-
+          <Turnstile onToken={setCaptchaToken} round={captchaRound} />
           {isLoading ? (
             <div className={styles.spinner}><LoadingSpinner /></div>
           ) : (

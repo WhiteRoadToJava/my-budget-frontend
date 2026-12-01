@@ -14,6 +14,7 @@ import {
   SCHEDULE_INTERVALS, emptyPaymentForm, formToScheduleRequest, validatePaymentForm,
 } from "../../utils/debts/debtSchedules";
 import i18n from "../../configuration/i18n";
+import { quotaMessage } from "../../utils/quota";
 
 // Creates a DEBT_PAYMENT schedule: a REPAYMENT is added automatically every period,
 // never more than what is still owed; the last one stops the schedule.
@@ -33,7 +34,7 @@ const DebtPaymentFormModal = ({ onClose, debt }) => {
       queryClient.invalidateQueries({ queryKey: ["schedules"] });
       onClose();
     },
-    onError: (err) => setError(i18n.t(debtErrorKey(err, "debts.errorSchedule"))),
+    onError: (err) => setError(quotaMessage(err) ?? i18n.t(debtErrorKey(err, "debts.errorSchedule"))),
   });
 
   const set = (name, value) => {

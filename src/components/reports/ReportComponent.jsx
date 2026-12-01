@@ -9,6 +9,9 @@ import CategoryBreakdown from "./CategoryBreakdown";
 import BiggestTransactions from "./BiggestTransactions";
 import { buildReport, periodRange, reportCurrencies, reportCurrency } from "../../utils/reports/report";
 import { useBaseCurrency } from "../../hooks/usePreferences";
+import { useProjects } from "../../hooks/useProjects";
+import DropDown from "../elements/DropDown";
+import { ALL_PROJECTS, WITHOUT_PROJECTS, filterByProject, sortProjects } from "../../utils/projects/projects";
 import overview from "../../styles/components/overview/overview.module.scss";
 import styles from "../../styles/pages/report/report.module.scss";
 import i18n from "../../configuration/i18n";
@@ -26,13 +29,25 @@ const ReportComponent = () => {
   const [custom, setCustom] = useState({ from: "", to: "" });
   const [chosenCurrency, setChosenCurrency] = useState(null);
   const baseCurrency = useBaseCurrency();
+  // with the projects feature on, the personal report leaves the projects' money out
+  // by default; the user can look at all of it, or at one project
+  const { projects, enabled: projectsOn } = useProjects();
+  const [projectFilter, setProjectFilter] = useState(WITHOUT_PROJECTS);
+  const scoped = useMemo(
+    () => (projectsOn ? filterByProject(transactions, projectFilter) : transactions),
+    [transactions, projectsOn, projectFilter],
+  );
+  const projectLabel = (value) =>
+    value === WITHOUT_PROJECTS ? i18n.t("report.withoutProjects")
+      : value === ALL_PROJECTS ? i18n.t("report.allProjects")
+        : projects.find((p) => p.id === value)?.name ?? "";
 
-  const currencies = useMemo(() => reportCurrencies(transactions), [transactions]);
+  const currencies = useMemo(() => reportCurrencies(scoped), [scoped]);
   const currency = reportCurrency(currencies, chosenCurrency, baseCurrency);
   const range = useMemo(() => periodRange(period, new Date(), custom), [period, custom]);
   const report = useMemo(
-    () => (range && currency ? buildReport(transactions, currency, range) : null),
-    [transactions, currency, range],
+    () => (range && currency ? buildReport(scoped, currency, range) : null),
+    [scoped, currency, range],
   );
 
   if (accountsQuery.isLoading || transactionsQuery.isLoading) {
@@ -50,6 +65,18 @@ const ReportComponent = () => {
       </div>
 
       <ReportPeriod period={period} onPeriodChange={setPeriod} custom={custom} onCustomChange={setCustom} />
+      {projectsOn && projects.length > 0 && (
+        <div className={styles.projectFilter}>
+          <DropDown
+            label={i18n.t("report.projects")}
+            name="projectFilter"
+            list={[WITHOUT_PROJECTS, ALL_PROJECTS, ...sortProjects(projects).map((p) => p.id)]}
+            value={projectLabel(projectFilter)}
+            renderItem={projectLabel}
+            onChange={(e) => setProjectFilter(e.target.value)}
+          />
+        </div>
+      )}
 
       {!currency ? (
         <p className={overview.empty}>{i18n.t("report.noTransactions")}</p>

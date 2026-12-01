@@ -1,4 +1,12 @@
 {
+  "password": {
+    "show": "Visa lösenord",
+    "hide": "Dölj lösenord"
+  },
+  "captcha": {
+    "needed": "Bekräfta att du är en människa och försök sedan igen.",
+    "failed": "Kontrollen gick inte igenom. Försök igen."
+  },
   "passwordPolicy": {
     "title": "Lösenordet måste innehålla:",
     "length": "Minst 8 tecken",
@@ -55,10 +63,34 @@
     "accounts": "Konton",
     "transactions": "Transaktioner",
     "schedule": "Planering",
-    "reports": "reporter",
+    "reports": "Reporter",
     "calendar": "Kalender",
     "settings": "Inställningar",
-    "exchangeRates": "Växelkurser"
+    "exchangeRates": "Växelkurser",
+    "support": "Support",
+    "projects": "Projekt"
+  },
+  "support": {
+    "title": "Support",
+    "ask": "Fråga oss",
+    "hint": "Välj ett ämne och skriv din fråga. WhatsApp öppnas med meddelandet klart; tryck skicka där, så svarar vi dig i WhatsApp.",
+    "topicLabel": "Ämne",
+    "topics": {
+      "question": "En fråga",
+      "problem": "Ett problem",
+      "suggestion": "Ett förslag",
+      "subscription": "Prenumeration"
+    },
+    "messageLabel": "Ditt meddelande",
+    "placeholder": "Vad hände, på vilken sida, och vad förväntade du dig?",
+    "counter": "{{count}} / {{max}}",
+    "privacy": "Skicka aldrig ditt lösenord. Kontots e-post och språk läggs till så att vi hittar ditt konto.",
+    "send": "Öppna WhatsApp",
+    "emailLabel": "Konto",
+    "languageLabel": "Språk",
+    "chooseTopic": "Välj ett ämne.",
+    "writeMessage": "Skriv ditt meddelande.",
+    "tooLong": "Högst {{count}} tecken."
   },
   "sidebar": {
     "logout": "Logga ut",
@@ -97,7 +129,8 @@
     "noAccount": "Har du inget konto?",
     "registerLink": "Registrera dig",
     "invalidCredentials": "Fel användarnamn eller lösenord",
-    "genericError": "Något gick fel. Försök igen."
+    "genericError": "Något gick fel. Försök igen.",
+    "tooManyAttempts": "För många försök. Försök igen om {{count}} min."
   },
   "register": {
     "header": "Skapa ditt konto",
@@ -186,7 +219,15 @@
     "deleteConfirmation": "Är du säker på att du vill ta bort detta? Det går inte att ångra.",
     "errorLoadingAccounts": "Det gick inte att ladda kontona.",
     "noSchedules": "Inga scheman än.",
-    "errorSameAccountTransfer": "Från- och tillkonto måste vara olika."
+    "errorSameAccountTransfer": "Från- och tillkonto måste vara olika.",
+    "chooseAccount": "Välj kontot."
+  },
+  "quota": {
+    "accounts": "Du har nått gränsen på {{count}} konton.",
+    "categories": "Du har nått gränsen på {{count}} kategorier.",
+    "schedules": "Du har nått gränsen på {{count}} schemalagda transaktioner.",
+    "debts": "Du har nått gränsen på {{count}} skulder.",
+    "other": "Du har nått gränsen på {{count}}."
   },
   "userDashboard": {
     "title": "konton"
@@ -232,7 +273,8 @@
     "amount": "Belopp",
     "currency": "Valuta",
     "description": "Beskrivning",
-    "category": "Kategori"
+    "category": "Kategori",
+    "account": "Konto"
   },
   "updateAccount": {
     "title": "Uppdatera konto",
@@ -247,7 +289,8 @@
     "description": "Beskrivning",
     "date": "Datum",
     "category": "Kategori",
-    "name": "Namn"
+    "name": "Namn",
+    "account": "Konto"
   },
   "createSchedule": {
     "title": "Skapa planering",
@@ -280,7 +323,8 @@
     "description": "Ange beskrivning",
     "date": "Välj datum",
     "balance": "Ange saldo",
-    "nextExecutionDate": "Välj nästa körning"
+    "nextExecutionDate": "Välj nästa körning",
+    "chooseAccount": "Välj ett konto"
   },
   "CreateScheduledIncome": {
     "title": "Skapa planerad inkomst",
@@ -570,7 +614,10 @@
     "byMonth": "In och ut per månad",
     "biggest": "Största transaktionerna",
     "nothingInPeriod": "Inget under perioden.",
-    "rules": "Överföringar mellan dina egna konton räknas inte, men deras avgifter gör det. En makulerad transaktion räknas på sitt eget datum och tas tillbaka det datum den makulerades."
+    "rules": "Överföringar mellan dina egna konton räknas inte, men deras avgifter gör det. En makulerad transaktion räknas på sitt eget datum och tas tillbaka det datum den makulerades.",
+    "projects": "Projekt",
+    "withoutProjects": "Utan projekt",
+    "allProjects": "Allt, projekt inräknade"
   },
   "dashboard": {
     "overview": "Översikt"
@@ -605,7 +652,12 @@
     "empty": "Inga transaktioner än. Lägg till en inkomst eller utgift från ett konto.",
     "noMatch": "Inga transaktioner matchar filtren.",
     "backToAccounts": "Alla konton",
-    "transferFee": "Avgift: {{from}} → {{to}}"
+    "transferFee": "Avgift: {{from}} → {{to}}",
+    "views": {
+      "label": "Visa transaktioner som",
+      "list": "Lista",
+      "calendar": "Kalender"
+    }
   },
   "transferFees": {
     "sendFee": "Avgift vid sändning",
@@ -810,7 +862,7 @@
       "resend": "Skicka inbjudan igen",
       "resent": "En ny inbjudan har skickats."
     },
-        "currencies": {
+    "currencies": {
       "title": "Valutor",
       "hint": "Valutorna som användarna kan välja. En valuta tas aldrig bort: stäng av den så fungerar kontona som använder den som vanligt.",
       "list": "Appens valutor",
@@ -835,6 +887,20 @@
       "done": "{{email}} och all deras data har tagits bort. Historiken över abonnemangsbetalningar sparades.",
       "typeHint": "Skriv den för hand; inklistring är avstängd.",
       "noPaste": "Inklistring är avstängd här. Skriv e-postadressen för hand."
+    },
+    "usage": {
+      "title": "Flest poster",
+      "hint": "Användare med flest sparade poster först. Ett antal nära sin gräns markeras ⚠. Inaktivera eller ta bort en användare på dess sida.",
+      "show": "Visa",
+      "user": "Användare",
+      "accounts": "Konton",
+      "categories": "Kategorier",
+      "schedules": "Scheman",
+      "debts": "Skulder",
+      "transactions": "Transaktioner",
+      "total": "Totalt",
+      "disabled": "Inaktiverad",
+      "nearLimit": "Nära gränsen på {{count}}"
     }
   },
   "nav": {
@@ -1031,7 +1097,126 @@
       "noAccounts": "Du har inga aktiva konton än.",
       "saved": "Sparat.",
       "saveError": "Kunde inte spara. Försök igen.",
-      "loadError": "Kunde inte hämta dina inställningar. Försök senare."
+      "loadError": "Kunde inte hämta dina inställningar. Försök senare.",
+      "projects": "Projekt",
+      "projectsOff": "Av",
+      "projectsOn": "På",
+      "projectsHint": "För pengar som hör till ett projekt (en bil att sälja, en grävmaskin, mark). På: menyn får Projekt och formulären ett Projekt-fält."
+    }
+  },
+  "projects": {
+    "title": "Projekt",
+    "new": "Nytt projekt",
+    "edit": "Redigera",
+    "hint": "Ett projekt samlar inkomster, utgifter och överföringsavgifter för något som tjänar pengar: en bil att sälja, en grävmaskin per timme, mark med delägare. Pengarna ligger kvar på dina konton; välj projektet i deras formulär.",
+    "turnedOff": "Projekt är avstängda, så menyn och formulären visar dem inte. Slå på dem i",
+    "empty": "Inga projekt än. Skapa ditt första.",
+    "errorLoad": "Projekten kunde inte laddas.",
+    "errorSave": "Projektet kunde inte sparas. Försök igen.",
+    "notFound": "Projektet hittades inte.",
+    "back": "Alla projekt",
+    "closed": "Stängt",
+    "close": "Stäng projektet",
+    "reopen": "Öppna igen",
+    "delete": "Ta bort",
+    "deleteConfirm": "Ta bort projektet \"{{name}}\"?",
+    "deleteInUse": "Projektet har transaktioner och kan inte tas bort. Stäng det i stället.",
+    "closedHint": "Stängt: siffrorna finns kvar och nya transaktioner kan inte kopplas till det. Öppna det igen för att koppla fler.",
+    "money": "Pengar",
+    "moneyIn": "In",
+    "moneyOut": "Ut",
+    "profit": "Vinst",
+    "noMoneyYet": "Inga pengar kopplade än.",
+    "moneyRules": "Per valuta. Inkomster och mottagna avgifter är in; utgifter och betalda avgifter är ut. Makulerade rader räknas inte; själva beloppet i en överföring är fortfarande ditt.",
+    "about": "Om projektet",
+    "dates": "Från {{start}} till {{end}}",
+    "budgetUse": "{{spent}} använt av budgeten {{budget}}",
+    "transactions": "Transaktioner",
+    "noTransactions": "Inga transaktioner kopplades till projektet.",
+    "noTransactionsHint": "Inget kopplat än. Lägg till den första utgiften eller inkomsten med knapparna ovan.",
+    "transactionsCount": "{{count}} transaktioner",
+    "name": "Namn",
+    "namePlaceholder": "Begagnad bil, grävmaskin, mark...",
+    "kind": "Typ",
+    "startDate": "Start",
+    "endDate": "Slut",
+    "budget": "Budget",
+    "budgetCurrency": "Budgetens valuta",
+    "optional": "Valfritt",
+    "notes": "Anteckningar",
+    "field": "Projekt",
+    "none": "Inget projekt",
+    "kinds": {
+      "DEAL": "En affär",
+      "SERVICE": "Arbete per enhet",
+      "TRADING": "Varuhandel",
+      "MIXED": "Annat"
+    },
+    "kindHints": {
+      "DEAL": "Köp, gör i ordning och sälj: en bil, ett hus.",
+      "SERVICE": "Betalt per timme, dag eller resa: en grävmaskin, en lastbil.",
+      "TRADING": "Köp varor och sälj dem till flera kunder.",
+      "MIXED": "Allt annat, till exempel mark med delägare."
+    },
+    "validation": {
+      "nameRequired": "Skriv ett namn.",
+      "nameTooLong": "Högst 100 tecken.",
+      "endBeforeStart": "Slutet är före starten.",
+      "budgetPositive": "Budgeten måste vara ett positivt belopp.",
+      "budgetCurrency": "Välj budgetens valuta.",
+      "notesTooLong": "Högst 1000 tecken."
+    },
+    "addExpense": "+ Utgift",
+    "addIncome": "+ Inkomst"
+  },
+  "partners": {
+    "title": "Delägare",
+    "edit": "Ändra delägare",
+    "addFirst": "Lägg till delägare",
+    "none": "Inga delägare. Lägg till de som delar projektet och deras del av vinsten, så visas deras pengar in och ut här.",
+    "formHint": "Varje delägares procent av vinsten. Tillsammans 100. Koppla en delägare till kontot du skapat för honom för att fylla i överföringar snabbare.",
+    "partner": "Delägare {{n}}",
+    "name": "Namn",
+    "account": "Hans konto",
+    "noAccount": "Inget konto",
+    "share": "Andel %",
+    "remove": "Ta bort",
+    "add": "+ Delägare",
+    "splitEvenly": "Dela lika",
+    "total": "Totalt: {{total}}%",
+    "inUse": "En delägare med transaktioner i projektet kan inte tas bort.",
+    "errorSave": "Delägarna kunde inte sparas. Försök igen.",
+    "partnerColumn": "Delägare",
+    "capital": "Kapital",
+    "profitShare": "Del av vinsten",
+    "received": "Fått",
+    "due": "Kvar att få",
+    "overpaid": "Fått mer än sin del",
+    "rules": "Kapital: det han satt in och kostnader han betalat själv. Fått: det han fått utbetalt och inkomster han tagit själv. Kvar att få = kapital + del av vinsten − fått.",
+    "shareOf": "{{share}} % av vinsten",
+    "movements": "Hans transaktioner",
+    "noMovements": "Inget än.",
+    "kinds": {
+      "capital": "Satt in",
+      "received": "Fått"
+    },
+    "field": {
+      "incomse": "Togs av delägare",
+      "expense": "Betalades av delägare",
+      "transfer": "Delägare"
+    },
+    "nobody": "Ingen delägare",
+    "role": "För delägaren",
+    "chooseRole": "Välj: sätter han in pengar, eller får han betalt?",
+    "roles": {
+      "CAPITAL": "Sätter in pengar (kapital)",
+      "DISTRIBUTION": "Får betalt (sin del)"
+    },
+    "validation": {
+      "tooMany": "Högst 20 delägare.",
+      "nameRequired": "Skriv varje delägares namn.",
+      "shareRange": "Varje andel är mellan 0 och 100.",
+      "total": "Andelarna måste bli 100 %."
     }
   }
 }

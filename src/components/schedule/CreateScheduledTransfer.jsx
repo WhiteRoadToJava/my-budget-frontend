@@ -13,6 +13,7 @@ import { addSchedule } from "../../api/scheduleService";
 import Datepicker from "../inputs/Datepicker";
 import i18n from "../../configuration/i18n";
 import { useDefaultAccount } from "../../hooks/usePreferences";
+import { quotaMessage } from "../../utils/quota";
 
 const interval = ["DAILY", "WEEKLY", "MONTHLY", "YEARLY"];
 
@@ -39,10 +40,10 @@ const CreateScheduledTransfer = ({ isOpen, isClose, accounts }) => {
       queryClient.invalidateQueries({ queryKey: ["schedules"] });
       cleanData();
     },
-    onError: () => {
+    onError: (err) => {
       setError({
         hasError: true,
-        message: i18n.t("messages.amountless"),
+        message: quotaMessage(err) ?? i18n.t("messages.amountless"),
       });
     },
   });
@@ -251,7 +252,11 @@ const CreateScheduledTransfer = ({ isOpen, isClose, accounts }) => {
         <div className={styles.buttonContainer}>
           <Button
             variant="primary"
-            text={mutation.isPending ? i18n.t("buttons.loading") : i18n.t("buttons.createTransfer")}
+            text={
+              mutation.isPending
+                ? i18n.t("buttons.loading")
+                : i18n.t("buttons.createIncomse")
+            }
             type="submit"
             disabled={mutation.isPending}
           />

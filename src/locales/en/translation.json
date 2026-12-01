@@ -1,4 +1,12 @@
 {
+  "password": {
+    "show": "Show password",
+    "hide": "Hide password"
+  },
+  "captcha": {
+    "needed": "Confirm that you are a person, then try again.",
+    "failed": "The check did not pass. Try again."
+  },
   "passwordPolicy": {
     "title": "Your password must have:",
     "length": "At least 8 characters",
@@ -55,10 +63,34 @@
     "accounts": "Accounts",
     "transactions": "Transactions",
     "schedule": "Schedule",
-    "reports": "reports",
+    "reports": "Reports",
     "calendar": "Calendar",
     "settings": "Settings",
-    "exchangeRates": "Exchange rate"
+    "exchangeRates": "Exchange rate",
+    "support": "Support",
+    "projects": "Projects"
+  },
+  "support": {
+    "title": "Support",
+    "ask": "Ask us",
+    "hint": "Choose a topic and write your question. WhatsApp opens with your message ready; press send there, and we answer you in WhatsApp.",
+    "topicLabel": "Topic",
+    "topics": {
+      "question": "A question",
+      "problem": "A problem",
+      "suggestion": "A suggestion",
+      "subscription": "Subscription"
+    },
+    "messageLabel": "Your message",
+    "placeholder": "What happened, on which page, and what did you expect?",
+    "counter": "{{count}} / {{max}}",
+    "privacy": "Never send your password. Your account email and language are added so we can find your account.",
+    "send": "Open WhatsApp",
+    "emailLabel": "Account",
+    "languageLabel": "Language",
+    "chooseTopic": "Choose a topic.",
+    "writeMessage": "Write your message.",
+    "tooLong": "At most {{count}} characters."
   },
   "sidebar": {
     "logout": "Logout",
@@ -97,7 +129,8 @@
     "noAccount": "Don't have an account?",
     "registerLink": "Sign up",
     "invalidCredentials": "Incorrect username or password",
-    "genericError": "Something went wrong. Please try again."
+    "genericError": "Something went wrong. Please try again.",
+    "tooManyAttempts": "Too many tries. Try again in {{count}} min."
   },
   "register": {
     "header": "Create your account",
@@ -136,6 +169,13 @@
     "totaBalance": "Total balance",
     "NumberOFAccounts": "Number of accounts",
     "lastUpdate": "Last update"
+  },
+  "quota": {
+    "accounts": "You have reached the limit of {{count}} accounts.",
+    "categories": "You have reached the limit of {{count}} categories.",
+    "schedules": "You have reached the limit of {{count}} schedules.",
+    "debts": "You have reached the limit of {{count}} debts.",
+    "other": "You have reached the limit of {{count}}."
   },
   "messages": {
     "errorUpdateTransfer": "Failed to update transfer. Please try again.",
@@ -186,7 +226,8 @@
     "dateRequired": "Date is required",
     "deleteConfirmation": "Are you sure you want to delete this item? This action cannot be undone.",
     "errorLoadingAccounts": "Unable to load accounts.",
-    "noSchedules": "No schedules yet."
+    "noSchedules": "No schedules yet.",
+    "chooseAccount": "Choose the account."
   },
   "userDashboard": {
     "title": "accounts"
@@ -238,7 +279,8 @@
     "amount": "Amount",
     "currency": "Currency",
     "description": "Description",
-    "category": "Category"
+    "category": "Category",
+    "account": "Account"
   },
   "updateAccount": {
     "title": "Update Account",
@@ -253,7 +295,8 @@
     "description": "Description",
     "date": "Date",
     "category": "Category",
-    "name": "Name"
+    "name": "Name",
+    "account": "Account"
   },
   "createSchedule": {
     "title": "Create Schedule",
@@ -287,7 +330,8 @@
     "description": "Enter description",
     "date": "Select date",
     "balance": "Enter balance",
-    "nextExecutionDate": "Select next execution date"
+    "nextExecutionDate": "Select next execution date",
+    "chooseAccount": "Choose an account"
   },
   "CreateScheduledIncome": {
     "title": "Create Scheduled Income",
@@ -595,7 +639,10 @@
     "byMonth": "Money in and out by month",
     "biggest": "Biggest transactions",
     "nothingInPeriod": "Nothing in this period.",
-    "rules": "Transfers between your own accounts are not counted, their fees are. A cancelled transaction counts on its own date and is taken back on the date it was cancelled."
+    "rules": "Transfers between your own accounts are not counted, their fees are. A cancelled transaction counts on its own date and is taken back on the date it was cancelled.",
+    "projects": "Projects",
+    "withoutProjects": "Without projects",
+    "allProjects": "All, projects included"
   },
   "dashboard": {
     "overview": "Overview"
@@ -621,7 +668,12 @@
     "empty": "No transactions yet. Add an income or an expense from an account.",
     "noMatch": "No transactions match these filters.",
     "backToAccounts": "All accounts",
-    "transferFee": "Fee: {{from}} → {{to}}"
+    "transferFee": "Fee: {{from}} → {{to}}",
+    "views": {
+      "label": "Show transactions as",
+      "list": "List",
+      "calendar": "Calendar"
+    }
   },
   "transferFees": {
     "sendFee": "Sending fee",
@@ -826,7 +878,7 @@
       "resend": "Send the invitation again",
       "resent": "A new invitation was sent."
     },
-        "currencies": {
+    "currencies": {
       "title": "Currencies",
       "hint": "The currencies users can choose. A currency is never deleted: switch it off and the accounts that use it keep working.",
       "list": "The app's currencies",
@@ -851,6 +903,20 @@
       "done": "{{email}} and all their data were deleted. The subscription payment history was kept.",
       "typeHint": "Type it by hand; pasting is turned off.",
       "noPaste": "Pasting is turned off here. Type the email by hand."
+    },
+    "usage": {
+      "title": "Flest poster",
+      "hint": "Användare med flest sparade poster först. Ett antal nära sin gräns markeras ⚠. Inaktivera eller ta bort en användare på dess sida.",
+      "show": "Visa",
+      "user": "Användare",
+      "accounts": "Konton",
+      "categories": "Kategorier",
+      "schedules": "Scheman",
+      "debts": "Skulder",
+      "transactions": "Transaktioner",
+      "total": "Totalt",
+      "disabled": "Inaktiverad",
+      "nearLimit": "Nära gränsen på {{count}}"
     }
   },
   "nav": {
@@ -1047,7 +1113,126 @@
       "noAccounts": "You have no active accounts yet.",
       "saved": "Saved.",
       "saveError": "Could not save. Try again.",
-      "loadError": "Could not load your preferences. Try again later."
+      "loadError": "Could not load your preferences. Try again later.",
+      "projects": "Projects",
+      "projectsOff": "Off",
+      "projectsOn": "On",
+      "projectsHint": "For money that belongs to a project (a car to sell, an excavator, land). On: the menu gets Projects and the forms a Project field."
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "new": "New project",
+    "edit": "Edit",
+    "hint": "A project groups the income, expenses and transfer fees of something that earns money: a car to sell, an excavator by the hour, land with partners. The money stays in your accounts; pick the project in their forms.",
+    "turnedOff": "Projects are turned off, so the menu and the forms do not show them. Turn them on in",
+    "empty": "No projects yet. Make your first one.",
+    "errorLoad": "The projects could not be loaded.",
+    "errorSave": "The project could not be saved. Try again.",
+    "notFound": "This project was not found.",
+    "back": "All projects",
+    "closed": "Closed",
+    "close": "Close the project",
+    "reopen": "Reopen",
+    "delete": "Delete",
+    "deleteConfirm": "Delete the project \"{{name}}\"?",
+    "deleteInUse": "The project has transactions, so it cannot be deleted. Close it instead.",
+    "closedHint": "Closed: its numbers stay, and new transactions cannot be linked to it. Reopen it to link more.",
+    "money": "Money",
+    "moneyIn": "In",
+    "moneyOut": "Out",
+    "profit": "Profit",
+    "noMoneyYet": "No money linked yet.",
+    "moneyRules": "Per currency. Income and fees received are in; expenses and fees paid are out. Cancelled rows count for nothing; the money of a transfer itself stays yours.",
+    "about": "About",
+    "dates": "From {{start}} to {{end}}",
+    "budgetUse": "Spent {{spent}} of the budget {{budget}}",
+    "transactions": "Transactions",
+    "noTransactions": "No transactions were linked to this project.",
+    "noTransactionsHint": "Nothing linked yet. Add the first expense or income with the buttons above.",
+    "transactionsCount": "{{count}} transactions",
+    "name": "Name",
+    "namePlaceholder": "Used car, excavator, land...",
+    "kind": "Kind",
+    "startDate": "Start",
+    "endDate": "End",
+    "budget": "Budget",
+    "budgetCurrency": "Budget currency",
+    "optional": "Optional",
+    "notes": "Notes",
+    "field": "Project",
+    "none": "No project",
+    "kinds": {
+      "DEAL": "One deal",
+      "SERVICE": "Work by the unit",
+      "TRADING": "Goods trade",
+      "MIXED": "Other"
+    },
+    "kindHints": {
+      "DEAL": "Buy, prepare and sell: a car, a house.",
+      "SERVICE": "Paid by the hour, day or trip: an excavator, a truck.",
+      "TRADING": "Buy goods and sell them to several clients.",
+      "MIXED": "Anything else, land with partners for example."
+    },
+    "validation": {
+      "nameRequired": "Write a name.",
+      "nameTooLong": "At most 100 characters.",
+      "endBeforeStart": "The end is before the start.",
+      "budgetPositive": "The budget must be a positive amount.",
+      "budgetCurrency": "Choose the budget's currency.",
+      "notesTooLong": "At most 1000 characters."
+    },
+    "addExpense": "+ Expense",
+    "addIncome": "+ Income"
+  },
+  "partners": {
+    "title": "Partners",
+    "edit": "Edit partners",
+    "addFirst": "Add partners",
+    "none": "No partners. Add the people who share this project and their part of the profit; their money in and out is then shown here.",
+    "formHint": "Each partner's percent of the profit. Together 100. Link a partner to the account you made for him to fill in transfers faster.",
+    "partner": "Partner {{n}}",
+    "name": "Name",
+    "account": "His account",
+    "noAccount": "No account",
+    "share": "Share %",
+    "remove": "Remove",
+    "add": "+ Partner",
+    "splitEvenly": "Split evenly",
+    "total": "Total: {{total}}%",
+    "inUse": "A partner who has transactions in the project cannot be removed.",
+    "errorSave": "The partners could not be saved. Try again.",
+    "partnerColumn": "Partner",
+    "capital": "Capital",
+    "profitShare": "Part of the profit",
+    "received": "Received",
+    "due": "Still due",
+    "overpaid": "Got more than his part",
+    "rules": "Capital: what he put in, and costs he paid himself. Received: what he was paid, and income he took himself. Still due = capital + part of the profit − received.",
+    "shareOf": "{{share}}% of the profit",
+    "movements": "His transactions",
+    "noMovements": "Nothing yet.",
+    "kinds": {
+      "capital": "Put in",
+      "received": "Received"
+    },
+    "field": {
+      "incomse": "Taken by partner",
+      "expense": "Paid by partner",
+      "transfer": "Partner"
+    },
+    "nobody": "No partner",
+    "role": "For the partner",
+    "chooseRole": "Choose: he puts money in, or he is paid.",
+    "roles": {
+      "CAPITAL": "He puts money in (capital)",
+      "DISTRIBUTION": "He is paid (his part)"
+    },
+    "validation": {
+      "tooMany": "At most 20 partners.",
+      "nameRequired": "Write each partner's name.",
+      "shareRange": "Each share is between 0 and 100.",
+      "total": "The shares must add up to 100%."
     }
   }
 }

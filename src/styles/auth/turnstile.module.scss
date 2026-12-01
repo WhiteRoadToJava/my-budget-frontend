@@ -1,0 +1,7 @@
+/* Cloudflare's check draws itself (about 300x65); this only places it. */
+.box {
+  display: flex;
+  justify-content: center;
+  min-height: 65px;
+  margin-block: 0.25rem;
+}

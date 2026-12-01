@@ -31,6 +31,11 @@ import DebtDetailsPage from "./pages/user/debts/DebtDetailsPage.jsx";
 import CategoriesPage from "./pages/user/categories/CategoriesPage.jsx";
 import ExchangeRatesPage from "./pages/user/exchangeRates/ExchangeRatesPage.jsx";
 import AdminCurrenciesPage from "./pages/admin/AdminCurrenciesPage.jsx";
+import AdminUsagePage from "./pages/admin/AdminUsagePage.jsx";
+import SupportPage from "./pages/user/SupportPage.jsx";
+import ProjectsPage from "./pages/user/projects/ProjectsPage.jsx";
+import ProjectPage from "./pages/user/projects/ProjectPage.jsx";
+
 function App() {
   // re-renders the whole app when the language changes; most components call
   // i18n.t() directly and would otherwise keep showing the old language
@@ -68,7 +73,8 @@ function App() {
                     element={<AdminRequestsPage />}
                   />
                   <Route path="/admin/admins" element={<AdminAdminsPage />} />
-                                    <Route path="/admin/currencies" element={<AdminCurrenciesPage />} />
+                  <Route path="/admin/usage" element={<AdminUsagePage />} />
+                  <Route path="/admin/currencies" element={<AdminCurrenciesPage />} />
                   <Route path="/admin/*" element={<Dashboard />} />
                   <Route path="/admin/dashboard" element={<Dashboard />} />
                 </Route>
@@ -80,6 +86,9 @@ function App() {
                     path="/user/subscription"
                     element={<SubscriptionPage />}
                   />
+                  <Route path="/user/support" element={<SupportPage />} />
+                  <Route path="/user/projects" element={<ProjectsPage />} />
+                  <Route path="/user/projects/:id" element={<ProjectPage />} />
                   <Route path="/user/accounts" element={<Account />} />
                   <Route
                     path="/user/exchange-rates"
