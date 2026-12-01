@@ -71,3 +71,72 @@ export const partnerStatementRows = (transactions = [], projectId, partnerId) =>
     .filter((t) => t.projectId === projectId && t.partnerId === partnerId)
     .filter((t) => !t.cancelled && !t.reversal && isPartnerSide(t))
     .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
+
+
+
+
+
+// The partner's statement as text for WhatsApp: his numbers per currency, then his lines.
+// money(amount, currency) formats an amount; t is i18n.t
+export const partnerStatementText = ({ projectName, partner, rows, money, day, t }) => {
+  const lines = [
+    `${t("partners.statementTitle")}: ${partner.name}`,
+    `${t("partners.project")}: ${projectName}`,
+    t("partners.shareOf", { share: partner.share }),
+  ];
+  for (const a of partner.amounts) {
+    lines.push(
+      "",
+      `— ${a.currency} —`,
+      `${t("partners.capital")}: ${money(a.capital, a.currency)}`,
+      `${t("partners.profitShare")}: ${money(a.profitShare, a.currency)}`,
+      `${t("partners.received")}: ${money(a.received, a.currency)}`,
+      `${t(a.due < 0 ? "partners.overpaid" : "partners.due")}: ${money(Math.abs(a.due), a.currency)}`,
+    );
+  }
+  if (rows.length > 0) {
+    lines.push("", t("partners.movements") + ":");
+    for (const row of rows) {
+      const note = row.description ? ` · ${row.description}` : "";
+      lines.push(`${day(row.createdAt)}  ${t(`partners.kinds.${partnerRowKind(row)}`)}  ${money(row.amount, row.currency)}${note}`);
+    }
+  }
+  return lines.join("\n");
+};
+
+
+
+// The same person in several projects: grouped by the account linked to him, else by his
+// name (spaces and letter case ignored). Each person: his projects and his totals per currency.
+export const partnersAcrossProjects = (projects = []) => {
+  const people = new Map();
+  for (const project of projects) {
+    for (const partner of project.partners ?? []) {
+      const key = partner.accountId
+        ? `account:${partner.accountId}`
+        : `name:${String(partner.name).trim().toLowerCase().replace(/\s+/g, " ")}`;
+      if (!people.has(key)) {
+        people.set(key, { key, name: partner.name, accountId: partner.accountId ?? null, projects: [], totals: [] });
+      }
+      const person = people.get(key);
+      person.projects.push({
+        projectId: project.id,
+        projectName: project.name,
+        closed: project.status === "CLOSED",
+        share: partner.share,
+        amounts: partner.amounts ?? [],
+      });
+      for (const a of partner.amounts ?? []) {
+        let total = person.totals.find((t) => t.currency === a.currency);
+        if (!total) {
+          total = { currency: a.currency, capital: 0, profitShare: 0, received: 0, due: 0 };
+          person.totals.push(total);
+        }
+        for (const field of ["capital", "profitShare", "received", "due"]) {
+          total[field] = Math.round((total[field] + a[field]) * 100) / 100;
+        }
+      }
+    }
+  }
+  return [...people.values()].sort((a, b) => a.name.localeCompare(b.name));
+};

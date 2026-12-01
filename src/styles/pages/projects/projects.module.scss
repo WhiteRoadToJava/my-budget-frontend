@@ -217,3 +217,48 @@
 .partnerRow > .linkButton {
   align-self: flex-start;
 }
+
+
+
+// the PDF and WhatsApp buttons under a partner's statement
+.statementActions {
+  margin-top: 1rem;
+}
+
+
+
+
+// a person's projects on the partners page
+.personProjects {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid variable.$color-border;
+  padding-top: 0.6rem;
+}
+// the amount under the sale form's quantity and price
+.saleAmount {
+  margin: 0.25rem 0 0.75rem;
+}
+
+// a sale line: date, client and what, amount, edit / delete
+.saleRow {
+  grid-template-columns: auto 1fr auto auto;
+
+  @media (max-width: 600px) {
+    grid-template-columns: auto 1fr auto;
+
+    .rowActions {
+      grid-column: 1 / -1;
+      justify-self: end;
+    }
+  }
+}
+
+.rowActions {
+  display: inline-flex;
+  gap: 0.75rem;
+}

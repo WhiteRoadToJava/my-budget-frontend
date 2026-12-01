@@ -14,6 +14,9 @@ import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
 import ProjectPicker from "../projects/ProjectPicker";
 import PartnerPicker from "../projects/PartnerPicker";
+import ItemPurchasePicker from "../projects/ItemPurchasePicker";
+import { useProjects } from "../../hooks/useProjects";
+import { purchaseFields, validatePurchase } from "../../utils/projects/sales";
 
 const UpdateExpense = ({ isOpen, isClose, expense }) => {
   const [expwnseData, setExpenseData] = useState({
@@ -30,6 +33,7 @@ const UpdateExpense = ({ isOpen, isClose, expense }) => {
   // the record's account, for the currencies it can be in
   const { data: accountsData } = useQuery({ queryKey: ["accounts"], queryFn: getAccounts });
   const recordAccount = accountsData?.accounts?.find((a) => a.id === expwnseData.account?.id);
+  const { projects } = useProjects();
   const nutation = useMutation({
     mutationFn: (data) => updateExpense(expense.id, data),
     onSuccess: () => {
@@ -78,7 +82,15 @@ const UpdateExpense = ({ isOpen, isClose, expense }) => {
 
   const handleUpdateExpense = async (e) => {
     e.preventDefault(); // avoid form submission causing page reload
-    nutation.mutate(expwnseData);
+    const expenseCurrency = expwnseData.currency || firstCurrency(recordAccount);
+    const itemCurrency = projects.find((p) => p.id === expwnseData.projectId)?.items
+      ?.find((i) => i.id === expwnseData.itemId)?.currency;
+    const purchaseProblem = validatePurchase(expwnseData, itemCurrency, expenseCurrency);
+    if (purchaseProblem) {
+      setError({ hasError: true, message: i18n.t(purchaseProblem) });
+      return;
+    }
+    nutation.mutate({ ...expwnseData, ...purchaseFields(expwnseData, itemCurrency, expenseCurrency) });
     isClose(false);
   };
   const handleInputChange = (e) => {
@@ -124,9 +136,12 @@ useEffect(() => {
                 onChange={(key) => setExpenseData((prev) => ({ ...prev, category: key }))}
               />
             </div>
-            <ProjectPicker value={expwnseData.projectId ?? ""} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "" }))} />
+            <ProjectPicker value={expwnseData.projectId ?? ""} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "", itemId: "" }))} />
             <PartnerPicker kind="expense" projectId={expwnseData.projectId} value={expwnseData.partnerId ?? ""}
               onChange={(id) => setExpenseData((prev) => ({ ...prev, partnerId: id }))} />
+            <ItemPurchasePicker projectId={expwnseData.projectId} value={expwnseData}
+              expenseCurrency={expwnseData.currency || firstCurrency(recordAccount)}
+              onChange={(patch) => { setExpenseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
             <div className={styles.inputContainer}>
               <FormInput
                 label={i18n.t("updateExpense.description")}

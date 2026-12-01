@@ -1,0 +1,232 @@
+import React, { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import Button from "../btns/Button";
+import ClientsFormModal from "./ClientsFormModal";
+import ItemsFormModal from "./ItemsFormModal";
+import SaleFormModal from "./SaleFormModal";
+import ClientStatement from "./ClientStatement";
+import { deleteSale, getSales } from "../../api/projectService";
+import { formatAmount } from "../../utils/currencies/amountFormat";
+import { hasStock, round2, saleTitle, unitName } from "../../utils/projects/sales";
+import overview from "../../styles/components/overview/overview.module.scss";
+import styles from "../../styles/pages/projects/projects.module.scss";
+import i18n from "../../configuration/i18n";
+
+const day = (date) =>
+  new Date(`${String(date).slice(0, 10)}T12:00:00`)
+    .toLocaleDateString(i18n.language, { day: "numeric", month: "short", year: "numeric" });
+
+// Sales of a project: the numbers (sales, paid, owed, profit counting what is owed), the
+// clients and what each owes, what the project sells, and the sale lines.
+// adding: the "+ Sale" form is open (the button is on the project page); onAddingDone closes it.
+const SalesSection = ({ project, accounts, transactions, closed, adding, onAddingDone }) => {
+  const queryClient = useQueryClient();
+  const [editing, setEditing] = useState(null); // "clients" | "items"
+  const [sale, setSale] = useState(null);
+  const [client, setClient] = useState(null);
+  const [error, setError] = useState("");
+  const clients = project.clients ?? [];
+  const items = project.items ?? [];
+  const totals = project.sales ?? [];
+  // with stock: the profit counts only the cost of what was sold (stock on hand is no loss)
+  const withStock = hasStock(project);
+  const stock = (project.stock ?? []).filter((s) => s.trackStock || s.bought > 0);
+  const t = (key, values) => i18n.t(key, values);
+
+  const salesQuery = useQuery({ queryKey: ["sales", project.id], queryFn: () => getSales(project.id) });
+  const sales = salesQuery.data ?? [];
+  const removal = useMutation({
+    mutationFn: (id) => deleteSale(project.id, id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["sales", project.id] });
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
+    },
+    onError: () => setError(i18n.t("sales.errorSave")),
+  });
+  const askDelete = (line) => {
+    setError("");
+    if (window.confirm(i18n.t("sales.deleteConfirm"))) removal.mutate(line.id);
+  };
+  const clientName = (id) => clients.find((c) => c.id === id)?.name ?? "—";
+
+  return (
+    <section className={overview.card} aria-labelledby="project-sales">
+      <div className={overview.cardHeader}>
+        <h3 id="project-sales" className={overview.cardTitle}>{i18n.t("sales.title")}</h3>
+        <div className={styles.actions}>
+          <Button variant="edit-outlined" text={i18n.t("sales.clients")} onClick={() => setEditing("clients")} />
+          <Button variant="edit-outlined" text={i18n.t("sales.items")} onClick={() => setEditing("items")} />
+        </div>
+      </div>
+      {error && <p className={overview.negative} role="alert">{error}</p>}
+
+      {totals.length > 0 && (
+        <div className={styles.totals}>
+          {totals.map((s) => (
+            <div key={s.currency} className={overview.month}>
+              <div className={overview.stat}>
+                <span className={overview.muted}>{i18n.t("sales.salesTotal")}</span>
+                <span className={overview.statValue}>{formatAmount(s.sales, s.currency)}</span>
+              </div>
+              <div className={overview.stat}>
+                <span className={overview.muted}>{i18n.t("sales.owed")}</span>
+                <span className={`${overview.statValue} ${s.owed > 0 ? overview.out : ""}`}>{formatAmount(s.owed, s.currency)}</span>
+              </div>
+              {withStock ? (
+                <div className={overview.stat}>
+                  <span className={overview.muted}>{i18n.t("sales.stockProfit")}</span>
+                  <span className={`${overview.statValue} ${s.profit < 0 ? overview.negative : overview.in}`}>
+                    {formatAmount(s.profit, s.currency)}
+                  </span>
+                  <span className={styles.small}>
+                    {i18n.t("sales.costOfSold")} {formatAmount(s.costOfSold, s.currency)} · {i18n.t("sales.runningCosts")}{" "}
+                    {formatAmount(s.runningCosts, s.currency)}
+                  </span>
+                </div>
+              ) : (
+                <div className={overview.stat}>
+                  <span className={overview.muted}>{i18n.t("sales.salesProfit")}</span>
+                  <span className={`${overview.statValue} ${s.salesProfit < 0 ? overview.negative : overview.in}`}>
+                    {formatAmount(s.salesProfit, s.currency)}
+                  </span>
+                </div>
+              )}
+            </div>
+          ))}
+          <p className={overview.muted}>{i18n.t(withStock ? "sales.stockRules" : "sales.salesRules")}</p>
+        </div>
+      )}
+
+      {clients.length === 0 ? (
+        <p className={overview.muted}>{i18n.t("sales.noClients")}</p>
+      ) : (
+        <div className={styles.tableWrap}>
+          <table className={styles.partnersTable}>
+            <thead>
+              <tr>
+                <th scope="col">{i18n.t("sales.clientColumn")}</th>
+                <th scope="col">{i18n.t("sales.sold")}</th>
+                <th scope="col">{i18n.t("sales.paid")}</th>
+                <th scope="col">{i18n.t("sales.due")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {clients.flatMap((c) => {
+                const amounts = c.amounts?.length ? c.amounts : [null];
+                return amounts.map((a, i) => (
+                  <tr key={`${c.id}-${a?.currency ?? "none"}`}>
+                    {i === 0 && (
+                      <th scope="row" rowSpan={amounts.length}>
+                        <button type="button" className={styles.linkButton} onClick={() => setClient(c)}>{c.name}</button>
+                      </th>
+                    )}
+                    {a ? (
+                      <>
+                        <td>{formatAmount(a.sold, a.currency)}</td>
+                        <td>{formatAmount(a.paid, a.currency)}</td>
+                        <td className={a.due > 0 ? overview.negative : overview.in}>
+                          {a.due < 0 ? `${i18n.t("sales.paidAhead")} ` : ""}{formatAmount(Math.abs(a.due), a.currency)}
+                        </td>
+                      </>
+                    ) : (
+                      <td colSpan={3} className={overview.muted}>{i18n.t("sales.noLines")}</td>
+                    )}
+                  </tr>
+                ));
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {stock.length > 0 && (
+        <>
+          <h4 className={styles.statementTitle}>{i18n.t("sales.stock")}</h4>
+          <div className={styles.tableWrap}>
+            <table className={styles.partnersTable}>
+              <thead>
+                <tr>
+                  <th scope="col">{i18n.t("sales.itemColumn")}</th>
+                  <th scope="col">{i18n.t("sales.bought")}</th>
+                  <th scope="col">{i18n.t("sales.soldUnits")}</th>
+                  <th scope="col">{i18n.t("sales.left")}</th>
+                  <th scope="col">{i18n.t("sales.averageCost")}</th>
+                  <th scope="col">{i18n.t("sales.itemProfit")}</th>
+                  <th scope="col">{i18n.t("sales.stockValue")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stock.map((s) => {
+                  const unit = unitName(items.find((i) => i.id === s.id), t);
+                  return (
+                    <tr key={s.id}>
+                      <th scope="row">{s.name}</th>
+                      <td>{round2(s.bought)} {unit}</td>
+                      <td>{round2(s.sold)} {unit}</td>
+                      <td className={s.left < 0 ? overview.negative : ""}>{round2(s.left)} {unit}</td>
+                      <td>{formatAmount(s.averageCost, s.currency)}</td>
+                      <td className={s.profit < 0 ? overview.negative : overview.in}>{formatAmount(s.profit, s.currency)}</td>
+                      <td>{formatAmount(s.stockValue, s.currency)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {stock.some((s) => s.left < 0) && <p className={overview.muted}>{i18n.t("sales.negativeStock")}</p>}
+          {stock.every((s) => s.bought === 0) && <p className={overview.muted}>{i18n.t("sales.stockHint")}</p>}
+        </>
+      )}
+
+      {items.length > 0 && (
+        <p className={overview.muted}>
+          {i18n.t("sales.itemsList")}:{" "}
+          {items.map((it) => `${it.name} (${it.price != null ? formatAmount(it.price, it.currency) : it.currency} / ${unitName(it, t)})`).join(" · ")}
+        </p>
+      )}
+
+      <h4 className={styles.statementTitle}>{i18n.t("sales.saleLines")}</h4>
+      {salesQuery.isLoading ? (
+        <p className={overview.empty}>{i18n.t("messages.loading")}</p>
+      ) : sales.length === 0 ? (
+        <p className={overview.muted}>{i18n.t(closed ? "sales.noSales" : "sales.noSalesHint")}</p>
+      ) : (
+        <ul className={styles.statement}>
+          {sales.map((line) => (
+            <li key={line.id} className={`${styles.statementRow} ${styles.saleRow}`}>
+              <span className={overview.muted}>{day(line.date)}</span>
+              <span>
+                {clientName(line.clientId)}
+                <span className={overview.muted}> · {saleTitle(line, items, t)}</span>
+                {!line.itemId && line.quantity !== 1 && (
+                  <span className={overview.muted}> · {round2(line.quantity)} × {formatAmount(line.unitPrice, line.currency)}</span>
+                )}
+              </span>
+              <strong>{formatAmount(line.amount, line.currency)}</strong>
+              {!closed && (
+                <span className={styles.rowActions}>
+                  <button type="button" className={styles.linkButton} onClick={() => setSale(line)}>{i18n.t("buttons.edit")}</button>
+                  <button type="button" className={styles.linkButton} disabled={removal.isPending}
+                    onClick={() => askDelete(line)}>{i18n.t("buttons.delete")}</button>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {editing === "clients" && <ClientsFormModal project={project} onClose={() => setEditing(null)} />}
+      {editing === "items" && <ItemsFormModal project={project} onClose={() => setEditing(null)} />}
+      {(adding || sale) && (
+        <SaleFormModal project={project} sale={sale} accounts={accounts}
+          onClose={() => { setSale(null); onAddingDone(); }} />
+      )}
+      {client && (
+        <ClientStatement client={clients.find((c) => c.id === client.id) ?? client} project={project} sales={sales}
+          transactions={transactions} onClose={() => setClient(null)} />
+      )}
+    </section>
+  );
+};
+
+export default SalesSection;

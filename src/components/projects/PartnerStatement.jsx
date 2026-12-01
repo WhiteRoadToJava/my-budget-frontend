@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import Modal from "../modals/Modal";
+import Button from "../btns/Button";
+import { downloadPartnerStatementPdf } from "../../api/projectService";
 import { formatAmount } from "../../utils/currencies/amountFormat";
-import { partnerRowKind, partnerStatementRows } from "../../utils/projects/partners";
+import { partnerRowKind, partnerStatementRows, partnerStatementText } from "../../utils/projects/partners";
 import formStyles from "../../styles/components/debts/debtForm.module.scss";
 import overview from "../../styles/components/overview/overview.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
@@ -11,8 +13,50 @@ const day = (iso) => new Date(iso).toLocaleDateString(i18n.language, { day: "num
 
 // One partner in one project: every capital he put in or cost he paid, every amount he got,
 // and his numbers per currency (capital, part of the profit, received, still due)
-const PartnerStatement = ({ partner, projectId, transactions = [], onClose }) => {
+// Sent as a PDF (download, or the phone's share sheet) or as text in WhatsApp.
+const PartnerStatement = ({ partner, projectId, projectName, transactions = [], onClose }) => {
   const rows = partnerStatementRows(transactions, projectId, partner.id);
+  const [busy, setBusy] = useState(false);
+  const [pdfError, setPdfError] = useState("");
+
+  const text = partnerStatementText({
+    projectName, partner, rows, money: formatAmount, day, t: (key, values) => i18n.t(key, values),
+  });
+  const fileName = `${partner.name}-${projectName}.pdf`.replace(/[\\/:*?"<>|]+/g, "-");
+
+  const withPdf = async (action) => {
+    setPdfError("");
+    setBusy(true);
+    try {
+      const blob = await downloadPartnerStatementPdf(projectId, partner.id, i18n.language);
+      await action(new File([blob], fileName, { type: "application/pdf" }));
+    } catch (err) {
+      // the user closing the share sheet is not an error
+      if (err?.name !== "AbortError") setPdfError(i18n.t("share.pdfError"));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const downloadPdf = () =>
+    withPdf(async (file) => {
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file.name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  // on phones: the share sheet with the file (WhatsApp, mail...)
+  const canSharePdf =
+    typeof navigator !== "undefined" &&
+    typeof navigator.canShare === "function" &&
+    navigator.canShare({ files: [new File([""], "x.pdf", { type: "application/pdf" })] });
+  const sharePdf = () => withPdf((file) => navigator.share({ files: [file], title: file.name }));
+  const openWhatsApp = () =>
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+
   return (
     <Modal isOpen onClose={onClose}>
       <div className={formStyles.formContainer}>
@@ -52,6 +96,16 @@ const PartnerStatement = ({ partner, projectId, transactions = [], onClose }) =>
             })}
           </ul>
         )}
+
+        {pdfError && <p className={formStyles.errorMessage} role="alert">{pdfError}</p>}
+        <div className={`${styles.actions} ${styles.statementActions}`}>
+          <Button variant="secondary" type="button" disabled={busy}
+            text={busy ? i18n.t("share.pdfPreparing") : i18n.t("share.pdfDownload")} onClick={downloadPdf} />
+          {canSharePdf && (
+            <Button variant="secondary" type="button" disabled={busy} text={i18n.t("share.pdfShare")} onClick={sharePdf} />
+          )}
+          <Button type="button" text={i18n.t("share.whatsapp")} onClick={openWhatsApp} />
+        </div>
       </div>
     </Modal>
   );

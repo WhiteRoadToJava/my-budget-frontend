@@ -20,8 +20,10 @@ const ProjectsPage = () => {
     <div className={overview.page}>
       <div className={styles.header}>
         <h2 className={overview.title}>{i18n.t("projects.title")}</h2>
-        <Button text={i18n.t("projects.new")} onClick={() => setCreating(true)} />
-      </div>
+        <div className={styles.actions}>
+          <Link className={overview.link} to="/user/projects/partners">{i18n.t("partners.pageTitle")}</Link>
+          <Button text={i18n.t("projects.new")} onClick={() => setCreating(true)} />
+        </div>      </div>
       <p className={overview.muted}>{i18n.t("projects.hint")}</p>
       {!enabled && (
         <p className={overview.muted}>

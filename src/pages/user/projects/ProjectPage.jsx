@@ -1,12 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { closeProject, deleteProject, getProject, reopenProject } from "../../../api/projectService";
+import { closeProject, deleteProject, downloadProjectReportPdf, getProject, reopenProject } from "../../../api/projectService";
+import { usePdf } from "../../../hooks/usePdf";
+import { pdfFileName } from "../../../utils/projects/pdf";
 import { getAccounts, getUserAllTransactions } from "../../../api/accountService";
 import ProjectFormModal from "../../../components/projects/ProjectFormModal";
 import ProjectTotals from "../../../components/projects/ProjectTotals";
 import ProjectQuickAdd from "../../../components/projects/ProjectQuickAdd";
 import PartnersSection from "../../../components/projects/PartnersSection";
+import SalesSection from "../../../components/projects/SalesSection";
 import TransactionList from "../../../components/transactions/TransactionList";
 import TransactionInfo from "../../../components/transactions/TransactionInfo";
 import Button from "../../../components/btns/Button";
@@ -23,7 +26,7 @@ const ProjectPage = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
-  // "expense" | "incomse" while the quick add is open
+  // "expense" | "incomse" while the quick add is open, "sale" while the sale form is open
   const [adding, setAdding] = useState(null);
   const [selected, setSelected] = useState(null);
   const [error, setError] = useState("");
@@ -63,6 +66,8 @@ const ProjectPage = () => {
   });
 
   const project = projectQuery.data;
+  const report = usePdf(() => downloadProjectReportPdf(id, i18n.language),
+    pdfFileName(project?.name, i18n.t("projects.reportFile")));
   if (projectQuery.isLoading) return <div className={overview.page}>{i18n.t("messages.loading")}</div>;
   if (projectQuery.isError || !project) {
     return (
@@ -91,17 +96,23 @@ const ProjectPage = () => {
           </span>
         </h2>
         <div className={styles.actions}>
+          <Button variant="secondary" disabled={report.busy} onClick={report.download}
+            text={report.busy ? i18n.t("share.pdfPreparing") : i18n.t("projects.reportPdf")} />
+          {report.canShare && (
+            <Button variant="secondary" disabled={report.busy} text={i18n.t("share.pdfShare")} onClick={report.share} />
+          )}
           <Button variant="edit-outlined" text={i18n.t("projects.edit")} onClick={() => setEditing(true)} />
           <Button variant={closed ? "secondary" : "cancel-outlined"} disabled={status.isPending}
             text={i18n.t(closed ? "projects.reopen" : "projects.close")}
             onClick={() => { setError(""); status.mutate(!closed); }} />
-          {project.transactions === 0 && (
+          {project.transactions === 0 && !project.saleLines && (
             <Button variant="delete-outlined" text={i18n.t("projects.delete")} onClick={askDelete}
               disabled={removal.isPending} />
           )}
         </div>
       </div>
       {error && <p className={overview.negative} role="alert">{error}</p>}
+      {report.error && <p className={overview.negative} role="alert">{report.error}</p>}
       {closed && <p className={overview.muted}>{i18n.t("projects.closedHint")}</p>}
 
       <section className={overview.card} aria-labelledby="project-money">
@@ -109,6 +120,9 @@ const ProjectPage = () => {
         <ProjectTotals totals={project.totals} />
         <p className={overview.muted}>{i18n.t("projects.moneyRules")}</p>
       </section>
+
+      <SalesSection project={project} accounts={accountsData?.accounts ?? []} transactions={transactions}
+        closed={closed} adding={adding === "sale"} onAddingDone={() => setAdding(null)} />
 
       <PartnersSection project={project} accounts={accountsData?.accounts ?? []} transactions={transactions} />
 
@@ -146,6 +160,7 @@ const ProjectPage = () => {
             <div className={styles.actions}>
               <Button variant="secondary" text={i18n.t("projects.addExpense")} onClick={() => setAdding("expense")} />
               <Button variant="secondary" text={i18n.t("projects.addIncome")} onClick={() => setAdding("incomse")} />
+              <Button variant="secondary" text={i18n.t("sales.addSale")} onClick={() => setAdding("sale")} />
             </div>
           )}
         </div>
@@ -160,7 +175,7 @@ const ProjectPage = () => {
       <TransactionInfo isOpen={!!selected} onClose={() => setSelected(null)} transaction={selected || {}}
         accounts={accountsData?.accounts ?? []} transactions={transactions} />
       {editing && <ProjectFormModal project={project} onClose={() => setEditing(false)} />}
-      {adding && (
+      {(adding === "expense" || adding === "incomse") && (
         <ProjectQuickAdd kind={adding} projectId={id} accounts={accountsData?.accounts ?? []}
           onClose={() => setAdding(null)} />
       )}
