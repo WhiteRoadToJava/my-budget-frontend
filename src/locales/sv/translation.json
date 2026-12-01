@@ -1326,7 +1326,9 @@
       "noteTooLong": "Anteckningen är för lång.",
       "settled": "Skriv hur mycket av skulden betalningen täcker.",
       "boughtQuantity": "Skriv hur många enheter som köptes.",
-      "cost": "Skriv vad enheterna kostade i artikelns valuta."
+      "cost": "Skriv vad enheterna kostade i artikelns valuta.",
+      "paidAmount": "Det betalda beloppet måste vara över noll.",
+      "paidTooMuch": "Det betalda beloppet kan inte vara mer än försäljningen."
     },
     "saleLines": "Försäljningsrader",
     "noItem": "Inget lager (en vanlig kostnad)",
@@ -1347,6 +1349,13 @@
     "itemProfit": "Vinst",
     "stockValue": "Lagervärde",
     "negativeStock": "Under noll: mer har sålts än som registrerats som köpt. Registrera inköpet som en utgift med artikeln.",
-    "stockHint": "Registrera ett inköp som en utgift i projektet och välj artikeln under ”Inköpt lager”."
+    "stockHint": "Registrera ett inköp som en utgift i projektet och välj artikeln under ”Inköpt lager”.",
+    "paidAmount": "Belopp betalt nu",
+    "leftOnClient": "{{amount}} blir kvar på kunden.",
+    "status": {
+      "paid": "Betald",
+      "partial": "{{amount}} kvar",
+      "unpaid": "Obetald"
+    }
   }
 }

@@ -81,6 +81,8 @@ export const emptySaleForm = (sale, today, defaults = {}) => ({
   date: sale?.date ?? today,
   note: sale?.note ?? "",
   paidNow: false,
+  // the part paid now; empty = the whole amount
+  paidAmount: "",
 });
 
 // choosing an item fills its price and currency (the user can still change them)
@@ -123,8 +125,9 @@ export const toSaleRequest = (form) => ({
 });
 
 // "Paid now": the income that pays the sale, into the chosen account, linked to the client
-export const paymentFor = (sale, { projectId, accountId, category, description }) => ({
-  amount: sale.amount,
+// paidAmount: the part paid now (empty = all of it)
+export const paymentFor = (sale, { projectId, accountId, category, description, paidAmount }) => ({
+  amount: number(paidAmount) ?? sale.amount,
   currency: sale.currency,
   account: { id: accountId },
   category,
@@ -225,3 +228,39 @@ export const validatePurchase = ({ itemId, quantity, costAmount }, itemCurrency,
 // the project has something to show about stock: an item kept in stock, or units bought
 export const hasStock = (project) =>
   (project?.stock ?? []).some((s) => s.trackStock || s.bought > 0);
+
+// "" or an i18n key: the part paid now is above zero and at most the sale's amount
+export const validatePaidNow = (form) => {
+  if (!form.paidNow || form.paidAmount === "" || form.paidAmount == null) return "";
+  const paid = Number(form.paidAmount);
+  if (!(paid > 0)) return "sales.validation.paidAmount";
+  if (paid > saleAmount(form)) return "sales.validation.paidTooMuch";
+  return "";
+};
+
+// ---------- what is paid of each sale line ----------
+
+// A client's payments go to his sale lines oldest first, per currency (his account is one
+// running account; this only shows which lines are paid). Each sale id →
+// { paid, left, status: "paid" | "partial" | "unpaid" }. Cancelled payments and reversals count for nothing.
+export const saleStatuses = (sales = [], transactions = [], projectId) => {
+  const pool = new Map(); // client|currency → money not yet given to a line
+  for (const row of transactions) {
+    if (row.projectId !== projectId || !row.clientId || row.type !== "incomse") continue;
+    if (row.cancelled || row.reversal) continue;
+    const key = `${row.clientId}|${row.settledCurrency ?? row.currency}`;
+    pool.set(key, (pool.get(key) ?? 0) + Number(row.settledAmount ?? row.amount ?? 0));
+  }
+  const oldestFirst = [...sales].sort((a, b) =>
+    String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
+  const result = {};
+  for (const sale of oldestFirst) {
+    const key = `${sale.clientId}|${sale.currency}`;
+    const available = pool.get(key) ?? 0;
+    const paid = round2(Math.min(available, sale.amount));
+    pool.set(key, round2(available - paid));
+    const left = round2(sale.amount - paid);
+    result[sale.id] = { paid, left, status: left <= 0 ? "paid" : paid > 0 ? "partial" : "unpaid" };
+  }
+  return result;
+};
