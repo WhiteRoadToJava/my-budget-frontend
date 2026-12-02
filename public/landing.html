@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyBudget – برنامج حسابات وديون زبائن ومشاريع بالليرة والدولار</title>
+  <meta name="description" content="دفتر حساباتك على الموبايل والكمبيوتر: حسابات بالليرة السورية والدولار وكل العملات، ديون الزبائن والدفعات الجزئية، أرباح المشاريع وحصص الشركاء، المخزون، وكشوف PDF على واتساب. جرّبه مجاناً 30 يوماً." />
+  <link rel="canonical" href="https://mybudget.win/" />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0b1020" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MyBudget" />
+  <meta property="og:url" content="https://mybudget.win/" />
+  <meta property="og:title" content="MyBudget – حساباتك وديونك ومشاريعك بكل العملات" />
+  <meta property="og:description" content="حسابات بعدة عملات، ديون الزبائن، مشاريع مع شركاء، وكشوف PDF على واتساب. جرّبه مجاناً 30 يوماً." />
+  <meta property="og:image" content="https://mybudget.win/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- someone already logged in goes straight to the app (search engines have no token) -->
+  <script>
+    try {
+      if (localStorage.getItem("token")) window.location.replace("/user");
+    } catch (e) { /* storage blocked: show the page */ }
+  </script>
+
+  <!-- what the page is, for Google: the program, its price and the questions below -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MyBudget",
+    "url": "https://mybudget.win/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web, Android, iOS, Windows, macOS",
+    "inLanguage": ["ar", "en", "sv"],
+    "description": "دفتر حسابات بعدة عملات: الدخل والمصاريف، ديون الزبائن، أرباح المشاريع وحصص الشركاء، المخزون، وكشوف PDF.",
+    "offers": [
+      { "@type": "Offer", "name": "شهري", "price": "3", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "سنوي", "price": "30", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "هل يعمل البرنامج على الموبايل؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "نعم. MyBudget يعمل من المتصفح على أي موبايل أو كمبيوتر بدون تنزيل، ويمكنك إضافته إلى الشاشة الرئيسية ليفتح كتطبيق." } },
+      { "@type": "Question", "name": "هل يدعم الليرة السورية والدولار معاً؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "نعم. كل حساب يحمل أكثر من عملة، وكل الأرقام والأرباح تُحسب لكل عملة على حدة، ويمكنك الصرف بين العملات بالسعر الذي تختاره." } },
+      { "@type": "Question", "name": "كم سعر الاشتراك؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "التجربة مجانية 30 يوماً بكل الميزات. بعدها 3 دولارات في الشهر أو 30 دولاراً في السنة، تدفعها بالليرة السورية بسعر يوم الدفع." } },
+      { "@type": "Question", "name": "كيف أدفع؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "عبر شام كاش أو سيريتل كاش أو MTN كاش أو تحويل بنكي أو نقداً، ثم ترسل رقم العملية من صفحة الاشتراك أو على واتساب." } },
+      { "@type": "Question", "name": "ماذا يحدث لبياناتي إذا انتهى الاشتراك؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "لا يُحذف شيء. ترى كل بياناتك وكشوفك، لكن لا تستطيع الإضافة أو التعديل حتى تجدّد." } },
+      { "@type": "Question", "name": "هل أحتاج خبرة في المحاسبة؟",
+        "acceptedAnswer": { "@type": "Answer", "text": "لا. تسجّل ما دخل وما خرج كما تكتبه في دفتر، والبرنامج يحسب الأرصدة والأرباح وما على كل زبون." } }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1020; --surface: #11182a; --surface-2: #172139; --border: rgba(174, 184, 203, 0.14);
+      --text: #f8fafc; --muted: #aeb8cb; --green: #d6ff41; --purple: #dabdff; --blue: #5aa9ff;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Sans", Arial, sans-serif; font-size: 17px;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .num { direction: ltr; unicode-bidi: embed; }
+
+    /* top bar */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11, 16, 32, 0.92); border-bottom: 1px solid var(--border); }
+    header .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; }
+    .brand svg { width: 34px; height: 34px; }
+    nav { display: flex; gap: 20px; margin-inline-start: auto; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 999px; font-weight: 700; text-decoration: none;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .btn-main { background: var(--green); color: #0b1020; }
+    .btn-main:hover { background: #e5ff87; }
+    .btn-line { border-color: rgba(214, 255, 65, 0.45); color: var(--green); }
+    .btn-line:hover { background: rgba(214, 255, 65, 0.08); }
+    header .btn { padding: 8px 18px; }
+
+    /* hero */
+    .hero { padding: 72px 0 56px; }
+    .hero h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.3; margin: 0 0 18px; }
+    .hero h1 em { font-style: normal; color: var(--green); }
+    .hero p { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .note { color: var(--muted); font-size: 15px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+    .chips span {
+      padding: 6px 16px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--muted); font-size: 15px;
+    }
+
+    section { padding: 56px 0; }
+    section h2 { font-size: clamp(24px, 3.5vw, 34px); margin: 0 0 10px; }
+    .lead { color: var(--muted); margin: 0 0 32px; max-width: 720px; }
+
+    /* features */
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .card h3 { margin: 0 0 6px; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); font-size: 16px; }
+    .icon {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 12px;
+      background: var(--surface-2); font-size: 22px;
+    }
+
+    /* examples */
+    .example { border-inline-start: 4px solid var(--green); }
+    .example:nth-child(2) { border-inline-start-color: var(--blue); }
+    .example:nth-child(3) { border-inline-start-color: var(--purple); }
+    .example ul { margin: 10px 0 0; padding-inline-start: 20px; color: var(--muted); font-size: 16px; }
+    .example strong { color: var(--text); }
+
+    /* steps */
+    .steps { counter-reset: step; }
+    .steps .card::before {
+      counter-increment: step; content: counter(step);
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--green); color: #0b1020; font-weight: 800; margin-bottom: 12px;
+    }
+
+    /* price */
+    .price { max-width: 560px; margin: 0 auto; text-align: center; padding: 34px 26px; border-color: rgba(214, 255, 65, 0.35); }
+    .price .amount { font-size: 46px; font-weight: 800; color: var(--green); margin: 8px 0 0; }
+    .price .amount small { font-size: 18px; color: var(--muted); font-weight: 400; }
+    .price .year { color: var(--text); margin: 4px 0 18px; }
+    .price ul { list-style: none; padding: 0; margin: 0 0 24px; color: var(--muted); }
+    .price li { padding: 4px 0; }
+    .price li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+    /* questions */
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin: 10px 0 0; color: var(--muted); }
+
+    .cta { text-align: center; padding: 64px 0; }
+    .cta h2 { margin-bottom: 18px; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 15px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 720px) {
+      nav { display: none; }
+      header .wrap { justify-content: space-between; }
+      .hero { padding-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="MyBudget">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#151b2d" />
+          <rect x="13" y="34" width="9" height="17" rx="2.5" fill="#dabdff" />
+          <rect x="27.5" y="25" width="9" height="26" rx="2.5" fill="#5aa9ff" />
+          <rect x="42" y="15" width="9" height="36" rx="2.5" fill="#d6ff41" />
+        </svg>
+        <span>MyBudget</span>
+      </a>
+      <nav aria-label="أقسام الصفحة">
+        <a href="#features">الميزات</a>
+        <a href="#examples">أمثلة</a>
+        <a href="#price">السعر</a>
+        <a href="#questions">أسئلة</a>
+      </nav>
+      <a class="btn btn-line" href="/auth/login">دخول</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>دفتر حساباتك وديون زبائنك ومشاريعك،<br /><em>بالليرة والدولار وكل العملات</em></h1>
+        <p>
+          سجّل ما دخل وما خرج من الصندوق والبنك وشام كاش، واعرف كم على كل زبون، وكم ربح كل مشروع،
+          وحصة كل شريك. ثم أرسل كشف الحساب PDF على واتساب بضغطة.
+        </p>
+        <div class="actions">
+          <a class="btn btn-main" href="/auth/register">ابدأ مجاناً 30 يوماً</a>
+          <a class="btn btn-line" href="/auth/login">عندي حساب</a>
+          <span class="note">بدون بطاقة بنكية · يعمل على الموبايل والكمبيوتر</span>
+        </div>
+        <div class="chips" aria-label="باختصار">
+          <span>عدة عملات في الحساب الواحد</span>
+          <span>ديون الزبائن والدفعات الجزئية</span>
+          <span>مشاريع وشركاء</span>
+          <span>مخزون وأرباح</span>
+          <span>كشوف PDF وواتساب</span>
+          <span>عربي · English · Svenska</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>كل ما تحتاجه لمتابعة مالك وشغلك</h2>
+        <p class="lead">للمصاريف اليومية في البيت، وللتاجر وصاحب العمل الذي يريد أن يعرف أين ذهب ماله ومن بقي عليه.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">💱</div>
+            <h3>حسابات بعدة عملات</h3>
+            <p>الصندوق والبنك وشام كاش وغيرها، وكل حساب يحمل الليرة والدولار معاً. حوّل بين الحسابات واصرف بين العملات بالسعر الذي تختاره.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧾</div>
+            <h3>الدخل والمصاريف</h3>
+            <p>كل حركة بتاريخها وفئتها وصورة الإيصال. والخطأ يُلغى بسطر عكسي، فلا يضيع شيء من السجل.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <h3>الديون لك وعليك</h3>
+            <p>سجّل الدين وأقساطه ومواعيدها، واعرف الباقي في كل لحظة.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">👥</div>
+            <h3>الزبائن والمبيعات</h3>
+            <p>ما اشتراه كل زبون وما دفعه وما بقي عليه، مع الدفعات الجزئية وحالة كل فاتورة: مدفوعة، باقٍ منها، غير مدفوعة.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🏗️</div>
+            <h3>المشاريع والشركاء</h3>
+            <p>ربح كل مشروع لكل عملة، ورأس مال كل شريك وحصته من الربح وما استلم وما بقي له.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📦</div>
+            <h3>المخزون</h3>
+            <p>ما اشتريت وما بعت وما بقي، بمتوسط الكلفة، والربح الحقيقي على المباع دون أن تحسب البضاعة الباقية خسارة.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📄</div>
+            <h3>كشوف PDF وواتساب</h3>
+            <p>كشف الحساب، كشف الزبون، كشف الشريك، وتقرير المشروع. حمّلها أو أرسلها على واتساب مباشرة.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📊</div>
+            <h3>تقارير ودفعات متكررة</h3>
+            <p>مجاميع الفترة حسب الفئة والشهر، والإيجار والرواتب والأقساط تُسجّل وحدها في موعدها.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="wrap">
+        <h2>أمثلة من الواقع</h2>
+        <p class="lead">مشروع واحد في البرنامج يكفي لكل حالة من هذه.</p>
+        <div class="grid">
+          <article class="card example">
+            <h3>حفّار يعمل بالساعة</h3>
+            <ul>
+              <li>صنف «ساعة حفر» بسعر الساعة، ولكل زبون سطر بعدد الساعات.</li>
+              <li>الزبون دفع جزءاً؟ تسجّل ما دفع، ويظهر <strong>الباقي عليه</strong> فوراً.</li>
+              <li>المازوت والصيانة مصاريف على المشروع، والربح يُحسب وحده.</li>
+            </ul>
+          </article>
+          <article class="card example">
+            <h3>شراء سيارة وبيعها</h3>
+            <ul>
+              <li>ثمن السيارة والقطع والتصليح مصاريف على مشروع «السيارة».</li>
+              <li>عند البيع ترى <strong>الربح الصافي</strong> بالدولار والليرة.</li>
+              <li>إن كان معك شريك، ترى حصته وما دفعه وما بقي له.</li>
+            </ul>
+          </article>
+          <article class="card example">
+            <h3>تجارة زيت مع شريكين</h3>
+            <ul>
+              <li>اشتريتم 40 علبة: تسجّلها مصروفاً مع الكمية، فتُضاف إلى المخزون.</li>
+              <li>بعتم 30 لعدة زبائن، بعضها نقداً وبعضها دَيناً.</li>
+              <li>ترى <strong>الربح على المباع</strong>، وقيمة العلب الباقية، وحصة كل شريك.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="wrap">
+        <h2>تبدأ في ثلاث خطوات</h2>
+        <p class="lead">لا تحتاج خبرة في المحاسبة: تكتب كما تكتب في دفترك، والبرنامج يحسب.</p>
+        <div class="grid steps">
+          <article class="card">
+            <h3>أنشئ حسابك</h3>
+            <p>بإيميلك في دقيقة. التجربة مجانية 30 يوماً بكل الميزات.</p>
+          </article>
+          <article class="card">
+            <h3>أضف حساباتك</h3>
+            <p>الصندوق والبنك وشام كاش بأرصدتها الحالية، بالليرة والدولار.</p>
+          </article>
+          <article class="card">
+            <h3>سجّل أول حركة</h3>
+            <p>دخل أو مصروف أو بيع لزبون، وترى الأرصدة والأرباح تتحدّث مباشرة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="price">
+      <div class="wrap">
+        <h2 style="text-align: center">السعر</h2>
+        <p class="lead" style="text-align: center; margin-inline: auto">سعر واحد بكل الميزات، والتجربة الأولى مجانية.</p>
+        <div class="card price">
+          <div>بعد 30 يوماً مجاناً</div>
+          <p class="amount"><span class="num">$3</span> <small>في الشهر</small></p>
+          <p class="year">أو <span class="num">$30</span> في السنة (شهران مجاناً)</p>
+          <ul>
+            <li>كل الميزات: الحسابات والديون والمشاريع والشركاء والمخزون</li>
+            <li>كشوف PDF وواتساب بلا حدود</li>
+            <li>تدفع بالليرة السورية بسعر يوم الدفع</li>
+            <li>شام كاش، سيريتل كاش، MTN كاش، تحويل بنكي، أو نقداً</li>
+          </ul>
+          <a class="btn btn-main" href="/auth/register">ابدأ التجربة المجانية</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions">
+      <div class="wrap">
+        <h2>أسئلة شائعة</h2>
+        <p class="lead">لم تجد جوابك؟ <a href="https://wa.me/46762638940">راسلنا على واتساب</a>.</p>
+        <details>
+          <summary>هل يعمل البرنامج على الموبايل؟</summary>
+          <p>نعم. MyBudget يعمل من المتصفح على أي موبايل أو كمبيوتر بدون تنزيل، ويمكنك إضافته إلى الشاشة الرئيسية ليفتح كتطبيق.</p>
+        </details>
+        <details>
+          <summary>هل يدعم الليرة السورية والدولار معاً؟</summary>
+          <p>نعم. كل حساب يحمل أكثر من عملة، وكل الأرقام والأرباح تُحسب لكل عملة على حدة، ويمكنك الصرف بين العملات بالسعر الذي تختاره.</p>
+        </details>
+        <details>
+          <summary>كم سعر الاشتراك؟</summary>
+          <p>التجربة مجانية 30 يوماً بكل الميزات. بعدها 3 دولارات في الشهر أو 30 دولاراً في السنة، تدفعها بالليرة السورية بسعر يوم الدفع.</p>
+        </details>
+        <details>
+          <summary>كيف أدفع؟</summary>
+          <p>عبر شام كاش أو سيريتل كاش أو MTN كاش أو تحويل بنكي أو نقداً، ثم ترسل رقم العملية من صفحة الاشتراك أو على واتساب.</p>
+        </details>
+        <details>
+          <summary>ماذا يحدث لبياناتي إذا انتهى الاشتراك؟</summary>
+          <p>لا يُحذف شيء. ترى كل بياناتك وكشوفك، لكن لا تستطيع الإضافة أو التعديل حتى تجدّد.</p>
+        </details>
+        <details>
+          <summary>هل أحتاج خبرة في المحاسبة؟</summary>
+          <p>لا. تسجّل ما دخل وما خرج كما تكتبه في دفتر، والبرنامج يحسب الأرصدة والأرباح وما على كل زبون.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>جرّب MyBudget مجاناً 30 يوماً</h2>
+        <div class="actions" style="justify-content: center">
+          <a class="btn btn-main" href="/auth/register">أنشئ حسابك الآن</a>
+          <a class="btn btn-line" href="https://wa.me/46762638940">اسألنا على واتساب</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© MyBudget · <a href="https://mybudget.win/">mybudget.win</a></span>
+      <span>
+        <a href="/auth/register">إنشاء حساب</a> ·
+        <a href="/auth/login">دخول</a> ·
+        <a href="https://wa.me/46762638940">الدعم على واتساب</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
