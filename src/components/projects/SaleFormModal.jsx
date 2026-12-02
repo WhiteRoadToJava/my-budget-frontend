@@ -18,7 +18,7 @@ import { formatAmount } from "../../utils/currencies/amountFormat";
 import { quotaMessage } from "../../utils/quota";
 import { todayString } from "../../utils/transactions/transactionDate";
 import {
-  emptySaleForm, paymentFor, saleAmount, toSaleRequest, unitName, validateSaleForm, withItem,
+  emptySaleForm, paymentFor, saleAmount, toSaleRequest, unitName, validatePaidNow, validateSaleForm, withItem,
 } from "../../utils/projects/sales";
 import formStyles from "../../styles/components/debts/debtForm.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
@@ -62,7 +62,7 @@ const SaleFormModal = ({ project, sale, accounts = [], onClose }) => {
       if (form.paidNow) {
         try {
           await addIncomse(paymentFor(saved, {
-            projectId: project.id, accountId: account.id, category,
+            projectId: project.id, accountId: account.id, category, paidAmount: form.paidAmount,
             description: form.itemId ? item?.name : form.description,
           }));
         } catch {
@@ -87,6 +87,8 @@ const SaleFormModal = ({ project, sale, accounts = [], onClose }) => {
     e.preventDefault();
     const problem = validateSaleForm(form, today);
     if (problem) return setError(i18n.t(problem));
+    const paidProblem = validatePaidNow(form);
+    if (paidProblem) return setError(i18n.t(paidProblem));
     if (form.paidNow && !account) return setError(i18n.t("messages.chooseAccount"));
     if (form.paidNow && !category) return setError(i18n.t("messages.categoryRequired"));
     mutation.mutate();
@@ -160,6 +162,14 @@ const SaleFormModal = ({ project, sale, accounts = [], onClose }) => {
               <p className={formStyles.hint}>{i18n.t("sales.noAccountInCurrency", { currency: form.currency || "—" })}</p>
             ) : (
               <>
+                <FormInput label={i18n.t("sales.paidAmount")} name="paidAmount" type="number" min="0" step="0.01"
+                  value={form.paidAmount} placeholder={form.currency ? formatAmount(amount, form.currency) : String(amount)}
+                  onChange={(e) => set("paidAmount", e.target.value)} />
+                {form.paidAmount !== "" && Number(form.paidAmount) > 0 && Number(form.paidAmount) < amount && (
+                  <p className={`${formStyles.hint} ${styles.saleAmount}`}>
+                    {i18n.t("sales.leftOnClient", { amount: formatAmount(amount - Number(form.paidAmount), form.currency) })}
+                  </p>
+                )}
                 <AccountField label={i18n.t("sales.paidInto")} accounts={payAccounts} value={account}
                   onChange={(picked) => { setAccount(picked); setError(""); }} />
                 <CategoryPicker type="incomse" value={category} onChange={(key) => { setCategory(key); setError(""); }} />

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   clientFields, clientStatementRows, emptySaleForm, expectedShares, saleAmount, saleTitle, toClientRequests,
-  toItemRequests, toSaleRequest, purchaseFields, validatePurchase, hasStock, validateClientPayment, validateClients, validateItems, validateSaleForm, withItem,
+  toItemRequests, toSaleRequest, purchaseFields, validatePurchase, hasStock, paymentFor, saleStatuses, validatePaidNow, validateClientPayment, validateClients, validateItems, validateSaleForm, withItem,
 } from "../projects/sales";
 
 const t = (key) => ({ "sales.units.HOUR": "hour" }[key] ?? key);
@@ -95,5 +95,34 @@ describe("stock bought by an expense", () => {
   it("knows when a project has stock to show", () => {
     expect(hasStock({ stock: [{ trackStock: false, bought: 0 }] })).toBe(false);
     expect(hasStock({ stock: [{ trackStock: false, bought: 3 }] })).toBe(true);
+  });
+});
+
+describe("a part paid", () => {
+  it("paid now: all of it, or the part written", () => {
+    const sale = { amount: 1800, currency: "SEK", clientId: "c1" };
+    expect(paymentFor(sale, { projectId: "p1", accountId: "a", category: "x" }).amount).toBe(1800);
+    expect(paymentFor(sale, { projectId: "p1", accountId: "a", category: "x", paidAmount: "1000" }).amount).toBe(1000);
+    const form = { paidNow: true, quantity: "1", unitPrice: "1800" };
+    expect(validatePaidNow({ ...form, paidAmount: "" })).toBe("");
+    expect(validatePaidNow({ ...form, paidAmount: "0" })).toBe("sales.validation.paidAmount");
+    expect(validatePaidNow({ ...form, paidAmount: "2000" })).toBe("sales.validation.paidTooMuch");
+  });
+
+  it("the client's payments go to his oldest lines first", () => {
+    const sales = [
+      { id: "s2", clientId: "c1", date: "2026-11-25", amount: 1800, currency: "SEK" },
+      { id: "s1", clientId: "c1", date: "2026-11-20", amount: 1000, currency: "SEK" },
+      { id: "s3", clientId: "c1", date: "2026-11-26", amount: 500, currency: "SEK" },
+      { id: "s4", clientId: "c2", date: "2026-11-20", amount: 100, currency: "SEK" },
+    ];
+    const pay = (id, amount, extra = {}) =>
+      ({ id, type: "incomse", projectId: "p1", clientId: "c1", amount, currency: "SEK", ...extra });
+    const statuses = saleStatuses(sales, [pay("t1", 2000), pay("t2", 999, { cancelled: true }),
+      pay("t3", 40, { currency: "EUR", settledAmount: 300, settledCurrency: "SEK" })], "p1");
+    expect(statuses.s1).toEqual({ paid: 1000, left: 0, status: "paid" });
+    expect(statuses.s2).toEqual({ paid: 1300, left: 500, status: "partial" });
+    expect(statuses.s3.status).toBe("unpaid");
+    expect(statuses.s4.status).toBe("unpaid");
   });
 });

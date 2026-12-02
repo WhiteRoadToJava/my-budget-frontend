@@ -1342,7 +1342,9 @@
       "noteTooLong": "The note is too long.",
       "settled": "Write how much of his debt this payment settles.",
       "boughtQuantity": "Write how many units were bought.",
-      "cost": "Write what the units cost in the item's currency."
+      "cost": "Write what the units cost in the item's currency.",
+      "paidAmount": "The amount paid must be above zero.",
+      "paidTooMuch": "The amount paid cannot be more than the sale."
     },
     "saleLines": "Sale lines",
     "noItem": "No stock (an ordinary cost)",
@@ -1363,6 +1365,13 @@
     "itemProfit": "Profit",
     "stockValue": "Stock value",
     "negativeStock": "Below zero: more was sold than recorded as bought. Record the purchase as an expense with the item.",
-    "stockHint": "Record a purchase as an expense of the project and choose the item under “Stock bought”."
+    "stockHint": "Record a purchase as an expense of the project and choose the item under “Stock bought”.",
+    "paidAmount": "Amount paid now",
+    "leftOnClient": "{{amount}} stays on the client.",
+    "status": {
+      "paid": "Paid",
+      "partial": "{{amount}} left",
+      "unpaid": "Not paid"
+    }
   }
 }

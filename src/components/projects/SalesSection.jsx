@@ -7,7 +7,7 @@ import SaleFormModal from "./SaleFormModal";
 import ClientStatement from "./ClientStatement";
 import { deleteSale, getSales } from "../../api/projectService";
 import { formatAmount } from "../../utils/currencies/amountFormat";
-import { hasStock, round2, saleTitle, unitName } from "../../utils/projects/sales";
+import { hasStock, round2, saleStatuses, saleTitle, unitName } from "../../utils/projects/sales";
 import overview from "../../styles/components/overview/overview.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
 import i18n from "../../configuration/i18n";
@@ -35,6 +35,7 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
 
   const salesQuery = useQuery({ queryKey: ["sales", project.id], queryFn: () => getSales(project.id) });
   const sales = salesQuery.data ?? [];
+  const statuses = saleStatuses(sales, transactions, project.id);
   const removal = useMutation({
     mutationFn: (id) => deleteSale(project.id, id),
     onSuccess: () => {
@@ -202,7 +203,16 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
                   <span className={overview.muted}> · {round2(line.quantity)} × {formatAmount(line.unitPrice, line.currency)}</span>
                 )}
               </span>
-              <strong>{formatAmount(line.amount, line.currency)}</strong>
+              <span className={styles.saleAmountCell}>
+                <strong>{formatAmount(line.amount, line.currency)}</strong>
+                {statuses[line.id] && (
+                  <span className={`${styles.saleStatus} ${styles[`status_${statuses[line.id].status}`]}`}>
+                    {statuses[line.id].status === "partial"
+                      ? i18n.t("sales.status.partial", { amount: formatAmount(statuses[line.id].left, line.currency) })
+                      : statuses[line.id].status === "paid" ? i18n.t("sales.status.paid") : i18n.t("sales.status.unpaid")}
+                  </span>
+                )}
+              </span>
               {!closed && (
                 <span className={styles.rowActions}>
                   <button type="button" className={styles.linkButton} onClick={() => setSale(line)}>{i18n.t("buttons.edit")}</button>

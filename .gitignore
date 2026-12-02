@@ -32,3 +32,6 @@ dist-ssr
 
 docker-compose.yml
 Dockerfile
+
+# patch files passed around in chat
+*.patch
