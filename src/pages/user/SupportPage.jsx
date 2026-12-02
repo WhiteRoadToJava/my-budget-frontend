@@ -36,6 +36,15 @@ const SupportPage = () => {
     <div className={styles.page}>
       <h2 className={styles.title}>{i18n.t("support.title")}</h2>
 
+            <section className={styles.card} aria-labelledby="support-guide">
+        <h3 id="support-guide" className={styles.cardTitle}>{i18n.t("support.guideTitle")}</h3>
+        <p className={styles.muted} style={{ margin: 0 }}>{i18n.t("support.guideHint")}</p>
+        <div className={styles.actions}>
+          {/* the public guide pages (public/help), a plain page outside the app */}
+          <a className={styles.quick} href="/help/" target="_blank" rel="noopener">{i18n.t("support.guideLink")}</a>
+        </div>
+      </section>
+
       <section className={styles.card} aria-labelledby="support-ask">
         <h3 id="support-ask" className={styles.cardTitle}>{i18n.t("support.ask")}</h3>
         <p className={styles.muted} style={{ margin: 0 }}>{i18n.t("support.hint")}</p>

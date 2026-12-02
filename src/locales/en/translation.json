@@ -1,5 +1,5 @@
 {
-    "seo": {
+  "seo": {
     "title": "MyBudget – your accounts, debts and projects in every currency",
     "description": "A money manager: accounts in several currencies, income and expenses, client debts, projects with partners and their profit, and PDF statements you can send on WhatsApp."
   },
@@ -94,7 +94,10 @@
     "languageLabel": "Language",
     "chooseTopic": "Choose a topic.",
     "writeMessage": "Write your message.",
-    "tooLong": "At most {{count}} characters."
+    "tooLong": "At most {{count}} characters.",
+    "guideTitle": "User guide",
+    "guideHint": "Step-by-step guides: client debts and part payments, project profit and partners, accounts in several currencies, and PDF statements (in Arabic for now).",
+    "guideLink": "Open the guide"
   },
   "sidebar": {
     "logout": "Logout",

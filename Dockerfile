@@ -16,6 +16,7 @@ COPY --from=build /app/dist /usr/share/nginx/html
 RUN mkdir -p /etc/nginx/templates && \
     echo 'server { \
     listen ${PORT}; \
+    absolute_redirect off; \
     location = / { \
         root /usr/share/nginx/html; \
         try_files /landing.html =404; \
