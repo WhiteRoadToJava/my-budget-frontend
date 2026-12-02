@@ -1,0 +1,10 @@
+# MyBudget: the public pages may be indexed, the app and the API may not
+User-agent: *
+Allow: /
+Disallow: /user
+Disallow: /admin
+Disallow: /api
+Disallow: /auth/activate
+Disallow: /auth/reset-password
+
+Sitemap: https://mybudget.win/sitemap.xml
