@@ -1,5 +1,5 @@
 {
-    "seo": {
+  "seo": {
     "title": "MyBudget – dina konton, skulder och projekt i alla valutor",
     "description": "Ett program för din ekonomi: konton i flera valutor, inkomster och utgifter, kundskulder, projekt med delägare och deras vinst, och PDF-utdrag som du kan skicka på WhatsApp."
   },
@@ -94,7 +94,10 @@
     "languageLabel": "Språk",
     "chooseTopic": "Välj ett ämne.",
     "writeMessage": "Skriv ditt meddelande.",
-    "tooLong": "Högst {{count}} tecken."
+    "tooLong": "Högst {{count}} tecken.",
+    "guideTitle": "Användarguide",
+    "guideHint": "Steg-för-steg-guider: kundskulder och delbetalningar, projektvinst och delägare, konton i flera valutor och PDF-utdrag (på arabiska än så länge).",
+    "guideLink": "Öppna guiden"
   },
   "sidebar": {
     "logout": "Logga ut",
