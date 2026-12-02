@@ -37,7 +37,7 @@ import ProjectsPage from "./pages/user/projects/ProjectsPage.jsx";
 import ProjectPage from "./pages/user/projects/ProjectPage.jsx";
 import PartnersPage from "./pages/user/projects/PartnersPage.jsx";
 
-import PageMeta from "./components/seo/PageMeta";
+import PageMeta from "./components/seo/PageMeta.jsx";
 
 function App() {
   // re-renders the whole app when the language changes; most components call
