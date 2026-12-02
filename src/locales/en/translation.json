@@ -1,4 +1,8 @@
 {
+    "seo": {
+    "title": "MyBudget – your accounts, debts and projects in every currency",
+    "description": "A money manager: accounts in several currencies, income and expenses, client debts, projects with partners and their profit, and PDF statements you can send on WhatsApp."
+  },
   "password": {
     "show": "Show password",
     "hide": "Hide password"
