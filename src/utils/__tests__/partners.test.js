@@ -69,3 +69,58 @@ describe("partner rows", () => {
     expect(json.partners.roles.DISTRIBUTION).toBeTruthy();
   });
 });
+
+
+
+
+
+describe("partner statement text", () => {
+  it("has his numbers and his lines", async () => {
+    const { partnerStatementText } = await import("../projects/partners");
+    const text = partnerStatementText({
+      projectName: "Land",
+      partner: { name: "Ahmad", share: 50, amounts: [{ currency: "USD", capital: 3000, profitShare: 1000, received: 4500, due: -500 }] },
+      rows: [{ type: "out-transfer", partnerRole: "CAPITAL", amount: 3000, currency: "USD", createdAt: "2026-11-02", description: "his part" }],
+      money: (a, c) => `${a} ${c}`,
+      day: (d) => d,
+      t: (key, v) => (v ? `${key}:${JSON.stringify(v)}` : key),
+    });
+    expect(text.split("\n")).toEqual([
+      "partners.statementTitle: Ahmad",
+      "partners.project: Land",
+      'partners.shareOf:{"share":50}',
+      "",
+      "— USD —",
+      "partners.capital: 3000 USD",
+      "partners.profitShare: 1000 USD",
+      "partners.received: 4500 USD",
+      "partners.overpaid: 500 USD",
+      "",
+      "partners.movements:",
+      "2026-11-02  partners.kinds.capital  3000 USD · his part",
+    ]);
+  });
+});
+
+
+
+describe("partners across projects", () => {
+  it("groups one person by his account, else by his name, and adds his money per currency", async () => {
+    const { partnersAcrossProjects } = await import("../projects/partners");
+    const usd = (capital, due) => ({ currency: "USD", capital, profitShare: 100, received: 0, due });
+    const people = partnersAcrossProjects([
+      { id: "land", name: "Land", status: "ACTIVE",
+        partners: [{ id: "a1", name: "Ahmad", accountId: "acc-a", share: 50, amounts: [usd(3000, 3100)] },
+          { id: "k1", name: "Khaled", accountId: null, share: 50, amounts: [usd(1000, 1100)] }] },
+      { id: "car", name: "Car", status: "CLOSED",
+        partners: [{ id: "a2", name: "Ahmad A.", accountId: "acc-a", share: 30, amounts: [usd(500, 600), { currency: "SEK", capital: 0, profitShare: 0, received: 200, due: -200 }] },
+          { id: "k2", name: " khaled ", accountId: null, share: 70, amounts: [] }] },
+    ]);
+    expect(people.map((p) => [p.name, p.projects.length])).toEqual([["Ahmad", 2], ["Khaled", 2]]);
+    expect(people[0].totals).toEqual([
+      { currency: "USD", capital: 3500, profitShare: 200, received: 0, due: 3700 },
+      { currency: "SEK", capital: 0, profitShare: 0, received: 200, due: -200 },
+    ]);
+    expect(people[0].projects[1]).toMatchObject({ projectId: "car", closed: true, share: 30 });
+  });
+});

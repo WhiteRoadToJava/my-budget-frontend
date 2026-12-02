@@ -12,6 +12,9 @@ import { ImagePicker } from "../ImagePicker";
 import CategoryPicker from "../categories/CategoryPicker";
 import ProjectPicker from "../projects/ProjectPicker";
 import PartnerPicker from "../projects/PartnerPicker";
+import ItemPurchasePicker from "../projects/ItemPurchasePicker";
+import { useProjects } from "../../hooks/useProjects";
+import { purchaseFields, validatePurchase } from "../../utils/projects/sales";
 import AccountField from "../inputs/AccountField";
 import { createdAtFor, isFutureDay, todayString } from "../../utils/transactions/transactionDate.js";
 import TransactionDateField from "../inputs/TransactionDateField.jsx";
@@ -29,6 +32,9 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
     image: null,
     projectId: initialData?.projectId ?? "",
     partnerId: initialData?.partnerId ?? "",
+    itemId: "",
+    quantity: "",
+    costAmount: "",
   });
   const [imageUrls, setImageUrls] = useState(null);
   const [date, setDate] = useState(todayString);
@@ -59,6 +65,10 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
 
   // the currency next to the amount: picked here, else the tab's, else the account's first
   const chosenCurrency = expenseData.currency || currency || initialData?.currency || firstCurrency(account);
+  // the item bought, for its currency (stock bought in another currency needs its cost in the item's)
+  const { projects } = useProjects();
+  const itemCurrency = projects.find((p) => p.id === expenseData.projectId)?.items
+    ?.find((i) => i.id === expenseData.itemId)?.currency;
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -71,6 +81,7 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
     if (!handleValidation()) return;
     const finalExpenseData = {
       ...expenseData,
+      ...purchaseFields(expenseData, itemCurrency, chosenCurrency),
       account: { id: account?.id || "" },
       currency: chosenCurrency,
       image: imageUrls || null,
@@ -92,6 +103,11 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
     }
     if (!expenseData.category) {
       setError({ hasError: true, message: i18n.t("messages.categoryRequired") });
+      return false;
+    }
+    const purchaseProblem = validatePurchase(expenseData, itemCurrency, chosenCurrency);
+    if (purchaseProblem) {
+      setError({ hasError: true, message: i18n.t(purchaseProblem) });
       return false;
     }
     if (isFutureDay(date)) {
@@ -137,9 +153,11 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
             <div>
               <CategoryPicker type="expense" value={expenseData.category} onChange={handleCategoryChange} />
             </div>
-            <ProjectPicker value={expenseData.projectId} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "" }))} />
+            <ProjectPicker value={expenseData.projectId} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "", itemId: "" }))} />
             <PartnerPicker kind="expense" projectId={expenseData.projectId} value={expenseData.partnerId ?? ""}
               onChange={(id) => setExpenseData((prev) => ({ ...prev, partnerId: id }))} />
+            <ItemPurchasePicker projectId={expenseData.projectId} value={expenseData} expenseCurrency={chosenCurrency}
+              onChange={(patch) => { setExpenseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
             <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
 
             <div className={styles.inputContainer}>

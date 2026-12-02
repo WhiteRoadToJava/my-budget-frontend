@@ -3,6 +3,7 @@ import Button from "../btns/Button";
 import PartnersFormModal from "./PartnersFormModal";
 import PartnerStatement from "./PartnerStatement";
 import { formatAmount } from "../../utils/currencies/amountFormat";
+import { expectedShares } from "../../utils/projects/sales";
 import overview from "../../styles/components/overview/overview.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
 import i18n from "../../configuration/i18n";
@@ -66,14 +67,21 @@ const PartnersSection = ({ project, accounts, transactions }) => {
               </tbody>
             </table>
           </div>
+          {(project.sales ?? []).length > 0 && (
+            <p className={overview.muted}>
+              {i18n.t("partners.expectedTitle")}{" "}
+              {partners.map((p) => `${p.name}: ${expectedShares(p, project.sales)
+                .map((e) => formatAmount(e.amount, e.currency)).join(" + ")}`).join(" · ")}
+            </p>
+          )}
           <p className={overview.muted}>{i18n.t("partners.rules")}</p>
         </>
       )}
 
       {editing && <PartnersFormModal project={project} accounts={accounts} onClose={() => setEditing(false)} />}
       {open && (
-        <PartnerStatement partner={open} projectId={project.id} transactions={transactions} onClose={() => setOpen(null)} />
-      )}
+        <PartnerStatement partner={open} projectId={project.id} projectName={project.name} transactions={transactions}
+          onClose={() => setOpen(null)} />      )}
     </section>
   );
 };
