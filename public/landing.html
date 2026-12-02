@@ -6,6 +6,10 @@
   <title>MyBudget – برنامج حسابات وديون زبائن ومشاريع بالليرة والدولار</title>
   <meta name="description" content="دفتر حساباتك على الموبايل والكمبيوتر: حسابات بالليرة السورية والدولار وكل العملات، ديون الزبائن والدفعات الجزئية، أرباح المشاريع وحصص الشركاء، المخزون، وكشوف PDF على واتساب. جرّبه مجاناً 30 يوماً." />
   <link rel="canonical" href="https://mybudget.win/" />
+  <link rel="alternate" hreflang="ar" href="https://mybudget.win/" />
+  <link rel="alternate" hreflang="sv" href="https://mybudget.win/sv/" />
+  <link rel="alternate" hreflang="en" href="https://mybudget.win/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://mybudget.win/" />
   <meta name="robots" content="index, follow" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -102,6 +106,10 @@
     .btn-line { border-color: rgba(214, 255, 65, 0.45); color: var(--green); }
     .btn-line:hover { background: rgba(214, 255, 65, 0.08); }
     header .btn { padding: 8px 18px; }
+    .langs { color: var(--muted); font-size: 15px; white-space: nowrap; }
+    .langs a { color: var(--muted); text-decoration: none; }
+    .langs a:hover { color: var(--text); }
+    .langs .short { display: none; }
 
     /* hero */
     .hero { padding: 72px 0 56px; }
@@ -168,6 +176,10 @@
 
     @media (max-width: 720px) {
       nav { display: none; }
+      .langs .long { display: none; }
+      .langs .short { display: inline; }
+      header .wrap { gap: 12px; }
+      .brand span { font-size: 18px; }
       header .wrap { justify-content: space-between; }
       .hero { padding-top: 44px; }
     }
@@ -190,7 +202,9 @@
         <a href="#examples">أمثلة</a>
         <a href="#price">السعر</a>
         <a href="#questions">أسئلة</a>
+        <a href="/help/">الدليل</a>
       </nav>
+      <span class="langs"><a href="/" lang="ar"><span class="long">العربية</span><span class="short">ع</span></a> · <a href="/sv/" lang="sv"><span class="long">Svenska</span><span class="short">SV</span></a> · <a href="/en/" lang="en"><span class="long">English</span><span class="short">EN</span></a></span>
       <a class="btn btn-line" href="/auth/login">دخول</a>
     </div>
   </header>
@@ -344,7 +358,7 @@
     <section id="questions">
       <div class="wrap">
         <h2>أسئلة شائعة</h2>
-        <p class="lead">لم تجد جوابك؟ <a href="https://wa.me/46762638940">راسلنا على واتساب</a>.</p>
+        <p class="lead">لم تجد جوابك؟ اقرأ <a href="/help/">دليل الاستخدام</a> أو <a href="https://wa.me/46762638940">راسلنا على واتساب</a>.</p>
         <details>
           <summary>هل يعمل البرنامج على الموبايل؟</summary>
           <p>نعم. MyBudget يعمل من المتصفح على أي موبايل أو كمبيوتر بدون تنزيل، ويمكنك إضافته إلى الشاشة الرئيسية ليفتح كتطبيق.</p>
@@ -389,9 +403,19 @@
       <span>
         <a href="/auth/register">إنشاء حساب</a> ·
         <a href="/auth/login">دخول</a> ·
+        <a href="/help/">دليل الاستخدام</a> ·
         <a href="https://wa.me/46762638940">الدعم على واتساب</a>
       </span>
     </div>
   </footer>
+
+  <!-- the app opens in the language of this page -->
+  <script>
+    document.querySelectorAll('a[href^="/auth/"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        try { localStorage.setItem("language", "ar"); } catch (e) { /* private mode */ }
+      });
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="sv" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyBudget – konton, kundskulder och projekt i flera valutor</title>
+  <meta name="description" content="Håll koll på dina pengar på mobilen och datorn: konton i flera valutor, inkomster och utgifter, kundskulder och delbetalningar, projektvinst och delägare, lager och PDF-utdrag på WhatsApp. Prova gratis i 30 dagar." />
+  <link rel="canonical" href="https://mybudget.win/sv/" />
+  <link rel="alternate" hreflang="ar" href="https://mybudget.win/" />
+  <link rel="alternate" hreflang="sv" href="https://mybudget.win/sv/" />
+  <link rel="alternate" hreflang="en" href="https://mybudget.win/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://mybudget.win/" />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0b1020" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MyBudget" />
+  <meta property="og:url" content="https://mybudget.win/sv/" />
+  <meta property="og:title" content="MyBudget – dina konton, skulder och projekt i alla valutor" />
+  <meta property="og:description" content="Konton i flera valutor, kundskulder, projekt med delägare och PDF-utdrag på WhatsApp. Prova gratis i 30 dagar." />
+  <meta property="og:image" content="https://mybudget.win/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="sv_SE" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- someone already logged in goes straight to the app (search engines have no token) -->
+  <script>
+    try {
+      if (localStorage.getItem("token")) window.location.replace("/user");
+    } catch (e) { /* storage blocked: show the page */ }
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MyBudget",
+  "url": "https://mybudget.win/sv/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web, Android, iOS, Windows, macOS",
+  "inLanguage": [
+    "ar",
+    "en",
+    "sv"
+  ],
+  "description": "Konton i flera valutor, kundskulder, projekt med delägare och PDF-utdrag på WhatsApp. Prova gratis i 30 dagar.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "3",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "price": "30",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Fungerar programmet på mobilen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. MyBudget körs i webbläsaren på alla mobiler och datorer utan nedladdning, och du kan lägga det på hemskärmen så att det öppnas som en app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan jag ha flera valutor samtidigt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Varje konto kan hålla flera valutor, och alla saldon och vinster räknas per valuta. Du kan växla mellan valutor till den kurs du väljer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vad kostar det?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Provperioden är gratis i 30 dagar med alla funktioner. Därefter 3 dollar i månaden eller 30 dollar om året."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vilket språk har programmet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Svenska, engelska och arabiska. Du byter språk när du vill, och PDF-utdragen följer ditt språk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vad händer med mina uppgifter om abonnemanget tar slut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inget raderas. Du ser alla dina uppgifter och utdrag, men kan inte lägga till eller ändra förrän du förnyar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Behöver jag kunna bokföring?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nej. Du skriver vad som kom in och gick ut som i en kassabok, och programmet räknar ut saldon, vinster och vad varje kund är skyldig."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1020; --surface: #11182a; --surface-2: #172139; --border: rgba(174, 184, 203, 0.14);
+      --text: #f8fafc; --muted: #aeb8cb; --green: #d6ff41; --purple: #dabdff; --blue: #5aa9ff;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Sans", Arial, sans-serif; font-size: 17px;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .num { direction: ltr; unicode-bidi: embed; }
+
+    /* top bar */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11, 16, 32, 0.92); border-bottom: 1px solid var(--border); }
+    header .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; }
+    .brand svg { width: 34px; height: 34px; }
+    nav { display: flex; gap: 20px; margin-inline-start: auto; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 999px; font-weight: 700; text-decoration: none;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .btn-main { background: var(--green); color: #0b1020; }
+    .btn-main:hover { background: #e5ff87; }
+    .btn-line { border-color: rgba(214, 255, 65, 0.45); color: var(--green); }
+    .btn-line:hover { background: rgba(214, 255, 65, 0.08); }
+    header .btn { padding: 8px 18px; }
+    .langs { color: var(--muted); font-size: 15px; white-space: nowrap; }
+    .langs a { color: var(--muted); text-decoration: none; }
+    .langs a:hover { color: var(--text); }
+    .langs .short { display: none; }
+
+    /* hero */
+    .hero { padding: 72px 0 56px; }
+    .hero h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.3; margin: 0 0 18px; }
+    .hero h1 em { font-style: normal; color: var(--green); }
+    .hero p { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .note { color: var(--muted); font-size: 15px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+    .chips span {
+      padding: 6px 16px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--muted); font-size: 15px;
+    }
+
+    section { padding: 56px 0; }
+    section h2 { font-size: clamp(24px, 3.5vw, 34px); margin: 0 0 10px; }
+    .lead { color: var(--muted); margin: 0 0 32px; max-width: 720px; }
+
+    /* features */
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .card h3 { margin: 0 0 6px; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); font-size: 16px; }
+    .icon {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 12px;
+      background: var(--surface-2); font-size: 22px;
+    }
+
+    /* examples */
+    .example { border-inline-start: 4px solid var(--green); }
+    .example:nth-child(2) { border-inline-start-color: var(--blue); }
+    .example:nth-child(3) { border-inline-start-color: var(--purple); }
+    .example ul { margin: 10px 0 0; padding-inline-start: 20px; color: var(--muted); font-size: 16px; }
+    .example strong { color: var(--text); }
+
+    /* steps */
+    .steps { counter-reset: step; }
+    .steps .card::before {
+      counter-increment: step; content: counter(step);
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--green); color: #0b1020; font-weight: 800; margin-bottom: 12px;
+    }
+
+    /* price */
+    .price { max-width: 560px; margin: 0 auto; text-align: center; padding: 34px 26px; border-color: rgba(214, 255, 65, 0.35); }
+    .price .amount { font-size: 46px; font-weight: 800; color: var(--green); margin: 8px 0 0; }
+    .price .amount small { font-size: 18px; color: var(--muted); font-weight: 400; }
+    .price .year { color: var(--text); margin: 4px 0 18px; }
+    .price ul { list-style: none; padding: 0; margin: 0 0 24px; color: var(--muted); }
+    .price li { padding: 4px 0; }
+    .price li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+    /* questions */
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin: 10px 0 0; color: var(--muted); }
+
+    .cta { text-align: center; padding: 64px 0; }
+    .cta h2 { margin-bottom: 18px; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 15px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 720px) {
+      nav { display: none; }
+      .langs .long { display: none; }
+      .langs .short { display: inline; }
+      header .wrap { gap: 12px; }
+      .brand span { font-size: 18px; }
+      header .wrap { justify-content: space-between; }
+      .hero { padding-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/sv/" aria-label="MyBudget">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#151b2d" />
+          <rect x="13" y="34" width="9" height="17" rx="2.5" fill="#dabdff" />
+          <rect x="27.5" y="25" width="9" height="26" rx="2.5" fill="#5aa9ff" />
+          <rect x="42" y="15" width="9" height="36" rx="2.5" fill="#d6ff41" />
+        </svg>
+        <span>MyBudget</span>
+      </a>
+      <nav aria-label="Sidans delar">
+        <a href="#features">Funktioner</a>
+        <a href="#examples">Exempel</a>
+        <a href="#price">Pris</a>
+        <a href="#questions">Frågor</a>
+      </nav>
+      <span class="langs"><a href="/" lang="ar"><span class="long">العربية</span><span class="short">ع</span></a> · <a href="/sv/" lang="sv"><span class="long">Svenska</span><span class="short">SV</span></a> · <a href="/en/" lang="en"><span class="long">English</span><span class="short">EN</span></a></span>
+      <a class="btn btn-line" href="/auth/login">Logga in</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Din kassabok för konton, kundskulder och projekt,<br /><em>i kronor, euro och alla valutor</em></h1>
+        <p>Registrera vad som kommer in och går ut från kassan, banken och Swish-kontot. Se vad varje kund är skyldig, vad varje projekt tjänar och varje delägares andel. Skicka sedan kontoutdraget som PDF på WhatsApp med ett tryck.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="/auth/register">Börja gratis i 30 dagar</a>
+          <a class="btn btn-line" href="/auth/login">Jag har ett konto</a>
+          <span class="note">Inget kort behövs · Fungerar på mobil och dator</span>
+        </div>
+        <div class="chips" aria-label="I korthet">
+          <span>Flera valutor i samma konto</span>
+          <span>Kundskulder och delbetalningar</span>
+          <span>Projekt och delägare</span>
+          <span>Lager och vinst</span>
+          <span>PDF-utdrag och WhatsApp</span>
+          <span>عربي · English · Svenska</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Allt du behöver för att följa dina pengar och ditt arbete</h2>
+        <p class="lead">För vardagens utgifter hemma, och för företagaren som vill veta vart pengarna tog vägen och vem som fortfarande är skyldig.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">💱</div>
+            <h3>Konton i flera valutor</h3>
+            <p>Kassa, bank och andra konton, och varje konto kan hålla kronor och euro samtidigt. Flytta mellan konton och växla valutor till den kurs du väljer.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧾</div>
+            <h3>Inkomster och utgifter</h3>
+            <p>Varje händelse med datum, kategori och bild på kvittot. Ett misstag makuleras med en motrad, så inget försvinner ur historiken.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <h3>Skulder åt båda hållen</h3>
+            <p>Registrera lånet, dess avbetalningar och datum, och se det som återstår när som helst.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">👥</div>
+            <h3>Kunder och försäljning</h3>
+            <p>Vad varje kund har köpt, betalat och är skyldig, med delbetalningar och status per faktura: betald, delvis betald eller obetald.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🏗️</div>
+            <h3>Projekt och delägare</h3>
+            <p>Vinsten för varje projekt per valuta, och varje delägares kapital, andel av vinsten, vad hen fått och vad som återstår.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📦</div>
+            <h3>Lager</h3>
+            <p>Vad du köpt, sålt och har kvar, till snittkostnad, och den verkliga vinsten på det sålda utan att lagret räknas som förlust.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📄</div>
+            <h3>PDF-utdrag och WhatsApp</h3>
+            <p>Kontoutdrag, kundutdrag, delägarutdrag och projektrapport. Ladda ner eller skicka direkt på WhatsApp.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📊</div>
+            <h3>Rapporter och återkommande betalningar</h3>
+            <p>Summor per kategori och månad, och hyra, löner och avbetalningar som registreras av sig själva i tid.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="wrap">
+        <h2>Exempel från verkligheten</h2>
+        <p class="lead">Ett enda projekt i programmet räcker för vart och ett av dessa.</p>
+        <div class="grid">
+          <article class="card example">
+            <h3>En grävmaskin som tar betalt per timme</h3>
+            <ul>
+              <li>Artikeln ”Grävtimme” med timpriset, och för varje kund en rad med antalet timmar.</li>
+              <li>Betalade kunden en del? Registrera betalningen, så syns <strong>det som återstår</strong> direkt.</li>
+              <li>Diesel och service är utgifter i projektet, och vinsten räknas ut av sig själv.</li>
+            </ul>
+          </article>
+          <article class="card example">
+            <h3>Köpa och sälja en bil</h3>
+            <ul>
+              <li>Bilens pris, delar och reparation är utgifter i projektet ”Bilen”.</li>
+              <li>När den säljs ser du <strong>nettovinsten</strong> i varje valuta.</li>
+              <li>Har du en delägare ser du hens andel, vad hen betalat och vad hen har kvar att få.</li>
+            </ul>
+          </article>
+          <article class="card example">
+            <h3>Handel med olja tillsammans med två delägare</h3>
+            <ul>
+              <li>Ni köpte 40 dunkar: registrera inköpet som en utgift med antalet, så hamnar det i lagret.</li>
+              <li>Ni sålde 30 till flera kunder, en del kontant och en del på kredit.</li>
+              <li>Du ser <strong>vinsten på det sålda</strong>, värdet på dunkarna som är kvar och varje delägares andel.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="wrap">
+        <h2>Kom igång i tre steg</h2>
+        <p class="lead">Du behöver ingen bokföringsvana: skriv som i en kassabok, så räknar programmet.</p>
+        <div class="grid steps">
+          <article class="card">
+            <h3>Skapa ditt konto</h3>
+            <p>Med din e-post på en minut. Provperioden är gratis i 30 dagar med alla funktioner.</p>
+          </article>
+          <article class="card">
+            <h3>Lägg till dina konton</h3>
+            <p>Kassan, banken och övriga konton med dagens saldo, i de valutor du använder.</p>
+          </article>
+          <article class="card">
+            <h3>Registrera din första händelse</h3>
+            <p>En inkomst, en utgift eller en försäljning till en kund, och se saldon och vinster uppdateras direkt.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="price">
+      <div class="wrap">
+        <h2 style="text-align: center">Pris</h2>
+        <p class="lead" style="text-align: center; margin-inline: auto">Ett pris med alla funktioner, och första perioden är gratis.</p>
+        <div class="card price">
+          <div>Efter 30 dagar gratis</div>
+          <p class="amount"><span class="num">$3</span> <small>i månaden</small></p>
+          <p class="year">eller <span class="num">$30</span> om året (två månader gratis)</p>
+          <ul>
+            <li>Alla funktioner: konton, skulder, projekt, delägare och lager</li>
+            <li>PDF-utdrag och WhatsApp utan gräns</li>
+            <li>Betalning med banköverföring</li>
+            <li>Frågor om betalningen? Skriv till oss på WhatsApp</li>
+          </ul>
+          <a class="btn btn-main" href="/auth/register">Starta provperioden</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions">
+      <div class="wrap">
+        <h2>Vanliga frågor</h2>
+        <p class="lead">Hittade du inte svaret? <a href="https://wa.me/46762638940">Skriv till oss på WhatsApp</a>.</p>
+        <details>
+          <summary>Fungerar programmet på mobilen?</summary>
+          <p>Ja. MyBudget körs i webbläsaren på alla mobiler och datorer utan nedladdning, och du kan lägga det på hemskärmen så att det öppnas som en app.</p>
+        </details>
+        <details>
+          <summary>Kan jag ha flera valutor samtidigt?</summary>
+          <p>Ja. Varje konto kan hålla flera valutor, och alla saldon och vinster räknas per valuta. Du kan växla mellan valutor till den kurs du väljer.</p>
+        </details>
+        <details>
+          <summary>Vad kostar det?</summary>
+          <p>Provperioden är gratis i 30 dagar med alla funktioner. Därefter 3 dollar i månaden eller 30 dollar om året.</p>
+        </details>
+        <details>
+          <summary>Vilket språk har programmet?</summary>
+          <p>Svenska, engelska och arabiska. Du byter språk när du vill, och PDF-utdragen följer ditt språk.</p>
+        </details>
+        <details>
+          <summary>Vad händer med mina uppgifter om abonnemanget tar slut?</summary>
+          <p>Inget raderas. Du ser alla dina uppgifter och utdrag, men kan inte lägga till eller ändra förrän du förnyar.</p>
+        </details>
+        <details>
+          <summary>Behöver jag kunna bokföring?</summary>
+          <p>Nej. Du skriver vad som kom in och gick ut som i en kassabok, och programmet räknar ut saldon, vinster och vad varje kund är skyldig.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>Prova MyBudget gratis i 30 dagar</h2>
+        <div class="actions" style="justify-content: center">
+          <a class="btn btn-main" href="/auth/register">Skapa ditt konto nu</a>
+          <a class="btn btn-line" href="https://wa.me/46762638940">Fråga oss på WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© MyBudget · <a href="https://mybudget.win/sv/">mybudget.win</a></span>
+      <span>
+        <a href="/auth/register">Skapa konto</a> ·
+        <a href="/auth/login">Logga in</a> ·
+        <a href="https://wa.me/46762638940">Support på WhatsApp</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- the app opens in the language of this page -->
+  <script>
+    document.querySelectorAll('a[href^="/auth/"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        try { localStorage.setItem("language", "sv"); } catch (e) { /* private mode */ }
+      });
+    });
+  </script>
+</body>
+</html>
