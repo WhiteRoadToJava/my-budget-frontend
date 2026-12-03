@@ -14,19 +14,42 @@ export default function MenuItem({ item, isOpen, onClick }) {
     isOpen ? styles.open : styles.closed,
   ].filter(Boolean).join(" ");
 
+  const content = (
+    <div className={styles.item}>
+      <div className={styles.menuIcon}>
+        {item.icon
+          ? React.cloneElement(item.icon, {
+            fill: isActive ? "#0b1020" : "#aeb8cb",
+          })
+          : item.component || null}
+      </div>
+      {isOpen && <span className={styles.menuText}>{item.label}</span>}
+    </div>
+  );
+
+  // `onSelect`: an action instead of a page (logout)
+  if (item.onSelect) {
+    return (
+      <li className={menuItemClasses}>
+        <button
+          type="button"
+          className={styles.linkWrapper}
+          aria-label={isOpen ? undefined : item.label}
+          onClick={() => {
+            onClick?.();
+            item.onSelect();
+          }}
+        >
+          {content}
+        </button>
+      </li>
+    );
+  }
+
   return (
     <li className={menuItemClasses}>
       <Link to={item.link} className={styles.linkWrapper} onClick={onClick}>
-        <div className={styles.item}>
-          <div className={styles.menuIcon}>
-            {item.icon
-              ? React.cloneElement(item.icon, {
-                fill: isActive ? "#0b1020" : "#aeb8cb",
-              })
-              : item.component || null}
-          </div>
-          {isOpen && <span className={styles.menuText}>{item.label}</span>}
-        </div>
+        {content}
       </Link>
     </li>
   );
