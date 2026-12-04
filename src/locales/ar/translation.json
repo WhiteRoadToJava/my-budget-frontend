@@ -645,6 +645,10 @@
   "report": {
     "title": "التقارير",
     "period": "الفترة",
+    "openCategory": "افتح هذه الفئة",
+    "backToReport": "رجوع إلى التقرير",
+    "previousPeriod": "الفترة السابقة: {{amount}}",
+    "last12Months": "آخر 12 شهراً",
     "periods": {
       "thisMonth": "هذا الشهر",
       "lastMonth": "الشهر الماضي",

@@ -7,7 +7,6 @@ import ReportPeriod from "./ReportPeriod";
 import ReportSummary from "./ReportSummary";
 import CategoryBreakdown from "./CategoryBreakdown";
 import BiggestTransactions from "./BiggestTransactions";
-import { buildReport, periodRange, reportCurrencies, reportCurrency } from "../../utils/reports/report";
 import { useBaseCurrency } from "../../hooks/usePreferences";
 import { useProjects } from "../../hooks/useProjects";
 import DropDown from "../elements/DropDown";
@@ -15,6 +14,11 @@ import { ALL_PROJECTS, WITHOUT_PROJECTS, filterByProject, sortProjects } from ".
 import overview from "../../styles/components/overview/overview.module.scss";
 import styles from "../../styles/pages/report/report.module.scss";
 import i18n from "../../configuration/i18n";
+
+import CategoryDetail from "./CategoryDetail";
+import {
+  buildCategoryDetail, buildReport, periodRange, reportCurrencies, reportCurrency,
+} from "../../utils/reports/report";
 
 // The report of a period: totals compared with the period before, where the money went
 // and came from, month by month, and the biggest transactions. One currency at a time.
@@ -48,6 +52,15 @@ const ReportComponent = () => {
   const report = useMemo(
     () => (range && currency ? buildReport(scoped, currency, range) : null),
     [scoped, currency, range],
+  );
+
+    // the category opened from the report: { group, incoming }; the period, currency and
+  // project filters still apply to it
+  const [opened, setOpened] = useState(null);
+  const detail = useMemo(
+    () => (opened && range && currency
+      ? buildCategoryDetail(scoped, currency, range, opened.group.key, opened.incoming) : null),
+    [opened, scoped, currency, range],
   );
 
   if (accountsQuery.isLoading || transactionsQuery.isLoading) {
@@ -84,15 +97,29 @@ const ReportComponent = () => {
         <p className={overview.empty}>{i18n.t("report.chooseDates")}</p>
       ) : (
         <>
-          <ReportSummary report={report} currency={currency} />
-          <div className={overview.grid}>
-            <CategoryBreakdown title={i18n.t("report.expensesByCategory")} groups={report.expenses} currency={currency} />
-            <CategoryBreakdown title={i18n.t("report.incomeByCategory")} groups={report.incomes} currency={currency} incoming />
-            {report.monthly.length > 1 && (
-              <CashFlowChart title={i18n.t("report.byMonth")} flows={report.monthly} currency={currency} currencies={[currency]} />
-            )}
-            <BiggestTransactions rows={report.biggest} accounts={accounts} transactions={transactions} />
-          </div>
+                    <ReportSummary report={report} currency={currency} />
+          {detail ? (
+            <CategoryDetail
+              group={opened.group}
+              incoming={opened.incoming}
+              detail={detail}
+              currency={currency}
+              accounts={accounts}
+              transactions={transactions}
+              onClose={() => setOpened(null)}
+            />
+          ) : (
+            <div className={overview.grid}>
+              <CategoryBreakdown title={i18n.t("report.expensesByCategory")} groups={report.expenses} currency={currency}
+                onSelect={(group) => setOpened({ group, incoming: false })} />
+              <CategoryBreakdown title={i18n.t("report.incomeByCategory")} groups={report.incomes} currency={currency} incoming
+                onSelect={(group) => setOpened({ group, incoming: true })} />
+              {report.monthly.length > 1 && (
+                <CashFlowChart title={i18n.t("report.byMonth")} flows={report.monthly} currency={currency} currencies={[currency]} />
+              )}
+              <BiggestTransactions rows={report.biggest} accounts={accounts} transactions={transactions} />
+            </div>
+          )}
           <p className={overview.muted}>{i18n.t("report.rules")}</p>
         </>
       )}

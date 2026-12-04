@@ -160,3 +160,50 @@ export const buildReport = (transactions = [], currency, range) => {
     count: rows.length,
   };
 };
+
+
+
+// ---------- one category (phase 2) ----------
+
+// the rows of one group (a category, debts or fees) on one side: money out or money in
+export const groupRows = (rows = [], key, incoming) =>
+  rows.filter((t) => groupKeyOf(t) === key && isIncoming(t) === incoming);
+
+// a group's amount: its rows, less the reversals that fall in the same rows
+export const groupAmount = (rows = []) =>
+  round2(rows.reduce((sum, t) => sum + (isReversal(t) ? -1 : 1) * Math.abs(Number(t.amount ?? 0)), 0));
+
+// the 12 months that end with the period's last month (the trend of a short period too)
+export const trendRange = ({ to }) => {
+  const last = startOfMonth(addDays(to, -1));
+  return { from: addMonths(last, -11), to: addMonths(last, 1) };
+};
+
+// a group's amount in every month of the range, oldest first: [{ key, in, out }]
+// (one side is always 0, so the overview's chart can draw it)
+export const groupMonthly = (rows = [], range, incoming) => {
+  const months = monthlyOf([], range).map((m) => ({ ...m, rows: [] }));
+  const byKey = Object.fromEntries(months.map((m) => [m.key, m]));
+  for (const t of rows) byKey[format(dateOf(t), "yyyy-MM")]?.rows.push(t);
+  return months.map(({ key, rows: monthRows }) => {
+    const amount = Math.max(0, groupAmount(monthRows));
+    return { key, in: incoming ? amount : 0, out: incoming ? 0 : amount };
+  });
+};
+
+// everything the category page shows: the period's rows (newest first), the amount,
+// the period before and the change, and the last 12 months
+export const buildCategoryDetail = (transactions = [], currency, range, key, incoming) => {
+  const pick = (r) => groupRows(reportRows(transactions, currency, r), key, incoming);
+  const rows = pick(range).sort((a, b) => dateOf(b) - dateOf(a));
+  const amount = groupAmount(rows);
+  const previous = groupAmount(pick(previousRange(range)));
+  const trend = trendRange(range);
+  return {
+    rows,
+    amount,
+    previous,
+    change: changePercent(amount, previous),
+    monthly: groupMonthly(pick(trend), trend, incoming),
+  };
+};

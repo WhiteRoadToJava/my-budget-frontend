@@ -5,7 +5,7 @@ import i18n from "../../configuration/i18n";
 import { formatAmount } from "../../utils/currencies/amountFormat";
 
 // "+12 %" against the period before; good is the direction that is good news
-const Change = ({ percent, good }) => {
+export const Change = ({ percent, good }) => {
   if (percent === null) return <span className={overview.muted}>{i18n.t("report.noComparison")}</span>;
   const better = good === "up" ? percent > 0 : percent < 0;
   return (
