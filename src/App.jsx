@@ -36,6 +36,7 @@ import SupportPage from "./pages/user/SupportPage.jsx";
 import ProjectsPage from "./pages/user/projects/ProjectsPage.jsx";
 import ProjectPage from "./pages/user/projects/ProjectPage.jsx";
 import PartnersPage from "./pages/user/projects/PartnersPage.jsx";
+import NotificationsPage from "./pages/user/notifications/NotificationsPage.jsx";
 
 import PageMeta from "./components/seo/PageMeta.jsx";
 
@@ -91,6 +92,7 @@ function App() {
                     element={<SubscriptionPage />}
                   />
                   <Route path="/user/support" element={<SupportPage />} />
+                  <Route path="/user/notifications" element={<NotificationsPage />} />
                   <Route path="/user/projects" element={<ProjectsPage />} />
                   <Route path="/user/projects/:id" element={<ProjectPage />} />
                   <Route path="/user/projects/partners" element={<PartnersPage />} />

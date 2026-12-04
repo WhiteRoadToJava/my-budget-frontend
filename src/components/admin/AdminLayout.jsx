@@ -1,11 +1,32 @@
 import React from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import Sidebar from "../sidebar/Sidebar";
+import Logout from "../icons/interface/Logout";
+import i18n from "../../configuration/i18n";
+import { useAuth } from "../../contexts/AuthContext";
 import { getAdminMenuItems } from "../../utils/admin/getAdminMenuItems";
+
 const AdminLayout = () => {
+  const navigate = useNavigate();
+  const { logout } = useAuth();
+
+  // the same as the user menu: leave even if the request fails
+  const signOut = async () => {
+    try {
+      await logout();
+    } finally {
+      navigate("/auth/login");
+    }
+  };
+
+  const menuItems = [
+    ...getAdminMenuItems(),
+    { label: i18n.t("sidebar.logout"), icon: <Logout />, onSelect: signOut, place: "bottom" },
+  ];
+
   return (
     <div style={{ display: "flex" }}>
-      <Sidebar menuItems={getAdminMenuItems()} />
+      <Sidebar menuItems={menuItems} />
 
       <main className="content-area" style={{ flex: 1, padding: "20px" }}>
         <Outlet />

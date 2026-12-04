@@ -75,3 +75,95 @@
 .projectFilter {
   max-width: 20rem;
 }
+
+
+
+/* a category row of the report is a button that opens the category */
+.barButton {
+  width: 100%;
+  padding: 0.25rem 0.35rem;
+  margin: -0.25rem -0.35rem;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  background: none;
+  border: none;
+  border-radius: variable.$radius-xs;
+  cursor: pointer;
+  box-sizing: content-box;
+
+  &:hover { background: variable.$surface-2; }
+
+  &:focus-visible {
+    outline: 2px solid variable.$color-tennis;
+    outline-offset: 1px;
+  }
+}
+
+.back {
+  padding: 0.35rem 0.8rem;
+  color: variable.$color-text;
+  background: transparent;
+  border: 1px solid variable.$color-border;
+  border-radius: variable.$radius-pill;
+  font: inherit;
+  font-size: variable.$font-xs;
+  cursor: pointer;
+
+  &:hover { background: variable.$surface-3; }
+}
+
+.subTitle {
+  margin: 1rem 0 0.5rem;
+  color: variable.$color-text-muted;
+  font-size: variable.$font-sm;
+  font-weight: 600;
+}
+
+
+
+
+/* ---------- export and print (phase 3) ---------- */
+
+.export {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.printOnly {
+  display: none;
+}
+
+@media print {
+  .period,
+  .projectFilter,
+  .export,
+  .back,
+  .header > :not(h2) {
+    display: none !important;
+  }
+
+  .printOnly {
+    display: block;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* the bars keep their colours on paper */
+  .incomeFill {
+    background: #3fa34d !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .barButton {
+    padding: 0;
+    margin: 0;
+  }
+}

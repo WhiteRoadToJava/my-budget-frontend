@@ -52,3 +52,28 @@ h1 {
     outline: none;
   }
 }
+
+
+
+
+
+
+/* printing (e.g. the report): black text on white paper instead of the dark theme */
+@media print {
+  html,
+  body {
+    width: auto;
+    height: auto;
+    background: #fff !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    color: #111 !important;
+    background-color: transparent !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}

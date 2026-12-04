@@ -71,3 +71,23 @@
     min-height: 4rem;
   }
 }
+
+
+
+
+/* on paper: only the page, without the menu and the top bar, and not cut at the screen's height */
+@media print {
+  .sidebar,
+  .topContent {
+    display: none !important;
+  }
+
+  .layout,
+  .bodyLayout {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}

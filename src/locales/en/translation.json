@@ -1,4 +1,38 @@
 {
+  "notifications": {
+    "title": "Notifications",
+    "seeAll": "See all notifications",
+    "readAll": "Mark all as read",
+    "empty": "No notifications yet.",
+    "loading": "Loading…",
+    "loadError": "The notifications could not be loaded.",
+    "unread": "(unread)",
+    "delete": "Delete",
+    "yesterday": "Yesterday",
+    "hint": "Schedules that ran, reminders and security alerts. Kept for 90 days.",
+    "bellUnread": "Notifications: {{count}} unread",
+    "bellUnread_one": "Notifications: 1 unread",
+    "kind": {
+      "income": "income",
+      "expense": "expense",
+      "transfer": "transfer",
+      "debtPayment": "debt payment"
+    },
+    "text": {
+      "scheduleDone": "Schedule “{{name}}” ran: {{money}}",
+      "scheduleTomorrow": "Tomorrow, schedule “{{name}}” runs: {{money}}",
+      "scheduleFailed": "Schedule “{{name}}” could not run. Open it to check it.",
+      "scheduleSkipped": "Schedule “{{name}}” did not run because your subscription has ended.",
+      "scheduleStopped": "Schedule “{{name}}” was stopped: its account or debt no longer exists.",
+      "debtFinished": "Schedule “{{name}}” paid the last of the debt, and its work is done.",
+      "subscriptionEnding": "Your subscription ends in {{count}} days ({{date}}).",
+      "subscriptionEnding_one": "Your subscription ends in 1 day ({{date}}).",
+      "subscriptionEnded": "Your subscription ended on {{date}}. Renew it to keep full access.",
+      "passwordChanged": "Your password was changed. If it was not you, change it now.",
+      "accountLocked": "Logging in was locked for {{minutes}} min after wrong passwords. If it was not you, change your password.",
+      "unknown": "New notification"
+    }
+  },
   "seo": {
     "title": "MyBudget – your accounts, debts and projects in every currency",
     "description": "A money manager: accounts in several currencies, income and expenses, client debts, projects with partners and their profit, and PDF statements you can send on WhatsApp."
@@ -616,8 +650,13 @@
     "label": "Change language"
   },
   "report": {
+    "downloadCsv": "Download CSV", "print": "Print / save as PDF",
     "title": "Reports",
     "period": "Period",
+    "openCategory": "Open this category",
+    "backToReport": "Back to the report",
+    "previousPeriod": "The period before: {{amount}}",
+    "last12Months": "The last 12 months",
     "periods": {
       "thisMonth": "This month",
       "lastMonth": "Last month",
@@ -1125,6 +1164,31 @@
       "projectsOff": "Off",
       "projectsOn": "On",
       "projectsHint": "For money that belongs to a project (a car to sell, an excavator, land). On: the menu gets Projects and the forms a Project field."
+    },
+    "data": {
+      "title": "Data",
+      "exportText": "Download all your transactions as a CSV file. It opens in Excel, Numbers or Google Sheets.",
+      "count": "{{count}} transactions",
+      "count_one": "1 transaction",
+      "download": "Download my transactions (CSV)",
+      "done": "The file was downloaded.",
+      "loadError": "The transactions could not be loaded.",
+      "deleteHint": "To delete your account, contact support.",
+      "cancelled": "Cancelled",
+      "reversal": "Reversal",
+      "columns": {
+        "date": "Date",
+        "number": "Number",
+        "type": "Type",
+        "account": "Account",
+        "otherAccount": "Other account",
+        "amount": "Amount",
+        "currency": "Currency",
+        "category": "Category",
+        "description": "Description",
+        "project": "Project",
+        "status": "Status"
+      }
     }
   },
   "projects": {
