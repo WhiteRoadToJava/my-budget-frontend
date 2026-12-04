@@ -1143,6 +1143,31 @@
       "projectsOff": "Av",
       "projectsOn": "På",
       "projectsHint": "För pengar som hör till ett projekt (en bil att sälja, en grävmaskin, mark). På: menyn får Projekt och formulären ett Projekt-fält."
+    },
+    "data": {
+      "title": "Data",
+      "exportText": "Ladda ner alla dina transaktioner som en CSV-fil. Den öppnas i Excel, Numbers eller Google Sheets.",
+      "count": "{{count}} transaktioner",
+      "count_one": "1 transaktion",
+      "download": "Ladda ner mina transaktioner (CSV)",
+      "done": "Filen har laddats ner.",
+      "loadError": "Transaktionerna kunde inte laddas.",
+      "deleteHint": "Kontakta supporten för att radera ditt konto.",
+      "cancelled": "Makulerad",
+      "reversal": "Motpost",
+      "columns": {
+        "date": "Datum",
+        "number": "Nummer",
+        "type": "Typ",
+        "account": "Konto",
+        "otherAccount": "Motkonto",
+        "amount": "Belopp",
+        "currency": "Valuta",
+        "category": "Kategori",
+        "description": "Beskrivning",
+        "project": "Projekt",
+        "status": "Status"
+      }
     }
   },
   "projects": {

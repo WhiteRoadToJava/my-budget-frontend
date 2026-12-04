@@ -1159,6 +1159,31 @@
       "projectsOff": "Off",
       "projectsOn": "On",
       "projectsHint": "For money that belongs to a project (a car to sell, an excavator, land). On: the menu gets Projects and the forms a Project field."
+    },
+    "data": {
+      "title": "Data",
+      "exportText": "Download all your transactions as a CSV file. It opens in Excel, Numbers or Google Sheets.",
+      "count": "{{count}} transactions",
+      "count_one": "1 transaction",
+      "download": "Download my transactions (CSV)",
+      "done": "The file was downloaded.",
+      "loadError": "The transactions could not be loaded.",
+      "deleteHint": "To delete your account, contact support.",
+      "cancelled": "Cancelled",
+      "reversal": "Reversal",
+      "columns": {
+        "date": "Date",
+        "number": "Number",
+        "type": "Type",
+        "account": "Account",
+        "otherAccount": "Other account",
+        "amount": "Amount",
+        "currency": "Currency",
+        "category": "Category",
+        "description": "Description",
+        "project": "Project",
+        "status": "Status"
+      }
     }
   },
   "projects": {
