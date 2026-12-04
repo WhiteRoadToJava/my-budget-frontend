@@ -1,4 +1,48 @@
 {
+  "notifications": {
+    "title": "الإشعارات",
+    "seeAll": "كل الإشعارات",
+    "readAll": "تعليم الكل كمقروء",
+    "empty": "لا توجد إشعارات بعد.",
+    "loading": "جارٍ التحميل…",
+    "loadError": "تعذّر تحميل الإشعارات.",
+    "unread": "(غير مقروء)",
+    "delete": "حذف",
+    "yesterday": "أمس",
+    "hint": "الجداول التي نُفّذت، والتذكيرات، وتنبيهات الأمان. تُحفظ 90 يوماً.",
+    "bellUnread": "الإشعارات: {{count}} غير مقروء",
+    "bellUnread_zero": "الإشعارات",
+    "bellUnread_one": "الإشعارات: واحد غير مقروء",
+    "bellUnread_two": "الإشعارات: اثنان غير مقروءين",
+    "bellUnread_few": "الإشعارات: {{count}} غير مقروءة",
+    "bellUnread_many": "الإشعارات: {{count}} غير مقروء",
+    "bellUnread_other": "الإشعارات: {{count}} غير مقروء",
+    "kind": {
+      "income": "دخل",
+      "expense": "مصروف",
+      "transfer": "تحويل",
+      "debtPayment": "دفعة دين"
+    },
+    "text": {
+      "scheduleDone": "نُفّذ الجدول «{{name}}»: {{money}}",
+      "scheduleTomorrow": "غداً يُنفَّذ الجدول «{{name}}»: {{money}}",
+      "scheduleFailed": "تعذّر تنفيذ الجدول «{{name}}». افتحه لتتحقق منه.",
+      "scheduleSkipped": "لم يُنفَّذ الجدول «{{name}}» لأن اشتراكك انتهى.",
+      "scheduleStopped": "أُوقف الجدول «{{name}}» لأن حسابه أو دينه لم يعد موجوداً.",
+      "debtFinished": "سدّد الجدول «{{name}}» آخر الدين، وانتهى عمله.",
+      "subscriptionEnding": "يبقى {{count}} يوم على نهاية اشتراكك ({{date}}).",
+      "subscriptionEnding_zero": "اليوم آخر يوم في اشتراكك ({{date}}).",
+      "subscriptionEnding_one": "يبقى يوم واحد على نهاية اشتراكك ({{date}}).",
+      "subscriptionEnding_two": "يبقى يومان على نهاية اشتراكك ({{date}}).",
+      "subscriptionEnding_few": "تبقى {{count}} أيام على نهاية اشتراكك ({{date}}).",
+      "subscriptionEnding_many": "يبقى {{count}} يوماً على نهاية اشتراكك ({{date}}).",
+      "subscriptionEnding_other": "يبقى {{count}} يوم على نهاية اشتراكك ({{date}}).",
+      "subscriptionEnded": "انتهى اشتراكك في {{date}}. جدّده لتبقى كل الميزات متاحة.",
+      "passwordChanged": "تم تغيير كلمة السر. إن لم تكن أنت، غيّرها الآن.",
+      "accountLocked": "قُفل الدخول إلى حسابك {{minutes}} دقيقة بعد كلمات سر خاطئة. إن لم تكن أنت، غيّر كلمة السر.",
+      "unknown": "إشعار جديد"
+    }
+  },
   "seo": {
     "title": "MyBudget – حساباتك وديونك ومشاريعك بكل العملات",
     "description": "برنامج بالعربية لإدارة المال: حسابات بعدة عملات، دخل ومصاريف، ديون الزبائن، مشاريع مع شركاء وأرباحها، وكشوف حساب PDF ترسلها على واتساب."

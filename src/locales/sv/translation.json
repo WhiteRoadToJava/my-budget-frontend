@@ -1,4 +1,38 @@
 {
+  "notifications": {
+    "title": "Aviseringar",
+    "seeAll": "Visa alla aviseringar",
+    "readAll": "Markera alla som lästa",
+    "empty": "Inga aviseringar än.",
+    "loading": "Laddar…",
+    "loadError": "Aviseringarna kunde inte laddas.",
+    "unread": "(oläst)",
+    "delete": "Ta bort",
+    "yesterday": "Igår",
+    "hint": "Scheman som körts, påminnelser och säkerhetsvarningar. Sparas i 90 dagar.",
+    "bellUnread": "Aviseringar: {{count}} olästa",
+    "bellUnread_one": "Aviseringar: 1 oläst",
+    "kind": {
+      "income": "inkomst",
+      "expense": "utgift",
+      "transfer": "överföring",
+      "debtPayment": "skuldbetalning"
+    },
+    "text": {
+      "scheduleDone": "Schemat ”{{name}}” kördes: {{money}}",
+      "scheduleTomorrow": "I morgon körs schemat ”{{name}}”: {{money}}",
+      "scheduleFailed": "Schemat ”{{name}}” kunde inte köras. Öppna det och kontrollera.",
+      "scheduleSkipped": "Schemat ”{{name}}” kördes inte eftersom ditt abonnemang har gått ut.",
+      "scheduleStopped": "Schemat ”{{name}}” stoppades: dess konto eller skuld finns inte längre.",
+      "debtFinished": "Schemat ”{{name}}” betalade det sista av skulden och är klart.",
+      "subscriptionEnding": "Ditt abonnemang slutar om {{count}} dagar ({{date}}).",
+      "subscriptionEnding_one": "Ditt abonnemang slutar om 1 dag ({{date}}).",
+      "subscriptionEnded": "Ditt abonnemang gick ut {{date}}. Förnya för full åtkomst.",
+      "passwordChanged": "Ditt lösenord har ändrats. Om det inte var du, ändra det nu.",
+      "accountLocked": "Inloggningen låstes i {{minutes}} min efter fel lösenord. Om det inte var du, byt lösenord.",
+      "unknown": "Ny avisering"
+    }
+  },
   "seo": {
     "title": "MyBudget – dina konton, skulder och projekt i alla valutor",
     "description": "Ett program för din ekonomi: konton i flera valutor, inkomster och utgifter, kundskulder, projekt med delägare och deras vinst, och PDF-utdrag som du kan skicka på WhatsApp."

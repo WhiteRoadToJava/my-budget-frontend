@@ -8,6 +8,7 @@ import { getMySubscription } from "../api/subscriptionService";
 import { useAuth } from "../contexts/AuthContext";
 import { useDismiss } from "../utils/useDismiss";
 import i18n from "../configuration/i18n";
+import NotificationBell from "./notifications/NotificationBell";
 
 // "Good morning" / "Good afternoon" / "Good evening" by the user's clock
 const greetingKey = (hour = new Date().getHours()) =>
@@ -108,6 +109,7 @@ const NavBar = ({ profiles, onMenuButtonClick }) => {
 
       <div className={styles.iconsContainer}>
         <SubscriptionChip />
+        <NotificationBell />
         <LanguageSelector />
         <UserMenu name={fullName || firstName} email={user.username} initial={initial} />
       </div>
