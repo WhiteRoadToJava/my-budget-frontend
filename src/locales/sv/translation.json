@@ -625,6 +625,7 @@
     "label": "Byt språk"
   },
   "report": {
+    "downloadCsv": "Ladda ner CSV", "print": "Skriv ut / spara som PDF",
     "title": "Rapporter",
     "period": "Period",
     "openCategory": "Öppna kategorin",

@@ -643,6 +643,7 @@
     "label": "تغيير اللغة"
   },
   "report": {
+    "downloadCsv": "تنزيل CSV", "print": "طباعة / حفظ PDF",
     "title": "التقارير",
     "period": "الفترة",
     "openCategory": "افتح هذه الفئة",

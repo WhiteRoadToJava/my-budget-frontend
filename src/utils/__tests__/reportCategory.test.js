@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
-  buildCategoryDetail, groupAmount, groupMonthly, groupRows, periodRange, trendRange,
+  buildCategoryDetail, buildReport, groupAmount, groupMonthly, groupRows, periodLabel, periodRange,
+  reportFileName, trendRange,
 } from "../reports/report";
 
 const today = new Date(2026, 11, 4, 12, 0); // 4 Dec 2026
@@ -48,5 +49,20 @@ describe("one category of the report", () => {
     expect(detail.previous).toBe(80);
     expect(detail.change).toBe(50);
     expect(detail.monthly[11].out).toBe(120);
+  });
+});
+
+
+
+describe("report export", () => {
+  it("names the period and the file with the last day included", () => {
+    const range = periodRange("thisMonth", today); // 1 Dec up to (not including) 5 Dec
+    expect(periodLabel(range)).toBe("1 Dec 2026 – 4 Dec 2026");
+    expect(reportFileName(range, "SEK")).toBe("mybudget-report-2026-12-01-2026-12-04-SEK.csv");
+  });
+
+  it("gives the report's rows for the CSV", () => {
+    const report = buildReport(food, "SEK", periodRange("thisMonth", today));
+    expect(report.rows).toHaveLength(report.count);
   });
 });

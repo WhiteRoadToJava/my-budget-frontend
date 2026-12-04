@@ -266,3 +266,29 @@
   gap: 0.25rem 1.5rem;
   font-size: variable.$font-sm;
 }
+
+
+
+
+/* on paper: no currency buttons; the bars keep their colours */
+@media print {
+  .chips {
+    display: none !important;
+  }
+
+  .barTrack {
+    background: #e5e7eb !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .barFill {
+    background: #9bbf1e !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .card {
+    break-inside: avoid;
+  }
+}

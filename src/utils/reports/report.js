@@ -158,6 +158,7 @@ export const buildReport = (transactions = [], currency, range) => {
     monthly: monthlyOf(rows, range),
     biggest: biggestOf(rows),
     count: rows.length,
+    rows,
   };
 };
 
@@ -207,3 +208,15 @@ export const buildCategoryDetail = (transactions = [], currency, range, key, inc
     monthly: groupMonthly(pick(trend), trend, incoming),
   };
 };
+
+
+
+// ---------- export (phase 3) ----------
+
+// "1 Dec 2026 – 4 Dec 2026" (the last day included), in the user's language
+export const periodLabel = ({ from, to }, locale) =>
+  `${format(from, "d MMM yyyy", { locale })} – ${format(addDays(to, -1), "d MMM yyyy", { locale })}`;
+
+// mybudget-report-2026-12-01-2026-12-04-SEK.csv
+export const reportFileName = ({ from, to }, currency) =>
+  `mybudget-report-${format(from, "yyyy-MM-dd")}-${format(addDays(to, -1), "yyyy-MM-dd")}-${currency}.csv`;

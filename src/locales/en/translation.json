@@ -650,6 +650,7 @@
     "label": "Change language"
   },
   "report": {
+    "downloadCsv": "Download CSV", "print": "Print / save as PDF",
     "title": "Reports",
     "period": "Period",
     "openCategory": "Open this category",
