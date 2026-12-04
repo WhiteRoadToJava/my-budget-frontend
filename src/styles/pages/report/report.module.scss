@@ -119,3 +119,51 @@
   font-size: variable.$font-sm;
   font-weight: 600;
 }
+
+
+
+
+/* ---------- export and print (phase 3) ---------- */
+
+.export {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.printOnly {
+  display: none;
+}
+
+@media print {
+  .period,
+  .projectFilter,
+  .export,
+  .back,
+  .header > :not(h2) {
+    display: none !important;
+  }
+
+  .printOnly {
+    display: block;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* the bars keep their colours on paper */
+  .incomeFill {
+    background: #3fa34d !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .barButton {
+    padding: 0;
+    margin: 0;
+  }
+}

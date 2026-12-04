@@ -14,10 +14,12 @@ import { ALL_PROJECTS, WITHOUT_PROJECTS, filterByProject, sortProjects } from ".
 import overview from "../../styles/components/overview/overview.module.scss";
 import styles from "../../styles/pages/report/report.module.scss";
 import i18n from "../../configuration/i18n";
+import ReportExport from "./ReportExport";
+import { dateFnsLocale } from "../../utils/dates";
 
 import CategoryDetail from "./CategoryDetail";
 import {
-  buildCategoryDetail, buildReport, periodRange, reportCurrencies, reportCurrency,
+  buildCategoryDetail, buildReport, periodRange, reportCurrencies, reportCurrency, periodLabel
 } from "../../utils/reports/report";
 
 // The report of a period: totals compared with the period before, where the money went
@@ -54,7 +56,7 @@ const ReportComponent = () => {
     [scoped, currency, range],
   );
 
-    // the category opened from the report: { group, incoming }; the period, currency and
+  // the category opened from the report: { group, incoming }; the period, currency and
   // project filters still apply to it
   const [opened, setOpened] = useState(null);
   const detail = useMemo(
@@ -97,7 +99,19 @@ const ReportComponent = () => {
         <p className={overview.empty}>{i18n.t("report.chooseDates")}</p>
       ) : (
         <>
-                    <ReportSummary report={report} currency={currency} />
+
+          <ReportExport
+            rows={detail ? detail.rows : report.rows}
+            range={range}
+            currency={currency}
+            projectOf={(id) => projects.find((p) => p.id === id)?.name}
+          />
+          {/* on paper only: what the printed report is about */}
+          <p className={styles.printOnly}>
+            {periodLabel(range, dateFnsLocale(i18n.language))} · {currency}
+            {projectsOn && projects.length > 0 ? ` · ${projectLabel(projectFilter)}` : ""}
+          </p>
+          <ReportSummary report={report} currency={currency} />
           {detail ? (
             <CategoryDetail
               group={opened.group}
