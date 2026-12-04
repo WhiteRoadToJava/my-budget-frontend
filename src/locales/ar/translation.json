@@ -1178,6 +1178,36 @@
       "projectsOff": "مطفأة",
       "projectsOn": "مشغّلة",
       "projectsHint": "للمال الذي يخص مشروعاً (سيارة للبيع، حفار، أرض). عند التشغيل تظهر «المشاريع» في القائمة وحقل «المشروع» في النماذج."
+    },
+    "data": {
+      "title": "البيانات",
+      "exportText": "نزّل كل معاملاتك في ملف CSV، يُفتح في Excel أو Numbers أو Google Sheets.",
+      "count": "{{count}} معاملة",
+      "count_zero": "لا معاملات بعد",
+      "count_one": "معاملة واحدة",
+      "count_two": "معاملتان",
+      "count_few": "{{count}} معاملات",
+      "count_many": "{{count}} معاملة",
+      "count_other": "{{count}} معاملة",
+      "download": "تنزيل معاملاتي (CSV)",
+      "done": "تم تنزيل الملف.",
+      "loadError": "تعذّر تحميل المعاملات.",
+      "deleteHint": "لحذف حسابك، تواصل مع الدعم.",
+      "cancelled": "ملغاة",
+      "reversal": "سطر عكسي",
+      "columns": {
+        "date": "التاريخ",
+        "number": "الرقم",
+        "type": "النوع",
+        "account": "الحساب",
+        "otherAccount": "الحساب الآخر",
+        "amount": "المبلغ",
+        "currency": "العملة",
+        "category": "الفئة",
+        "description": "الوصف",
+        "project": "المشروع",
+        "status": "الحالة"
+      }
     }
   },
   "projects": {

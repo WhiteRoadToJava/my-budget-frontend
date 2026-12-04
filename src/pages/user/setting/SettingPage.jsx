@@ -6,11 +6,13 @@ import PreferencesSection from "../../../components/user/setting/PreferencesSect
 import { useCurrentUser } from "../../../hooks/useCurrentUser";
 import styles from "../../../styles/pages/setting/settingPage.module.scss";
 import i18n from "../../../configuration/i18n";
+import DataSection from "../../../components/user/setting/DataSection.jsx";
 
 const TABS = [
   { id: "profile", label: "settings.profile.title" },
   { id: "security", label: "settings.security.title" },
   { id: "preferences", label: "settings.preferences.title" },
+  { id: "data", label: "settings.data.title" },
 ];
 
 // pages kept elsewhere that belong to the user's own setup
@@ -56,6 +58,7 @@ const SettingPage = () => {
           ))}
         {tab === "security" && <SecuritySection />}
         {tab === "preferences" && <PreferencesSection />}
+        {tab === "data" && <DataSection />}
       </div>
 
       <nav className={styles.links} aria-label={i18n.t("settings.more")}>
