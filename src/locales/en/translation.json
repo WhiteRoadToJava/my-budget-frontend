@@ -652,6 +652,10 @@
   "report": {
     "title": "Reports",
     "period": "Period",
+    "openCategory": "Open this category",
+    "backToReport": "Back to the report",
+    "previousPeriod": "The period before: {{amount}}",
+    "last12Months": "The last 12 months",
     "periods": {
       "thisMonth": "This month",
       "lastMonth": "Last month",

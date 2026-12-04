@@ -627,6 +627,10 @@
   "report": {
     "title": "Rapporter",
     "period": "Period",
+    "openCategory": "Öppna kategorin",
+    "backToReport": "Tillbaka till rapporten",
+    "previousPeriod": "Perioden innan: {{amount}}",
+    "last12Months": "De senaste 12 månaderna",
     "periods": {
       "thisMonth": "Denna månad",
       "lastMonth": "Förra månaden",
