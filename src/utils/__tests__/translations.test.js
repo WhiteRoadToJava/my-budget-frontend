@@ -4,9 +4,9 @@ import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import en from "../en/translation.json";
-import ar from "../ar/translation.json";
-import sv from "../sv/translation.json";
+import en from "../../locales/en/translation.json";
+import ar from "../../locales/ar/translation.json";
+import sv from "../../locales/sv/translation.json";
 
 const SRC = fileURLToPath(new URL("../..", import.meta.url));
 const LANGUAGES = { en, ar, sv };
