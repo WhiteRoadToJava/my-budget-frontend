@@ -64,7 +64,8 @@ const AdminUsagePage = () => {
                                         )}
                                     </td>
                                     {USAGE_COLUMNS.map((c) => {
-                                        const near = isNearLimit(c, u[c]);
+                                        const max = u.limits?.[c] ?? USAGE_LIMITS[c];
+                                        const near = isNearLimit(c, u[c], max);
                                         return (
                                             <td key={c} className={near ? page.near : undefined}
                                                 title={near ? i18n.t("admin.usage.nearLimit", { count: USAGE_LIMITS[c] }) : undefined}>
