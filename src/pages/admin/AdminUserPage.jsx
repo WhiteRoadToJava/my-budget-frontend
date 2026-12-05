@@ -12,6 +12,7 @@ import { dateFnsLocale, toCalendarDay } from "../../utils/dates";
 import styles from "../../styles/components/admin/admin.module.scss";
 import i18n from "../../configuration/i18n";
 import { formatAmount } from "../../utils/currencies/amountFormat";
+import UserLimitsCard from "../../components/admin/UserLimitsCard";
 
 const AdminUserPage = () => {
   const { userId } = useParams();
@@ -130,7 +131,7 @@ const AdminUserPage = () => {
           </div>
         )}
       </section>
-
+      <UserLimitsCard userId={userId} />
       <section className={`${styles.card} ${styles.danger}`} aria-labelledby="admin-danger">
         <h3 id="admin-danger" className={styles.cardTitle}>{i18n.t("admin.delete.zone")}</h3>
         <p className={styles.muted} style={{ margin: 0 }}>{i18n.t("admin.delete.explain")}</p>

@@ -62,3 +62,20 @@ export const getTopUsage = async (size = 20) => {
   const response = await api.get("/admin/usage", { params: { size } });
   return response.data;
 };
+
+
+
+
+// ---------- one user's limits ----------
+
+// { defaults, own, max, used }, each keyed by accounts, categories, schedules, debts, projects, writesPerDay
+export const getUserLimits = async (userId) => {
+  const response = await api.get(`/admin/users/${userId}/limits`);
+  return response.data;
+};
+
+// limits: the same keys; null = the default
+export const updateUserLimits = async (userId, limits) => {
+  const response = await api.put(`/admin/users/${userId}/limits`, limits);
+  return response.data;
+};

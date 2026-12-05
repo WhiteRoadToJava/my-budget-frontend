@@ -8,8 +8,8 @@ export const USAGE_LIMITS = {
 
 export const USAGE_COLUMNS = ["accounts", "categories", "schedules", "debts", "transactions", "total"];
 
-// 80% of the limit or more; columns without a limit are never marked
-export const isNearLimit = (column, value) => {
-  const max = USAGE_LIMITS[column];
+// 80% of the limit or more; columns without a limit are never marked.
+// max: the user's own limit (an admin can change it), otherwise the default
+export const isNearLimit = (column, value, max = USAGE_LIMITS[column]) => {
   return Boolean(max) && Number(value) >= max * 0.8;
 };
