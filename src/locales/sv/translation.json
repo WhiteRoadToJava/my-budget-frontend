@@ -1474,5 +1474,16 @@
     "toAccount": "Till konto",
     "amountSent": "Belopp som skickas",
     "amountReceived": "Belopp som tas emot"
+  },
+  "pwa": {
+    "offline": "Du är offline. Appen öppnas, men sidorna behöver internet för att läsa och spara.",
+    "offlineReady": "MyBudget kan nu öppnas utan internet.",
+    "newVersion": "En ny version av MyBudget är klar.",
+    "update": "Uppdatera",
+    "later": "Senare",
+    "ok": "OK",
+    "install": "Installera MyBudget på enheten: den öppnas som en app, även utan internet.",
+    "installIos": "Installera MyBudget på din iPhone: tryck Dela och sedan «Lägg till på hemskärmen».",
+    "installButton": "Installera"
   }
 }
