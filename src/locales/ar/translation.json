@@ -643,7 +643,8 @@
     "label": "تغيير اللغة"
   },
   "report": {
-    "downloadCsv": "تنزيل CSV", "print": "طباعة / حفظ PDF",
+    "downloadCsv": "تنزيل CSV",
+    "print": "طباعة / حفظ PDF",
     "title": "التقارير",
     "period": "الفترة",
     "openCategory": "افتح هذه الفئة",
@@ -834,7 +835,7 @@
     "previous": "السابق",
     "next": "التالي",
     "pageOf": "صفحة {{page}} من {{pages}}",
-        "limits": {
+    "limits": {
       "title": "الحدود",
       "hint": "كم يستطيع هذا المستخدم أن يملك من كل شيء. الحقل الفارغ يبقى على الحد العام لكل المستخدمين (الرقم الرمادي). الحد يعدّ كل ما يملكه المستخدم الآن، فمن عنده 83 حساباً يحتاج حداً أكبر من 83 ليضيف حساباً.",
       "what": "الحد",
@@ -846,7 +847,14 @@
       "saved": "تم حفظ الحدود.",
       "saveError": "تعذّر حفظ الحدود.",
       "wrong": "اكتب عدداً صحيحاً من 0 إلى {{max}}، أو اترك الحقل فارغاً.",
-      "keys": { "accounts": "الحسابات", "categories": "الفئات", "schedules": "الجداول", "debts": "الديون", "projects": "المشاريع", "writesPerDay": "العمليات في اليوم" }
+      "keys": {
+        "accounts": "الحسابات",
+        "categories": "الفئات",
+        "schedules": "الجداول",
+        "debts": "الديون",
+        "projects": "المشاريع",
+        "writesPerDay": "العمليات في اليوم"
+      }
     },
     "stats": {
       "users": "كل المستخدمين",
@@ -1482,5 +1490,29 @@
       "partial": "باقٍ {{amount}}",
       "unpaid": "غير مدفوعة"
     }
+  },
+  "scheduleForm": {
+    "new": {
+      "INCOMSE": "دخل مجدول جديد",
+      "EXPENSE": "مصروف مجدول جديد",
+      "TRANSFER": "تحويل مجدول جديد",
+      "DEBT_PAYMENT": "دفعة دين جديدة"
+    },
+    "edit": "تعديل الجدول",
+    "firstDate": "أول تاريخ",
+    "accountRequired": "اختر الحساب.",
+    "destinationRequired": "اختر الحساب المستلم.",
+    "intervalRequired": "اختر كل كم يُنفَّذ.",
+    "noPastDate": "لا يمكن أن يكون أول تاريخ في الماضي.",
+    "intervals": {
+      "DAILY": "يومي",
+      "WEEKLY": "أسبوعي",
+      "MONTHLY": "شهري",
+      "YEARLY": "سنوي"
+    },
+    "fromAccount": "من حساب",
+    "toAccount": "إلى حساب",
+    "amountSent": "المبلغ المرسل",
+    "amountReceived": "المبلغ المستلم"
   }
 }
