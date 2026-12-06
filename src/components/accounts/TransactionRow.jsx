@@ -43,6 +43,8 @@ const Row = ({ transaction, onClick, showAccount = false }) => {
   const currency = transactionCurrency(transaction);
   const date = new Date(transaction.createdAt);
   const validDate = !Number.isNaN(date.getTime());
+  // a row waiting in the outbox has no details on the server yet: not opened
+  const open = transaction.pending ? undefined : onClick;
 
   return (
     <div
@@ -50,10 +52,11 @@ const Row = ({ transaction, onClick, showAccount = false }) => {
       data-type={transaction.type}
       data-cancelled={transaction.cancelled ? "true" : undefined}
       data-reversal={reversal ? "true" : undefined}
-      onClick={onClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={onEnterOrSpace(onClick)}
+      data-pending={transaction.pending ? "true" : undefined}
+      onClick={open}
+      role={open ? "button" : undefined}
+      tabIndex={open ? 0 : undefined}
+      onKeyDown={open ? onEnterOrSpace(open) : undefined}
     >
       <span className={styles.icon} aria-hidden="true">
         {isTransfer ? <img src={transferIcon} alt="" /> : <CategoryIcon category={category} fallback={transferIcon} />}
@@ -64,6 +67,9 @@ const Row = ({ transaction, onClick, showAccount = false }) => {
           {title}
           {transaction.cancelled && !reversal && (
             <span className={styles.cancelledBadge}>{i18n.t("cancel.cancelled")}</span>
+          )}
+          {transaction.pending && (
+            <span className={styles.cancelledBadge}>{i18n.t("pwa.pendingBadge")}</span>
           )}
         </span>
         <span className={styles.meta}>

@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { outboxAdapter } from '../utils/pwa/outboxAdapter';
 
 if (import.meta.env.DEV && !import.meta.env.VITE_API_URL) {
   console.warn(
@@ -13,6 +14,10 @@ const api = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
+// a new income, expense, transfer or sale waits in the outbox when there is no internet
+// (PWA phase 3), and is sent once with its Idempotency-Key
+api.defaults.adapter = outboxAdapter(axios.getAdapter(axios.defaults.adapter));
 
 // 1. Request Interceptor: لإضافة التوكن قبل إرسال الطلب
 api.interceptors.request.use(
