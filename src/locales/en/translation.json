@@ -650,7 +650,8 @@
     "label": "Change language"
   },
   "report": {
-    "downloadCsv": "Download CSV", "print": "Print / save as PDF",
+    "downloadCsv": "Download CSV",
+    "print": "Print / save as PDF",
     "title": "Reports",
     "period": "Period",
     "openCategory": "Open this category",
@@ -832,7 +833,7 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {{page}} of {{pages}}",
-        "limits": {
+    "limits": {
       "title": "Limits",
       "hint": "How many of each this user can have. An empty field keeps the default everyone has (shown in grey). The limit counts everything the user has now, so a user with 83 accounts needs more than 83 to add one.",
       "what": "Limit",
@@ -844,7 +845,14 @@
       "saved": "The limits were saved.",
       "saveError": "The limits could not be saved.",
       "wrong": "Write a whole number from 0 to {{max}}, or leave the field empty.",
-      "keys": { "accounts": "Accounts", "categories": "Categories", "schedules": "Schedules", "debts": "Debts", "projects": "Projects", "writesPerDay": "Changes a day" }
+      "keys": {
+        "accounts": "Accounts",
+        "categories": "Categories",
+        "schedules": "Schedules",
+        "debts": "Debts",
+        "projects": "Projects",
+        "writesPerDay": "Changes a day"
+      }
     },
     "stats": {
       "users": "All users",
@@ -1458,5 +1466,29 @@
       "partial": "{{amount}} left",
       "unpaid": "Not paid"
     }
+  },
+  "scheduleForm": {
+    "new": {
+      "INCOMSE": "New scheduled income",
+      "EXPENSE": "New scheduled expense",
+      "TRANSFER": "New scheduled transfer",
+      "DEBT_PAYMENT": "New debt payment"
+    },
+    "edit": "Edit schedule",
+    "firstDate": "First date",
+    "accountRequired": "Choose the account.",
+    "destinationRequired": "Choose the receiving account.",
+    "intervalRequired": "Choose how often it runs.",
+    "noPastDate": "The first date can not be in the past.",
+    "intervals": {
+      "DAILY": "Daily",
+      "WEEKLY": "Weekly",
+      "MONTHLY": "Monthly",
+      "YEARLY": "Yearly"
+    },
+    "fromAccount": "From account",
+    "toAccount": "To account",
+    "amountSent": "Amount sent",
+    "amountReceived": "Amount received"
   }
 }

@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import DetailsSheet from "../details/DetailsSheet";
 import Button from "../btns/Button";
 import DeleteConfimation from "../modals/DeleteConfirmation";
-import UpdateSchedule from "./UpdateSchedule";
+import ScheduleForm from "./ScheduleForm";
 import { deleteSchedule, updateSchedule } from "../../api/scheduleService";
 import { getAccounts } from "../../api/accountService";
 import { useCategories } from "../../hooks/useCategories";
@@ -13,7 +13,7 @@ import CategoryIcon from "../categories/CategoryIcon";
 import transferIcon from "../../assiets/categories/icons/currency.svg";
 import { rollForwardExecutionDate } from "../../utils/scheduleDate.js";
 import { scheduleTypeKey } from "../../utils/debts/scheduleTypes";
-import { intervalLabelKey } from "../../utils/debts/debtSchedules";
+import { intervalKey as intervalLabelKey } from "../../utils/schedules/scheduleForm";
 import { categoryName } from "../../utils/transactionTypes";
 import { dateFnsLocale, toCalendarDay } from "../../utils/dates";
 import i18n from "../../configuration/i18n";
@@ -23,15 +23,15 @@ const TONE = { INCOMSE: "in", EXPENSE: "out", TRANSFER: "transfer", DEBT_PAYMENT
 // schedule types map to the transaction types the categories know
 const CATEGORY_TYPE = { INCOMSE: "incomse", EXPENSE: "expense", DEBT_PAYMENT: "debt-out" };
 
-const ScheduleInfo = ({ isOpen, onClose, accounts, schedule }) => {
+const ScheduleInfo = ({ isOpen, onClose, schedule }) => {
   const queryClient = useQueryClient();
   const { find } = useCategories();
   const navigate = useNavigate();
   const [editOpen, setEditOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState(null);
-  // the parent keeps the schedule it was opened with, so after pause/resume we
-  // show the copy returned by the backend until the sheet is closed
+  // the parent keeps the schedule it was opened with, so after pause/resume or an edit
+  // we show the copy returned by the backend until the sheet is closed
   const [updatedSchedule, setUpdatedSchedule] = useState(null);
 
   // the schedule only carries the account id and name; the currency comes from the accounts
@@ -45,8 +45,9 @@ const ScheduleInfo = ({ isOpen, onClose, accounts, schedule }) => {
   const isTransfer = type === "TRANSFER";
   const locale = dateFnsLocale(i18n.language);
   const allAccounts = accountsData?.accounts ?? [];
-  const currencyOf = (account) => allAccounts.find((a) => a.id === account?.id)?.currency ?? "";
-  const currency = currencyOf(current?.sourceAccount);
+  // the schedule's own currencies (an account can hold several)
+  const currency = current?.sourceCurrency ?? current?.sourceAccount?.currency ?? "";
+  const destinationCurrency = current?.destinationCurrency ?? current?.destinationAccount?.currency ?? "";
   const category = CATEGORY_TYPE[type] ? find(current?.category, CATEGORY_TYPE[type]) : null;
   const nextDate = toCalendarDay(current?.executionDate);
 
@@ -113,7 +114,7 @@ const ScheduleInfo = ({ isOpen, onClose, accounts, schedule }) => {
     isTransfer && { label: i18n.t("transactionDetails.sourceAccount"), value: current?.sourceAccount?.name },
     isTransfer && { label: i18n.t("transactionDetails.destinationAccount"), value: current?.destinationAccount?.name },
     receivedDiffers && { label: i18n.t("scheduleInfo.amountReceived"),
-      value: formatAmount(current.amountReceived, currencyOf(current.destinationAccount)) },
+      value: formatAmount(current.amountReceived, destinationCurrency) },
     category && !isDebtPayment && { label: i18n.t("scheduleInfo.category"), value: categoryName(category) },
     { label: i18n.t("scheduleInfo.description"), value: current?.description },
   ].filter(Boolean);
@@ -153,12 +154,14 @@ const ScheduleInfo = ({ isOpen, onClose, accounts, schedule }) => {
         onClose={() => setConfirmDelete(false)}
         onDelete={() => deleteMutation.mutate()}
       />
-      <UpdateSchedule
-        isOpen={editOpen}
-        isClose={() => setEditOpen(false)}
-        schedule={current}
-        accounts={accounts}
-      />
+      {editOpen && (
+        <ScheduleForm
+          schedule={current}
+          accounts={allAccounts}
+          onClose={() => setEditOpen(false)}
+          onSaved={(saved) => setUpdatedSchedule(saved)}
+        />
+      )}
     </>
   );
 };
