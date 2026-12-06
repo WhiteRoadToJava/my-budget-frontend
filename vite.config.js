@@ -22,6 +22,8 @@ export default defineConfig({
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//, /^\/help\//, /^\/sv\//, /^\/en\//, /^\/$/, /\.[a-z0-9]+$/i],
         cleanupOutdatedCaches: true,
+        // notifications on the phone (phase 4): public/push-sw.js
+        importScripts: ['/push-sw.js'],
       },
     }),
   ],
