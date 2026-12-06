@@ -12,10 +12,12 @@ const AdminLayout = () => {
 
   // the same as the user menu: leave even if the request fails
   const signOut = async () => {
+    // false: the user chose to stay (rows still waiting to be sent)
+    let left = true;
     try {
-      await logout();
+      left = (await logout()) !== false;
     } finally {
-      navigate("/auth/login");
+      if (left) navigate("/auth/login");
     }
   };
 

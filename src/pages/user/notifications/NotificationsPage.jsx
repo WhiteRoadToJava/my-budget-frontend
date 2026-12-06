@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import NotificationItem from "../../../components/notifications/NotificationItem";
+import PushToggle from "../../../components/pwa/PushToggle";
 import { useNotificationActions, useNotificationList, useUnreadCount } from "../../../hooks/useNotifications";
 import admin from "../../../styles/components/admin/admin.module.scss";
 import styles from "../../../styles/components/notifications/notifications.module.scss";
@@ -29,6 +30,7 @@ const NotificationsPage = () => {
         )}
       </div>
       <p className={admin.muted} style={{ margin: 0 }}>{i18n.t("notifications.hint")}</p>
+      <PushToggle />
 
       <section className={admin.card}>
         {items.length > 0 ? (

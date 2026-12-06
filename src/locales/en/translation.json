@@ -1490,5 +1490,50 @@
     "toAccount": "To account",
     "amountSent": "Amount sent",
     "amountReceived": "Amount received"
+  },
+  "pwa": {
+    "offline": "You are offline. Pages you have not opened before need the internet.",
+    "offlineReady": "MyBudget can now open without internet.",
+    "newVersion": "A new version of MyBudget is ready.",
+    "update": "Update",
+    "later": "Later",
+    "ok": "OK",
+    "install": "Install MyBudget on this device: it opens like an app, even without internet.",
+    "installIos": "Install MyBudget on your iPhone: tap Share, then «Add to Home Screen».",
+    "installButton": "Install",
+    "offlineSaved": "You are offline: this is the data saved on this device (last updated {{when}}). Saving needs the internet.",
+    "today": "today {{time}}",
+    "yesterday": "yesterday {{time}}",
+    "pendingBadge": "waiting to be sent",
+    "outbox": {
+      "waiting": "{{count}} waiting to be sent. Balances include them until they are sent.",
+      "waiting_one": "1 waiting to be sent. Balances include it until it is sent.",
+      "sendNow": "Send now",
+      "sending": "Sending…",
+      "show": "Show",
+      "hide": "Hide",
+      "retry": "Try again",
+      "remove": "Remove",
+      "refused": "Not saved: {{reason}}",
+      "confirmRemove": "Remove this row? It will not be sent.",
+      "logoutWaiting": "{{count}} rows have not been sent yet and will be lost if you log out. Log out anyway?",
+      "logoutWaiting_one": "1 row has not been sent yet and will be lost if you log out. Log out anyway?",
+      "kinds": {
+        "income": "Income",
+        "expense": "Expense",
+        "transfer": "Transfer",
+        "sale": "Sale"
+      }
+    }
+  },
+  "push": {
+    "off": "Get your notifications on this device, even when the app is closed.",
+    "on": "Notifications are on for this device.",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off",
+    "denied": "Notifications are blocked for MyBudget in this browser's settings.",
+    "unsupported": "This browser can not show notifications from MyBudget.",
+    "installFirst": "On an iPhone, install MyBudget first (Share › Add to Home Screen), then turn notifications on in the app.",
+    "failed": "They could not be turned on. Try again."
   }
 }

@@ -51,10 +51,12 @@ const UserMenu = ({ name, email, initial }) => {
 
   const signOut = async () => {
     setOpen(false);
+    // false: the user chose to stay (rows still waiting to be sent)
+    let left = true;
     try {
-      await logout();
+      left = (await logout()) !== false;
     } finally {
-      navigate("/auth/login");
+      if (left) navigate("/auth/login");
     }
   };
 

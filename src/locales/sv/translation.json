@@ -1474,5 +1474,50 @@
     "toAccount": "Till konto",
     "amountSent": "Belopp som skickas",
     "amountReceived": "Belopp som tas emot"
+  },
+  "pwa": {
+    "offline": "Du är offline. Sidor du inte har öppnat tidigare behöver internet.",
+    "offlineReady": "MyBudget kan nu öppnas utan internet.",
+    "newVersion": "En ny version av MyBudget är klar.",
+    "update": "Uppdatera",
+    "later": "Senare",
+    "ok": "OK",
+    "install": "Installera MyBudget på enheten: den öppnas som en app, även utan internet.",
+    "installIos": "Installera MyBudget på din iPhone: tryck Dela och sedan «Lägg till på hemskärmen».",
+    "installButton": "Installera",
+    "offlineSaved": "Du är offline: det här är data sparade på enheten (senast uppdaterad {{when}}). Att spara kräver internet.",
+    "today": "i dag {{time}}",
+    "yesterday": "i går {{time}}",
+    "pendingBadge": "väntar på att skickas",
+    "outbox": {
+      "waiting": "{{count}} väntar på att skickas. Saldona räknar med dem tills de skickas.",
+      "waiting_one": "1 väntar på att skickas. Saldona räknar med den tills den skickas.",
+      "sendNow": "Skicka nu",
+      "sending": "Skickar…",
+      "show": "Visa",
+      "hide": "Dölj",
+      "retry": "Försök igen",
+      "remove": "Ta bort",
+      "refused": "Inte sparad: {{reason}}",
+      "confirmRemove": "Ta bort raden? Den skickas inte.",
+      "logoutWaiting": "{{count}} rader har inte skickats och försvinner om du loggar ut. Logga ut ändå?",
+      "logoutWaiting_one": "1 rad har inte skickats och försvinner om du loggar ut. Logga ut ändå?",
+      "kinds": {
+        "income": "Inkomst",
+        "expense": "Utgift",
+        "transfer": "Överföring",
+        "sale": "Försäljning"
+      }
+    }
+  },
+  "push": {
+    "off": "Få dina aviseringar på den här enheten, även när appen är stängd.",
+    "on": "Aviseringar är på för den här enheten.",
+    "turnOn": "Slå på",
+    "turnOff": "Stäng av",
+    "denied": "Aviseringar är blockerade för MyBudget i webbläsarens inställningar.",
+    "unsupported": "Den här webbläsaren kan inte visa aviseringar från MyBudget.",
+    "installFirst": "På en iPhone: installera MyBudget först (Dela › Lägg till på hemskärmen) och slå sedan på aviseringar i appen.",
+    "failed": "Det gick inte att slå på. Försök igen."
   }
 }

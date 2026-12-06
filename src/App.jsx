@@ -4,6 +4,7 @@ import Register from "./pages/auth/Register.jsx";
 import ForgotPassword from "./pages/auth/ForgotPassword.jsx";
 import Dashboard from "./pages/admin/Dashboard.jsx";
 import { AuthProvider } from "./contexts/AuthContext.jsx";
+import UpdatePrompt from "./components/pwa/UpdatePrompt.jsx";
 import { UserProvider } from "./contexts/UserContext.jsx";
 import UserDashboard from "./pages/user/UserDashboard.jsx";
 import ProtectedRoute from "./components/routing/ProtectedRoute.jsx";
@@ -128,6 +129,7 @@ function App() {
           </UserProvider>
         </AuthProvider>
       </BrowserRouter>
+      <UpdatePrompt />
     </div>
   );
 }

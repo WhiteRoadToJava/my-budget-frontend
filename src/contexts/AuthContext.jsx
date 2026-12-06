@@ -3,6 +3,11 @@ import api from "../api/axios";
 import { useContext } from "react";
 import { getUser } from "../api/userService";
 import { useQueryClient } from "@tanstack/react-query";
+import { forgetUser, rememberUser, userWhenOffline } from "../utils/pwa/offlineAuth";
+import { cacheOwner, clearOfflineCache, isOtherUser } from "../utils/pwa/offlineCache";
+import { itemsOf, keepOnlyUser, loadOutbox, removeUser } from "../utils/pwa/outbox";
+import { disablePushQuietly } from "../utils/pwa/push";
+import i18n from "../configuration/i18n";
 
 export const AuthContext = createContext();
 
@@ -15,15 +20,24 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const queryClient = useQueryClient();
 
- const checkAuthStatus = async () => {
-  try {
-    const response = await api.get("/auth/check", {
-      withCredentials: true,
-    });
-    setCurrentUser(response.data);
-    } catch {
-      setCurrentUser(null);
-      localStorage.removeItem("token"); // ← امسح الـ token إذا انتهت صلاحيته
+  const checkAuthStatus = async () => {
+    try {
+      const response = await api.get("/auth/check", {
+        withCredentials: true,
+      });
+      rememberUser(response.data);
+      setCurrentUser(response.data);
+    } catch (error) {
+      // no internet (or the server is down): keep the last user, the app opens offline.
+      // An answer from the server (401/403) means the token is no longer good: signed out.
+      const offlineUser = userWhenOffline(error);
+      if (offlineUser) {
+        setCurrentUser(offlineUser);
+      } else {
+        setCurrentUser(null);
+        localStorage.removeItem("token");
+        forgetUser();
+      }
     } finally {
       setLoading(false);
     }
@@ -40,9 +54,18 @@ export const AuthProvider = ({ children }) => {
       const token = response.data.jwtToken;
 
       if (token && token !== "Login successful") {
+        // someone else used this device before: their data (in memory and saved for
+        // offline) must not be shown. The same user keeps it (e.g. after the token expired).
+        if (isOtherUser(cacheOwner(), response.data.username)) {
+          queryClient.clear();
+          await clearOfflineCache();
+          // nor their rows waiting to be sent
+          await keepOnlyUser(response.data.username);
+        }
         localStorage.setItem("token", token); // تخزين التوكن الحقيقي
         const profiles = await getUser();
         localStorage.setItem("profiles", JSON.stringify(profiles));
+        rememberUser(response.data);
         setCurrentUser(response.data);
         return response.data;
       } else {
@@ -75,6 +98,12 @@ export const AuthProvider = ({ children }) => {
   // the user straight back in. The local cleanup runs even when the request fails.
   // The language choice is kept on purpose.
   const logout = async () => {
+    // rows still waiting to be sent are lost with the logout: ask first
+    const user = cacheOwner();
+    const waiting = user ? itemsOf(await loadOutbox(), user).length : 0;
+    if (waiting > 0 && !window.confirm(i18n.t("pwa.outbox.logoutWaiting", { count: waiting }))) return false;
+    // this device stops getting this user's notifications (before the token is gone)
+    await disablePushQuietly();
     try {
       await api.post("/auth/logout");
     } catch (error) {
@@ -82,8 +111,12 @@ export const AuthProvider = ({ children }) => {
     } finally {
       localStorage.removeItem("token");
       localStorage.removeItem("profiles");
-      // cached accounts and transactions must not be shown to the next person
+      forgetUser();
+      // cached accounts and transactions must not be shown to the next person,
+      // on the screen or from the device
       queryClient.clear();
+      await clearOfflineCache();
+      if (user) await removeUser(user);
       setCurrentUser(null);
     }
   };
