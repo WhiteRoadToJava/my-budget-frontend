@@ -1503,6 +1503,27 @@
     "installButton": "Install",
     "offlineSaved": "You are offline: this is the data saved on this device (last updated {{when}}). Saving needs the internet.",
     "today": "today {{time}}",
-    "yesterday": "yesterday {{time}}"
+    "yesterday": "yesterday {{time}}",
+    "pendingBadge": "waiting to be sent",
+    "outbox": {
+      "waiting": "{{count}} waiting to be sent. Balances include them until they are sent.",
+      "waiting_one": "1 waiting to be sent. Balances include it until it is sent.",
+      "sendNow": "Send now",
+      "sending": "Sending…",
+      "show": "Show",
+      "hide": "Hide",
+      "retry": "Try again",
+      "remove": "Remove",
+      "refused": "Not saved: {{reason}}",
+      "confirmRemove": "Remove this row? It will not be sent.",
+      "logoutWaiting": "{{count}} rows have not been sent yet and will be lost if you log out. Log out anyway?",
+      "logoutWaiting_one": "1 row has not been sent yet and will be lost if you log out. Log out anyway?",
+      "kinds": {
+        "income": "Income",
+        "expense": "Expense",
+        "transfer": "Transfer",
+        "sale": "Sale"
+      }
+    }
   }
 }

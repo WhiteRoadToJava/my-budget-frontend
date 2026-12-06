@@ -5,6 +5,8 @@ import { getUser } from "../api/userService";
 import { useQueryClient } from "@tanstack/react-query";
 import { forgetUser, rememberUser, userWhenOffline } from "../utils/pwa/offlineAuth";
 import { cacheOwner, clearOfflineCache, isOtherUser } from "../utils/pwa/offlineCache";
+import { itemsOf, keepOnlyUser, loadOutbox, removeUser } from "../utils/pwa/outbox";
+import i18n from "../configuration/i18n";
 
 export const AuthContext = createContext();
 
@@ -56,6 +58,8 @@ export const AuthProvider = ({ children }) => {
         if (isOtherUser(cacheOwner(), response.data.username)) {
           queryClient.clear();
           await clearOfflineCache();
+          // nor their rows waiting to be sent
+          await keepOnlyUser(response.data.username);
         }
         localStorage.setItem("token", token); // تخزين التوكن الحقيقي
         const profiles = await getUser();
@@ -93,6 +97,10 @@ export const AuthProvider = ({ children }) => {
   // the user straight back in. The local cleanup runs even when the request fails.
   // The language choice is kept on purpose.
   const logout = async () => {
+    // rows still waiting to be sent are lost with the logout: ask first
+    const user = cacheOwner();
+    const waiting = user ? itemsOf(await loadOutbox(), user).length : 0;
+    if (waiting > 0 && !window.confirm(i18n.t("pwa.outbox.logoutWaiting", { count: waiting }))) return false;
     try {
       await api.post("/auth/logout");
     } catch (error) {
@@ -105,6 +113,7 @@ export const AuthProvider = ({ children }) => {
       // on the screen or from the device
       queryClient.clear();
       await clearOfflineCache();
+      if (user) await removeUser(user);
       setCurrentUser(null);
     }
   };

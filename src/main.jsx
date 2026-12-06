@@ -7,6 +7,7 @@ import "./utils/pwa/install.js";
 import { QueryClient } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { MAX_AGE, cacheOwner, persister, shouldKeep } from "./utils/pwa/offlineCache.js";
+import { setOutboxQueryClient } from "./utils/pwa/outboxAdapter.js";
 import { I18nextProvider } from "react-i18next";
 // i18next is set up once, in configuration/i18n.js, with the saved language
 // (Arabic on a first visit). Do not call init() again here: a second init
@@ -15,8 +16,13 @@ import i18next from "./configuration/i18n.js";
 
 // the data stays in memory (and on the device) long enough to be shown offline
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { gcTime: MAX_AGE } },
+  defaultOptions: {
+    queries: { gcTime: MAX_AGE },
+    // a save runs offline too: a new row goes into the outbox instead of waiting paused
+    mutations: { networkMode: "always" },
+  },
 });
+setOutboxQueryClient(queryClient);
 
 // the last loaded data comes back from the device when the app opens (offline too);
 // buster: the cache of another user is not restored

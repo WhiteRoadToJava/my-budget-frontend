@@ -1487,6 +1487,27 @@
     "installButton": "Installera",
     "offlineSaved": "Du är offline: det här är data sparade på enheten (senast uppdaterad {{when}}). Att spara kräver internet.",
     "today": "i dag {{time}}",
-    "yesterday": "i går {{time}}"
+    "yesterday": "i går {{time}}",
+    "pendingBadge": "väntar på att skickas",
+    "outbox": {
+      "waiting": "{{count}} väntar på att skickas. Saldona räknar med dem tills de skickas.",
+      "waiting_one": "1 väntar på att skickas. Saldona räknar med den tills den skickas.",
+      "sendNow": "Skicka nu",
+      "sending": "Skickar…",
+      "show": "Visa",
+      "hide": "Dölj",
+      "retry": "Försök igen",
+      "remove": "Ta bort",
+      "refused": "Inte sparad: {{reason}}",
+      "confirmRemove": "Ta bort raden? Den skickas inte.",
+      "logoutWaiting": "{{count}} rader har inte skickats och försvinner om du loggar ut. Logga ut ändå?",
+      "logoutWaiting_one": "1 rad har inte skickats och försvinner om du loggar ut. Logga ut ändå?",
+      "kinds": {
+        "income": "Inkomst",
+        "expense": "Utgift",
+        "transfer": "Överföring",
+        "sale": "Försäljning"
+      }
+    }
   }
 }
