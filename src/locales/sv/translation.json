@@ -1509,5 +1509,15 @@
         "sale": "Försäljning"
       }
     }
+  },
+  "push": {
+    "off": "Få dina aviseringar på den här enheten, även när appen är stängd.",
+    "on": "Aviseringar är på för den här enheten.",
+    "turnOn": "Slå på",
+    "turnOff": "Stäng av",
+    "denied": "Aviseringar är blockerade för MyBudget i webbläsarens inställningar.",
+    "unsupported": "Den här webbläsaren kan inte visa aviseringar från MyBudget.",
+    "installFirst": "På en iPhone: installera MyBudget först (Dela › Lägg till på hemskärmen) och slå sedan på aviseringar i appen.",
+    "failed": "Det gick inte att slå på. Försök igen."
   }
 }

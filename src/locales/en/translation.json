@@ -1525,5 +1525,15 @@
         "sale": "Sale"
       }
     }
+  },
+  "push": {
+    "off": "Get your notifications on this device, even when the app is closed.",
+    "on": "Notifications are on for this device.",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off",
+    "denied": "Notifications are blocked for MyBudget in this browser's settings.",
+    "unsupported": "This browser can not show notifications from MyBudget.",
+    "installFirst": "On an iPhone, install MyBudget first (Share › Add to Home Screen), then turn notifications on in the app.",
+    "failed": "They could not be turned on. Try again."
   }
 }

@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { forgetUser, rememberUser, userWhenOffline } from "../utils/pwa/offlineAuth";
 import { cacheOwner, clearOfflineCache, isOtherUser } from "../utils/pwa/offlineCache";
 import { itemsOf, keepOnlyUser, loadOutbox, removeUser } from "../utils/pwa/outbox";
+import { disablePushQuietly } from "../utils/pwa/push";
 import i18n from "../configuration/i18n";
 
 export const AuthContext = createContext();
@@ -101,6 +102,8 @@ export const AuthProvider = ({ children }) => {
     const user = cacheOwner();
     const waiting = user ? itemsOf(await loadOutbox(), user).length : 0;
     if (waiting > 0 && !window.confirm(i18n.t("pwa.outbox.logoutWaiting", { count: waiting }))) return false;
+    // this device stops getting this user's notifications (before the token is gone)
+    await disablePushQuietly();
     try {
       await api.post("/auth/logout");
     } catch (error) {
