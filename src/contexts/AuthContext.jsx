@@ -4,6 +4,7 @@ import { useContext } from "react";
 import { getUser } from "../api/userService";
 import { useQueryClient } from "@tanstack/react-query";
 import { forgetUser, rememberUser, userWhenOffline } from "../utils/pwa/offlineAuth";
+import { cacheOwner, clearOfflineCache, isOtherUser } from "../utils/pwa/offlineCache";
 
 export const AuthContext = createContext();
 
@@ -50,6 +51,12 @@ export const AuthProvider = ({ children }) => {
       const token = response.data.jwtToken;
 
       if (token && token !== "Login successful") {
+        // someone else used this device before: their data (in memory and saved for
+        // offline) must not be shown. The same user keeps it (e.g. after the token expired).
+        if (isOtherUser(cacheOwner(), response.data.username)) {
+          queryClient.clear();
+          await clearOfflineCache();
+        }
         localStorage.setItem("token", token); // تخزين التوكن الحقيقي
         const profiles = await getUser();
         localStorage.setItem("profiles", JSON.stringify(profiles));
@@ -94,8 +101,10 @@ export const AuthProvider = ({ children }) => {
       localStorage.removeItem("token");
       localStorage.removeItem("profiles");
       forgetUser();
-      // cached accounts and transactions must not be shown to the next person
+      // cached accounts and transactions must not be shown to the next person,
+      // on the screen or from the device
       queryClient.clear();
+      await clearOfflineCache();
       setCurrentUser(null);
     }
   };

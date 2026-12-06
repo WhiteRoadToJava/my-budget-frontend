@@ -1476,7 +1476,7 @@
     "amountReceived": "Belopp som tas emot"
   },
   "pwa": {
-    "offline": "Du är offline. Appen öppnas, men sidorna behöver internet för att läsa och spara.",
+    "offline": "Du är offline. Sidor du inte har öppnat tidigare behöver internet.",
     "offlineReady": "MyBudget kan nu öppnas utan internet.",
     "newVersion": "En ny version av MyBudget är klar.",
     "update": "Uppdatera",
@@ -1484,6 +1484,9 @@
     "ok": "OK",
     "install": "Installera MyBudget på enheten: den öppnas som en app, även utan internet.",
     "installIos": "Installera MyBudget på din iPhone: tryck Dela och sedan «Lägg till på hemskärmen».",
-    "installButton": "Installera"
+    "installButton": "Installera",
+    "offlineSaved": "Du är offline: det här är data sparade på enheten (senast uppdaterad {{when}}). Att spara kräver internet.",
+    "today": "i dag {{time}}",
+    "yesterday": "i går {{time}}"
   }
 }

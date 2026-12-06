@@ -459,5 +459,13 @@
       });
     });
   </script>
+  <!-- the app can be installed from this page too (the app's own service worker) -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () { /* not built yet */ });
+      });
+    }
+  </script>
 </body>
 </html>
