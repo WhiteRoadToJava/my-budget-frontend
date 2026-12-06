@@ -6,6 +6,7 @@
   position: relative;
   width: min(460px, calc(100vw - 2rem));
   max-height: 88vh;
+  max-height: 88dvh;
   overflow-y: auto;
   background: variable.$surface-2;
   border: 1px solid variable.$color-border;
@@ -16,7 +17,10 @@
     position: fixed;
     inset: auto 0 0 0;
     width: 100%;
+    /* dvh: the part of the screen that is really visible (not under the browser's bars),
+       so the last buttons stay reachable */
     max-height: 90vh;
+    max-height: 90dvh;
     border-radius: variable.$radius-large variable.$radius-large 0 0;
   }
 }

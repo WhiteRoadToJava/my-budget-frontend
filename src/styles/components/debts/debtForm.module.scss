@@ -7,7 +7,9 @@
   width: 100%;
   max-width: 460px;
   max-height: 85vh;
+  max-height: 85dvh;
   overflow-y: auto;
+  padding-bottom: calc(#{variable.$padding-base} + env(safe-area-inset-bottom));
 }
 
 .title {
