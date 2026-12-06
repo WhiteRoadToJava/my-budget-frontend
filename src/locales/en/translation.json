@@ -1490,5 +1490,16 @@
     "toAccount": "To account",
     "amountSent": "Amount sent",
     "amountReceived": "Amount received"
+  },
+  "pwa": {
+    "offline": "You are offline. The app opens, but the pages need the internet to load and save.",
+    "offlineReady": "MyBudget can now open without internet.",
+    "newVersion": "A new version of MyBudget is ready.",
+    "update": "Update",
+    "later": "Later",
+    "ok": "OK",
+    "install": "Install MyBudget on this device: it opens like an app, even without internet.",
+    "installIos": "Install MyBudget on your iPhone: tap Share, then «Add to Home Screen».",
+    "installButton": "Install"
   }
 }

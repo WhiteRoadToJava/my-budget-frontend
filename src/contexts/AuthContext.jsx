@@ -3,6 +3,7 @@ import api from "../api/axios";
 import { useContext } from "react";
 import { getUser } from "../api/userService";
 import { useQueryClient } from "@tanstack/react-query";
+import { forgetUser, rememberUser, userWhenOffline } from "../utils/pwa/offlineAuth";
 
 export const AuthContext = createContext();
 
@@ -15,15 +16,24 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const queryClient = useQueryClient();
 
- const checkAuthStatus = async () => {
-  try {
-    const response = await api.get("/auth/check", {
-      withCredentials: true,
-    });
-    setCurrentUser(response.data);
-    } catch {
-      setCurrentUser(null);
-      localStorage.removeItem("token"); // ← امسح الـ token إذا انتهت صلاحيته
+  const checkAuthStatus = async () => {
+    try {
+      const response = await api.get("/auth/check", {
+        withCredentials: true,
+      });
+      rememberUser(response.data);
+      setCurrentUser(response.data);
+    } catch (error) {
+      // no internet (or the server is down): keep the last user, the app opens offline.
+      // An answer from the server (401/403) means the token is no longer good: signed out.
+      const offlineUser = userWhenOffline(error);
+      if (offlineUser) {
+        setCurrentUser(offlineUser);
+      } else {
+        setCurrentUser(null);
+        localStorage.removeItem("token");
+        forgetUser();
+      }
     } finally {
       setLoading(false);
     }
@@ -43,6 +53,7 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem("token", token); // تخزين التوكن الحقيقي
         const profiles = await getUser();
         localStorage.setItem("profiles", JSON.stringify(profiles));
+        rememberUser(response.data);
         setCurrentUser(response.data);
         return response.data;
       } else {
@@ -82,6 +93,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       localStorage.removeItem("token");
       localStorage.removeItem("profiles");
+      forgetUser();
       // cached accounts and transactions must not be shown to the next person
       queryClient.clear();
       setCurrentUser(null);

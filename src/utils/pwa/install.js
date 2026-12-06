@@ -1,0 +1,53 @@
+// "Install the app": Android and desktop Chrome/Edge give an install prompt
+// (beforeinstallprompt); iPhone Safari has none, the user adds it from the Share menu.
+
+let deferred = null;
+const listeners = new Set();
+const tell = () => listeners.forEach((l) => l());
+
+if (typeof window !== "undefined") {
+  // the event comes early, before React: keep it for the button
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferred = e;
+    tell();
+  });
+  window.addEventListener("appinstalled", () => {
+    deferred = null;
+    tell();
+  });
+}
+
+export const subscribeInstall = (listener) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+export const canPromptInstall = () => deferred !== null;
+
+// shows the browser's install question; true when the user accepted
+export const promptInstall = async () => {
+  if (!deferred) return false;
+  const event = deferred;
+  deferred = null;
+  tell();
+  event.prompt();
+  const choice = await event.userChoice;
+  return choice?.outcome === "accepted";
+};
+
+export const isIos = (userAgent = "") => /iphone|ipad|ipod/i.test(userAgent);
+
+// already opened as an installed app
+export const isStandalone = (win = typeof window !== "undefined" ? window : undefined) =>
+  Boolean(win?.matchMedia?.("(display-mode: standalone)")?.matches || win?.navigator?.standalone);
+
+export const DISMISS_KEY = "installDismissed";
+
+// what the install banner shows: "prompt" (a button), "ios" (how to add it), or null
+export const installBannerFor = ({ canPrompt, ios, standalone, dismissed }) => {
+  if (standalone || dismissed) return null;
+  if (canPrompt) return "prompt";
+  if (ios) return "ios";
+  return null;
+};

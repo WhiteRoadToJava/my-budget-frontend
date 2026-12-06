@@ -5,6 +5,8 @@ import { getUserMenuItems } from "../../utils/user/getUserMenuItem.jsx";
 import i18n from "../../configuration/i18n.js";
 import NavBar from "../NavBar.jsx";
 import SubscriptionBanner from "./SubscriptionBanner.jsx";
+import OfflineBanner from "../pwa/OfflineBanner.jsx";
+import InstallBanner from "../pwa/InstallBanner.jsx";
 import styles from "../../styles/layout/layout.module.scss";
 import { useLanguageSync } from "../../hooks/useLanguageSync.js";
 import { useCurrencies } from "../../hooks/useCurrencies.js";
@@ -70,7 +72,9 @@ const UserLayout = () => {
             />
           </header>
           <main className={styles.mainContent}>
+            <OfflineBanner />
             <SubscriptionBanner />
+            <InstallBanner />
             <Outlet />
           </main>
         </div>
