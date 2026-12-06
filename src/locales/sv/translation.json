@@ -625,7 +625,8 @@
     "label": "Byt språk"
   },
   "report": {
-    "downloadCsv": "Ladda ner CSV", "print": "Skriv ut / spara som PDF",
+    "downloadCsv": "Ladda ner CSV",
+    "print": "Skriv ut / spara som PDF",
     "title": "Rapporter",
     "period": "Period",
     "openCategory": "Öppna kategorin",
@@ -816,7 +817,7 @@
     "previous": "Föregående",
     "next": "Nästa",
     "pageOf": "Sida {{page}} av {{pages}}",
-        "limits": {
+    "limits": {
       "title": "Gränser",
       "hint": "Hur många av varje sak användaren får ha. Ett tomt fält behåller standardgränsen som alla har (visas i grått). Gränsen räknar allt användaren har nu, så en användare med 83 konton behöver mer än 83 för att lägga till ett.",
       "what": "Gräns",
@@ -828,7 +829,14 @@
       "saved": "Gränserna har sparats.",
       "saveError": "Gränserna kunde inte sparas.",
       "wrong": "Skriv ett heltal från 0 till {{max}}, eller lämna fältet tomt.",
-      "keys": { "accounts": "Konton", "categories": "Kategorier", "schedules": "Scheman", "debts": "Skulder", "projects": "Projekt", "writesPerDay": "Ändringar per dag" }
+      "keys": {
+        "accounts": "Konton",
+        "categories": "Kategorier",
+        "schedules": "Scheman",
+        "debts": "Skulder",
+        "projects": "Projekt",
+        "writesPerDay": "Ändringar per dag"
+      }
     },
     "stats": {
       "users": "Alla användare",
@@ -1442,5 +1450,29 @@
       "partial": "{{amount}} kvar",
       "unpaid": "Obetald"
     }
+  },
+  "scheduleForm": {
+    "new": {
+      "INCOMSE": "Ny schemalagd inkomst",
+      "EXPENSE": "Ny schemalagd utgift",
+      "TRANSFER": "Ny schemalagd överföring",
+      "DEBT_PAYMENT": "Ny skuldbetalning"
+    },
+    "edit": "Ändra schema",
+    "firstDate": "Första datum",
+    "accountRequired": "Välj kontot.",
+    "destinationRequired": "Välj mottagande konto.",
+    "intervalRequired": "Välj hur ofta det körs.",
+    "noPastDate": "Första datumet kan inte vara i det förflutna.",
+    "intervals": {
+      "DAILY": "Dagligen",
+      "WEEKLY": "Varje vecka",
+      "MONTHLY": "Varje månad",
+      "YEARLY": "Varje år"
+    },
+    "fromAccount": "Från konto",
+    "toAccount": "Till konto",
+    "amountSent": "Belopp som skickas",
+    "amountReceived": "Belopp som tas emot"
   }
 }

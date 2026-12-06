@@ -1,20 +1,17 @@
 import React, { useEffect, useState } from "react";
 import Row from "./Row";
 import styles from "../../styles/components/schedule/sechedule.module.scss";
-import CreateScheduledIncome from "./CreateScheduledIncome";
 import Button from "../btns/Button";
 import PlusIcon from "../icons/btns/PlusIcon";
 import { useQuery } from "@tanstack/react-query";
 import { getAccounts } from "../../api/accountService";
-import CreateScheduledExpense from "./CreateScheduledExpense";
-import CreateScheduledTransfer from "./CreateScheduledTransfer";
+import ScheduleForm from "./ScheduleForm";
 import ScheduleInfo from "./ScheduleInfo";
 import i18n from "../../configuration/i18n";
 
 const SchedulesComponent = ({ schedules }) => {
-  const [createScheduledIncome, setCreateScheduledIncome] = useState(false);
-  const [createscheduledExpense, setCreatescheduledExpense] = useState(false);
-  const [createScheduledTransfer, setCreateScheduledTransfer] = useState(false);
+  // the type of the new schedule being made (INCOMSE, EXPENSE, TRANSFER), or null
+  const [newType, setNewType] = useState(null);
   const [selectedschedule, setSelectedschedule] = useState(null);
   const [scheduleList, setSchedulesList] = useState([]);
   // Deliberate: mirrors the `schedules` prop into local state. This is a pure
@@ -60,19 +57,19 @@ const SchedulesComponent = ({ schedules }) => {
             variant="primary"
             text={i18n.t("buttons.createIncomse")}
             Icon={PlusIcon}
-            onClick={() => setCreateScheduledIncome(true)}
+            onClick={() => setNewType("INCOMSE")}
           />
           <Button
             variant="cancel"
             text={i18n.t("buttons.createExpense")}
             Icon={PlusIcon}
-            onClick={() => setCreatescheduledExpense(true)}
+            onClick={() => setNewType("EXPENSE")}
           />
           <Button
             variant="blue"
             text={i18n.t("buttons.createTransfer")}
             Icon={PlusIcon}
-            onClick={() => setCreateScheduledTransfer(true)}
+            onClick={() => setNewType("TRANSFER")}
           />
         </div>
       </div>
@@ -101,31 +98,18 @@ const SchedulesComponent = ({ schedules }) => {
         )}
       </div>
 
-      <CreateScheduledIncome
-        isOpen={createScheduledIncome}
-        isClose={() => setCreateScheduledIncome(false)}
-        transactionType="INCOMSE"
-        accounts={accounts}
-      />
-
-      <CreateScheduledExpense
-        isOpen={createscheduledExpense}
-        isClose={() => setCreatescheduledExpense(false)}
-        transactionType="EXPENSE"
-        accounts={accounts}
-      />
-
-      <CreateScheduledTransfer
-        isOpen={createScheduledTransfer}
-        isClose={() => setCreateScheduledTransfer(false)}
-        accounts={accounts}
-      />
+      {newType && (
+        <ScheduleForm
+          type={newType}
+          accounts={accounts?.accounts ?? []}
+          onClose={() => setNewType(null)}
+        />
+      )}
 
       <ScheduleInfo
         isOpen={!!selectedschedule}
         onClose={() => setSelectedschedule(null)}
         schedule={selectedschedule || {}}
-        accounts={accounts}
       />
     </div>
   );
