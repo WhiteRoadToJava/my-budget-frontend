@@ -176,12 +176,14 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
               <Button
                 variant="primary"
                 text={
-                  nutation.isPending
+                  imageUploading
+                    ? i18n.t("imageUpload.uploading")
+                    : nutation.isPending
                     ? i18n.t("buttons.loading")
                     : i18n.t("buttons.updateIncomse")
                 }
-                disabled={nutation.isPending || imageUploading}
                 type="submit"
+                disabled={nutation.isPending || imageUploading}
                 onClick={handleUpdateIncomse}
               />
               <Button

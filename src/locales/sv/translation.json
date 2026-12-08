@@ -1,10 +1,10 @@
 {
-    "imageUpload": {
-    "uploading": "Uploading the image…",
-    "errorNetwork": "The image was not uploaded. Check your connection and try again",
-    "errorTooLarge": "The image is larger than 10MB",
-    "errorMissing": "The receipt image could not be opened",
-    "errorNotImage": "This file is not an image"
+  "imageUpload": {
+    "uploading": "Laddar upp bilden…",
+    "errorNetwork": "Bilden laddades inte upp. Kontrollera anslutningen och försök igen",
+    "errorTooLarge": "Bilden är större än 10MB",
+    "errorMissing": "Kvittobilden kunde inte öppnas",
+    "errorNotImage": "Filen är inte en bild"
   },
   "notifications": {
     "title": "Aviseringar",
