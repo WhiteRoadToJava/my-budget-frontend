@@ -58,10 +58,23 @@ export const partnerRowKind = (row) => {
 
 // the row of a transfer that is the partner's side: what he sent (capital) or got (distribution);
 // the other rows of the same transfer (the other account, fees) are not his
-const isPartnerSide = (t) => {
+export const isPartnerSide = (t) => {
   if (t.partnerRole === "CAPITAL") return t.type === "out-transfer";
   if (t.partnerRole === "DISTRIBUTION") return t.type === "in-transfer";
   return t.type === "incomse" || t.type === "expense";
+};
+
+// What a project row is for its partners, for the transaction details:
+// { kind, name } when the row is a partner's side (kind: took, paid, capital, distribution),
+// or null when it belongs to no partner (the other side of his transfer and its fees too).
+export const rowPartner = (row, project) => {
+  if (!row?.partnerId || !isPartnerSide(row)) return null;
+  const name = project?.partners?.find((p) => p.id === row.partnerId)?.name ?? null;
+  const kind =
+    row.partnerRole === "CAPITAL" ? "capital"
+      : row.partnerRole === "DISTRIBUTION" ? "distribution"
+        : row.type === "expense" ? "paid" : "took";
+  return { kind, name };
 };
 
 // a partner's rows in one project, oldest first (for his statement); cancelled rows and

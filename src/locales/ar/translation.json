@@ -632,7 +632,18 @@
     "amountReceived": "المبلغ المستلَم(الزبون)",
     "exchangeRate": "أسعار الصرف",
     "sendFee": "عمولة الإرسال(الشركة)",
-    "receiveFee": "عمولة الاستلام(الزبون)"
+    "receiveFee": "عمولة الاستلام(الزبون)",
+    "project": "المشروع",
+    "projectDeleted": "مشروع محذوف",
+    "partner": "الشريك",
+    "noPartner": "لا يخص شريكاً",
+    "partnerDeleted": "شريك محذوف",
+    "partnerKinds": {
+      "took": "{{name}} (أخذه بنفسه)",
+      "paid": "{{name}} (دفعه بنفسه)",
+      "capital": "{{name}} (وضعه رأس مال)",
+      "distribution": "{{name}} (دُفع له من حصته)"
+    }
   },
   "updateTransfer": {
     "title": "تحديث التحويل",
