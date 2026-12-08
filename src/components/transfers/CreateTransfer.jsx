@@ -89,6 +89,8 @@ const TransferForm = ({
   }));
   const [fees, setFees] = useState(() => initialFees ?? emptyFees());
   const [image, setImage] = useState(null);
+  // the save button waits for the image, or the row is saved without it
+  const [imageUploading, setImageUploading] = useState(false);
   const [date, setDate] = useState(todayString);
   const [error, setError] = useState(null);
   const [savedRate, setSavedRate] = useState(null);
@@ -483,7 +485,7 @@ const TransferForm = ({
           value={transferData.description || ""}
           onChange={(e) => set({ description: e.target.value })}
         />
-        <ImagePicker onImageChange={setImage} />
+        <ImagePicker onImageChange={setImage} onUploadingChange={setImageUploading} />
 
         {error && (
           <p className={sheet.error} role="alert">
@@ -502,11 +504,13 @@ const TransferForm = ({
             variant="primary"
             type="submit"
             text={
-              mutation.isPending
+              imageUploading
+                    ? i18n.t("imageUpload.uploading")
+                    : mutation.isPending
                 ? i18n.t("buttons.processing")
                 : i18n.t("buttons.createTransfer")
             }
-            disabled={mutation.isPending}
+            disabled={mutation.isPending || imageUploading}
           />
         </div>
       </form>

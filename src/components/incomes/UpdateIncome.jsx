@@ -27,6 +27,8 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
     image: null,
   });
   const [imageUrls, setImageUrls] = useState(null);
+  // the save button waits for the image, or the row is saved without it
+  const [imageUploading, setImageUploading] = useState(false);
   const [error, setError] = useState({ hasError: false, message: "" });
   const queryClient = useQueryClient();
   // the record's account, for the currencies it can be in
@@ -163,7 +165,7 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
               />
             </div>
             <div>
-              <ImagePicker onImageChange={setImageUrls} />
+              <ImagePicker onImageChange={setImageUrls} onUploadingChange={setImageUploading} />
             </div>
             <div>
               {error.hasError && (
@@ -174,11 +176,14 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
               <Button
                 variant="primary"
                 text={
-                  nutation.isPending
+                  imageUploading
+                    ? i18n.t("imageUpload.uploading")
+                    : nutation.isPending
                     ? i18n.t("buttons.loading")
                     : i18n.t("buttons.updateIncomse")
                 }
                 type="submit"
+                disabled={nutation.isPending || imageUploading}
                 onClick={handleUpdateIncomse}
               />
               <Button

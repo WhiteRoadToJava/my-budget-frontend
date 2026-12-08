@@ -37,6 +37,8 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
     costAmount: "",
   });
   const [imageUrls, setImageUrls] = useState(null);
+  // the save button waits for the image, or the row is saved without it
+  const [imageUploading, setImageUploading] = useState(false);
   const [date, setDate] = useState(todayString);
 
   const [error, setError] = useState({ hasError: false, message: "" });
@@ -176,18 +178,20 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
               )}
             </div>
             <div>
-              <ImagePicker onImageChange={setImageUrls} />
+              <ImagePicker onImageChange={setImageUrls} onUploadingChange={setImageUploading} />
             </div>
             <div className={styles.buttonContainer}>
               <Button
                 variant="primary"
                 text={
-                  mutation.isPending
+                  imageUploading
+                    ? i18n.t("imageUpload.uploading")
+                    : mutation.isPending
                     ? i18n.t("buttons.loading")
                     : i18n.t("buttons.createExpense")
                 }
                 type="submit"
-                disabled={mutation.isPending}
+                disabled={mutation.isPending || imageUploading}
               />
               <Button
                 variant="cancel"

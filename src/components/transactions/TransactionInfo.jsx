@@ -21,6 +21,7 @@ import {
 } from "../../utils/transactions/duplicate.js";
 import { useCategories } from "../../hooks/useCategories";
 import CategoryIcon from "../categories/CategoryIcon";
+import { useImageUrl } from "../../hooks/useImageUrl";
 import transferIcon from "../../assiets/categories/icons/currency.svg";
 import {
   belongsToDebt,
@@ -349,6 +350,7 @@ const TransactionInfo = ({ isOpen, onClose, accounts, transaction }) => {
       ].filter(Boolean);
 
   const hasImage = transaction?.image?.url;
+  const image = useImageUrl(isOpen ? transaction?.image?.url : null);
 
   return (
     <>
@@ -365,18 +367,17 @@ const TransactionInfo = ({ isOpen, onClose, accounts, transaction }) => {
         error={error}
         actions={actions}
       >
-        {hasImage && (
+        {hasImage && image.src && (
           <button
             type="button"
             className={detailsStyles.image}
-            onClick={() =>
-              window.open(transaction.image.url, "_blank", "noopener")
-            }
+            onClick={() => window.open(image.src, "_blank", "noopener")}
             aria-label={i18n.t("transactionDetails.openImage")}
           >
-            <img src={transaction.image.url} alt="" />
+            <img src={image.src} alt="" />
           </button>
         )}
+        {hasImage && image.failed && <p role="alert">{i18n.t("imageUpload.errorMissing")}</p>}
       </DetailsSheet>
 
       {isTransfer && (
