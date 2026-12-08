@@ -614,7 +614,18 @@
     "amountReceived": "Mottaget belopp",
     "exchangeRate": "Växelkurs",
     "sendFee": "Avgift vid sändning",
-    "receiveFee": "Avgift vid mottagning"
+    "receiveFee": "Avgift vid mottagning",
+    "project": "Projekt",
+    "projectDeleted": "Borttaget projekt",
+    "partner": "Delägare",
+    "noPartner": "Hör inte till någon delägare",
+    "partnerDeleted": "Borttagen delägare",
+    "partnerKinds": {
+      "took": "{{name}} (tog det själv)",
+      "paid": "{{name}} (betalade själv)",
+      "capital": "{{name}} (insatt kapital)",
+      "distribution": "{{name}} (utbetalt från hans andel)"
+    }
   },
   "updateTransfer": {
     "title": "Uppdatera överföring",

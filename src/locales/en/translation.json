@@ -639,7 +639,18 @@
     "amountReceived": "Amount received",
     "exchangeRate": "Exchange rate",
     "sendFee": "Sending fee",
-    "receiveFee": "Receiving fee"
+    "receiveFee": "Receiving fee",
+    "project": "Project",
+    "projectDeleted": "Deleted project",
+    "partner": "Partner",
+    "noPartner": "Not a partner's",
+    "partnerDeleted": "Deleted partner",
+    "partnerKinds": {
+      "took": "{{name}} (took it himself)",
+      "paid": "{{name}} (paid it himself)",
+      "capital": "{{name}} (put in as capital)",
+      "distribution": "{{name}} (paid to him from his share)"
+    }
   },
   "updateTransfer": {
     "title": "Update Transfer",
