@@ -38,6 +38,10 @@ export const downloadPartnerStatementPdf = async (projectId, partnerId, lang) =>
 export const updateClients = async (id, clients) =>
   (await api.put(`/user/projects/${id}/clients`, clients)).data;
 
+// the app opened WhatsApp with a reminder for this client; the server remembers when
+export const markClientReminded = async (id, clientId) =>
+  (await api.post(`/user/projects/${id}/clients/${clientId}/reminded`)).data;
+
 // the whole items list: [{ id?, name, unit, unitLabel?, currency, price? }]; one with sales cannot be removed (409)
 export const updateItems = async (id, items) =>
   (await api.put(`/user/projects/${id}/items`, items)).data;

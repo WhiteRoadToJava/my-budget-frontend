@@ -37,7 +37,9 @@
       "subscriptionEnded": "Your subscription ended on {{date}}. Renew it to keep full access.",
       "passwordChanged": "Your password was changed. If it was not you, change it now.",
       "accountLocked": "Logging in was locked for {{minutes}} min after wrong passwords. If it was not you, change your password.",
-      "unknown": "New notification"
+      "unknown": "New notification",
+      "clientPaymentDue": "Tomorrow {{name}} ({{project}}) should pay: {{money}}. Send a reminder?",
+      "clientPaymentLate": "{{name}} ({{project}}) did not pay on time: {{money}} still due."
     }
   },
   "seo": {
@@ -1475,7 +1477,13 @@
       "paid": "Paid",
       "partial": "{{amount}} left",
       "unpaid": "Not paid"
-    }
+    },
+    "dueDate": "Due date",
+    "dueDateHint": "Optional: when he should pay. You get a notification the day before, and the day after if he has not paid.",
+    "late": "late",
+    "dueToday": "today",
+    "remind": "Remind on WhatsApp",
+    "remindedOn": "Reminded {{date}}"
   },
   "scheduleForm": {
     "new": {
@@ -1643,5 +1651,13 @@
       "network": "No connection to the server. Nothing was saved.",
       "undo": "The import could not be undone. Try again."
     }
+  },
+  "reminder": {
+    "hello": "Hello {{name}},",
+    "owed": "A friendly reminder about {{project}}: you still owe {{amount}}.",
+    "lastPayment": "Your last payment: {{amount}} on {{date}}.",
+    "due": "Payment date: {{date}}.",
+    "wasDue": "The payment date was {{date}}.",
+    "thanks": "Thank you!"
   }
 }

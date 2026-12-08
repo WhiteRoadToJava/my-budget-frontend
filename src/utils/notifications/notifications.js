@@ -34,6 +34,10 @@ const TEXTS = {
     t("notifications.text.subscriptionEnded", { date: dayLabel(p.endsAt, language) }),
   PASSWORD_CHANGED: (p, t) => t("notifications.text.passwordChanged"),
   ACCOUNT_LOCKED: (p, t) => t("notifications.text.accountLocked", { minutes: p.minutes ?? "" }),
+  CLIENT_PAYMENT_DUE: (p, t) =>
+    t("notifications.text.clientPaymentDue", { name: p.name, project: p.project, money: money(p, t) }),
+  CLIENT_PAYMENT_LATE: (p, t) =>
+    t("notifications.text.clientPaymentLate", { name: p.name, project: p.project, money: money(p, t) }),
 };
 
 export const notificationText = (notification, t, language) => {
@@ -44,7 +48,8 @@ export const notificationText = (notification, t, language) => {
 // the colour of the dot: good news, a heads-up, or something to look at
 export const notificationTone = (type) => {
   if (type === "SCHEDULE_DONE" || type === "DEBT_FINISHED") return "good";
-  if (type === "SCHEDULE_TOMORROW" || type === "SUBSCRIPTION_ENDING" || type === "PASSWORD_CHANGED") return "info";
+  if (type === "SCHEDULE_TOMORROW" || type === "SUBSCRIPTION_ENDING" || type === "PASSWORD_CHANGED"
+    || type === "CLIENT_PAYMENT_DUE") return "info";
   return "alert";
 };
 

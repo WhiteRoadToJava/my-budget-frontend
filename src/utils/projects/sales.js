@@ -9,10 +9,12 @@ export const round2 = (value) => Math.round(value * 100) / 100;
 
 // ---------- clients ----------
 
-export const emptyClient = () => ({ id: "", name: "", phone: "", notes: "" });
+export const emptyClient = () => ({ id: "", name: "", phone: "", notes: "", dueDate: "" });
 
 export const clientRowsOf = (project) =>
-  (project?.clients ?? []).map((c) => ({ id: c.id, name: c.name, phone: c.phone ?? "", notes: c.notes ?? "" }));
+  (project?.clients ?? []).map((c) => ({
+    id: c.id, name: c.name, phone: c.phone ?? "", notes: c.notes ?? "", dueDate: c.dueDate ? String(c.dueDate).slice(0, 10) : "",
+  }));
 
 // "" when the list can be saved, else an i18n key (the server checks the same)
 export const validateClients = (rows = []) => {
@@ -26,7 +28,10 @@ export const validateClients = (rows = []) => {
 };
 
 export const toClientRequests = (rows = []) =>
-  rows.map((r) => ({ id: r.id || null, name: text(r.name), phone: text(r.phone) || null, notes: text(r.notes) || null }));
+  rows.map((r) => ({
+    id: r.id || null, name: text(r.name), phone: text(r.phone) || null, notes: text(r.notes) || null,
+    dueDate: r.dueDate || null,
+  }));
 
 // ---------- items ----------
 

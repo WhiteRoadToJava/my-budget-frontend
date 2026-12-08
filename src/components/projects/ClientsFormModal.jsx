@@ -58,6 +58,9 @@ const ClientsFormModal = ({ project, onClose }) => {
               </div>
               <FormInput label={i18n.t("sales.notes")} name={`notes-${index}`} value={row.notes} maxLength={500}
                 onChange={(e) => change(index, "notes", e.target.value)} />
+              <FormInput label={i18n.t("sales.dueDate")} name={`due-${index}`} type="date" value={row.dueDate ?? ""}
+                onChange={(e) => change(index, "dueDate", e.target.value)} />
+              <p className={formStyles.hint}>{i18n.t("sales.dueDateHint")}</p>
               <button type="button" className={styles.linkButton}
                 onClick={() => setRows((prev) => prev.filter((_, i) => i !== index))}>
                 {i18n.t("sales.remove")}
