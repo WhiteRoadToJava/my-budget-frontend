@@ -1,6 +1,9 @@
 // "Install the app": Android and desktop Chrome/Edge give an install prompt
 // (beforeinstallprompt); iPhone Safari has none, the user adds it from the Share menu.
 
+// set when the browser says the app was installed (the quick start card ticks its step)
+export const INSTALLED_KEY = "appInstalled";
+
 let deferred = null;
 const listeners = new Set();
 const tell = () => listeners.forEach((l) => l());
@@ -14,6 +17,11 @@ if (typeof window !== "undefined") {
   });
   window.addEventListener("appinstalled", () => {
     deferred = null;
+    try {
+      localStorage.setItem(INSTALLED_KEY, "1");
+    } catch {
+      // private mode: the quick start just keeps the step open
+    }
     tell();
   });
 }

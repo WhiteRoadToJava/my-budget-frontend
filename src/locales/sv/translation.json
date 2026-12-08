@@ -115,7 +115,8 @@
     "settings": "Inställningar",
     "exchangeRates": "Växelkurser",
     "support": "Support",
-    "projects": "Projekt"
+    "projects": "Projekt",
+    "guide": "Så fungerar det"
   },
   "support": {
     "title": "Support",
@@ -140,7 +141,203 @@
     "tooLong": "Högst {{count}} tecken.",
     "guideTitle": "Användarguide",
     "guideHint": "Steg-för-steg-guider: kundskulder och delbetalningar, projektvinst och delägare, konton i flera valutor och PDF-utdrag (på arabiska än så länge).",
-    "guideLink": "Öppna guiden"
+    "guideLink": "Utförliga artiklar (på arabiska)",
+    "guideInApp": "Så fungerar det"
+  },
+  "guide": {
+    "title": "Så fungerar det",
+    "hint": "En kort guide till varje del av MyBudget. Tryck på ett ämne för att öppna det.",
+    "search": "Sök i guiden",
+    "searchPlaceholder": "Till exempel: överföring, skuld, annullera",
+    "noMatch": "Inget ämne matchar ”{{query}}”.",
+    "openPage": "Öppna sidan",
+    "readMore": "Läs mer (på arabiska)",
+    "notFoundTitle": "Hittade du inte svaret?",
+    "notFoundText": "Skriv till oss så svarar vi på WhatsApp.",
+    "askUs": "Fråga oss",
+    "sections": {
+      "start": {
+        "title": "Kom igång",
+        "intro": "Några steg för att börja följa dina pengar.",
+        "steps": [
+          "Skapa ditt första konto under ”Konton”: kontanter, bank, kort eller en kund. Ange saldot i dag.",
+          "Under ”Inställningar” väljer du basvaluta, språk och standardkonto.",
+          "Registrera din första utgift eller inkomst under ”Transaktioner”.",
+          "Installera appen på telefonen så öppnas den som en app, även utan internet."
+        ]
+      },
+      "accounts": {
+        "title": "Konton och valutor",
+        "intro": "Ett konto är en plats med pengar: kontanter, bank, kort eller en kund du gör affärer med. Ett konto kan ha flera valutor, var och en med sitt saldo.",
+        "steps": [
+          "Tryck på ”Lägg till konto” och ange namn, startsaldo och valuta.",
+          "Typen ”Privat” är för dina egna pengar, ”Företag” för en verksamhet eller gemensamma pengar.",
+          "Öppna ett konto för att se saldot i varje valuta och dess transaktioner.",
+          "Arkivera ett konto du inte längre använder i stället för att radera det, så finns transaktionerna kvar."
+        ]
+      },
+      "transactions": {
+        "title": "Inkomster och utgifter",
+        "intro": "Alla pengar som kommer in på eller går ut från ett konto.",
+        "steps": [
+          "Under ”Transaktioner” trycker du på ”Skapa inkomst” eller ”Skapa utgift”.",
+          "Välj konto och valuta, ange beloppet och välj en kategori.",
+          "Datumet är i dag som standard; du kan välja en tidigare dag.",
+          "Lägg till en beskrivning och en bild på kvittot om du vill, och spara.",
+          "Tryck på en transaktion för att se detaljer, ändra eller kopiera den."
+        ],
+        "tip": "Kalendern på transaktionssidan visar varje dags transaktioner."
+      },
+      "transfers": {
+        "title": "Överföringar och växling",
+        "intro": "En överföring flyttar pengar från ett konto till ett annat, även mellan två valutor.",
+        "steps": [
+          "Tryck på ”Skapa överföring” och välj från- och tillkonto.",
+          "Ange skickat belopp och, om valutorna skiljer sig, växelkursen; mottaget belopp räknas ut.",
+          "För att växla inom ett konto (till exempel dollar till pund) väljer du samma konto på båda sidor med två olika valutor.",
+          "Lägg till avgift för att skicka eller ta emot om det finns, i sin valuta och från kontot som betalar."
+        ],
+        "tip": "Överföringar mellan dina egna konton räknas inte som inkomst eller utgift i rapporterna; avgifterna gör det."
+      },
+      "cancel": {
+        "title": "Annullera en transaktion",
+        "intro": "Att annullera raderar inte transaktionen: den står kvar på sitt datum och en motrad återför beloppet, så saldohistoriken stämmer.",
+        "steps": [
+          "Öppna transaktionen och tryck på ”Annullera transaktionen”.",
+          "Välj datum för annulleringen och, om du vill, en orsak.",
+          "För att ändra en annullerad transaktion återställer du den först och ändrar den sedan."
+        ]
+      },
+      "categories": {
+        "title": "Kategorier",
+        "intro": "En kategori visar vart pengarna gick eller var de kom ifrån: mat, boende, lön… Du börjar med färdiga kategorier och ändrar dem som du vill.",
+        "steps": [
+          "Öppna ”Kategorier” under ”Inställningar”.",
+          "Lägg till en kategori med namn och emoji, eller byt namn på en färdig.",
+          "Dölj kategorier du inte behöver. En kategori som används i transaktioner döljs i stället för att raderas.",
+          "Sortera kategorierna så att de viktigaste kommer först i formulären."
+        ]
+      },
+      "debts": {
+        "title": "Skulder",
+        "intro": "Vad andra är skyldiga dig och vad du är skyldig dem, i valfri valuta, med det som återstår.",
+        "steps": [
+          "Under ”Skulder” trycker du på ”Lägg till skuld”: namn, riktning (skyldig mig eller jag är skyldig), valuta och belopp.",
+          "Registrera varje betalning med ”Lägg till transaktion”; det återstående beloppet uppdateras.",
+          "För avbetalningar lägger du till en ”Återkommande betalning”: den registreras själv varje period och slutar när skulden är betald."
+        ],
+        "tip": "Du behöver ett aktivt konto i skuldens valuta."
+      },
+      "schedules": {
+        "title": "Planering",
+        "intro": "En återkommande inkomst, utgift eller överföring, som lön eller hyra, registreras själv när den förfaller.",
+        "steps": [
+          "Under ”Planering” skapar du ett schema och väljer typ, konto och belopp.",
+          "Välj hur ofta (dagligen, varje vecka, månad eller år) och första datum.",
+          "Ett månadsschema behåller sin dag: den 31:a blir den 28:e i februari och den 31:a igen i mars.",
+          "Du får en avisering när ett schema körs, och du kan pausa eller ändra det när du vill."
+        ]
+      },
+      "reports": {
+        "title": "Rapporter och kontoutdrag",
+        "intro": "Se hur mycket som kom in och gick ut, vart pengarna tog vägen, och skicka ett kontoutdrag till en kund.",
+        "steps": [
+          "Under ”Reporter” väljer du period, valuta och ett konto eller alla.",
+          "Du ser inkomster, utgifter och netto, jämförelsen med föregående period och utgifter per kategori.",
+          "Tryck på en kategori för att se dess transaktioner och hur den ändras månad för månad.",
+          "Ladda ner rapporten som CSV, eller skriv ut den och spara som PDF.",
+          "Kontoutdrag: öppna kontot, tryck på ”Dela”, välj period och skicka som text på WhatsApp eller som PDF."
+        ]
+      },
+      "exchangeRates": {
+        "title": "Växelkurser",
+        "intro": "Appen sparar den senaste kursen du använt för varje valutapar.",
+        "steps": [
+          "Öppna ”Växelkurser” under ”Inställningar”.",
+          "Varje överföring mellan två valutor uppdaterar kursen automatiskt.",
+          "Du kan lägga till en kurs själv, till exempel dagens marknadskurs."
+        ]
+      },
+      "projects": {
+        "title": "Projekt",
+        "intro": "För pengar som hör till något som ger vinst: en bil till salu, en grävmaskin som hyrs per timme, varuhandel eller mark med delägare. Pengarna stannar på dina konton; projektet samlar det som hör till det.",
+        "steps": [
+          "Slå på projekt under ”Inställningar” → ”Inställningar” → ”Projekt”.",
+          "Skapa ett projekt och välj det sedan i formuläret för inkomst, utgift eller överföring.",
+          "Projektsidan visar kostnader, intäkter och vinst per valuta, kunder och försäljning, lager och delägare.",
+          "Skicka ett kundutdrag eller projektrapporten som PDF eller på WhatsApp, och påminn en kund om vad den är skyldig med ”Påminn på WhatsApp”.",
+          "Stäng projektet när det är klart; du kan öppna det igen."
+        ]
+      },
+      "offline": {
+        "title": "I telefonen och utan internet",
+        "intro": "Installera MyBudget på telefonen så öppnas den som en app och fungerar även när internet är nere.",
+        "steps": [
+          "Tryck på ”Installera” när det föreslås. På iPhone: ”Dela” och sedan ”Lägg till på hemskärmen”.",
+          "Utan internet ser du de senaste uppgifterna som sparats på enheten.",
+          "Inkomster, utgifter och överföringar sparas utan internet som ”väntar på att skickas” och skickas själva när du är online igen.",
+          "Skulder, scheman, ändringar och borttagningar kräver internet.",
+          "För aviseringar i telefonen slår du på dem på sidan ”Aviseringar”."
+        ]
+      },
+      "notifications": {
+        "title": "Aviseringar",
+        "intro": "Klockan överst berättar vad som hänt av sig självt och vad som behöver din uppmärksamhet.",
+        "steps": [
+          "Ett schema har körts eller misslyckats, och ett schema som körs i morgon.",
+          "En påminnelse innan prenumerationen tar slut.",
+          "Säkerhetsvarningar, till exempel byte av lösenord.",
+          "Aviseringar sparas i 90 dagar."
+        ]
+      },
+      "settings": {
+        "title": "Inställningar och prenumeration",
+        "intro": "Dina uppgifter, preferenser och prenumeration på ett ställe.",
+        "steps": [
+          "Profil: namn och telefon.",
+          "Säkerhet: byt lösenord.",
+          "Preferenser: språk, basvaluta, veckans första dag, standardkonto och att slå på projekt.",
+          "Data: ladda ner alla dina transaktioner som en CSV-fil som öppnas i Excel, eller importera transaktioner från en fil.",
+          "Prenumeration: du börjar med en provperiod och förnyar sedan via WhatsApp. När den har gått ut ser du dina uppgifter men kan inte lägga till något förrän du förnyar."
+        ]
+      },
+      "import": {
+        "title": "Importera från en fil",
+        "intro": "Hämta inkomster och utgifter från Excel eller en CSV-fil, till exempel från ditt gamla kassahäfte, på några minuter.",
+        "steps": [
+          "Under ”Inställningar” → ”Data” trycker du på ”Importera från en fil”.",
+          "Välj en CSV- eller Excelfil med en rad per inkomst eller utgift, högst 1000 rader.",
+          "Kontrollera vilken kolumn som innehåller datum, belopp, konto och kategori.",
+          "Koppla varje konto och kategori i filen till ett av dina.",
+          "Granska raderna och eventuella dubbletter och importera: alla rader sparas eller ingen, och hela importen kan ångras."
+        ],
+        "tip": "Överföringar och skulder importeras inte i den här versionen."
+      }
+    },
+    "help": "Hjälp för den här sidan",
+    "fullGuide": "Hela guiden",
+    "hintLink": "Hur fungerar det?",
+    "kicker": "Så fungerar det"
+  },
+  "quickStart": {
+    "title": "Kom igång i 5 steg",
+    "progress": "{{done}} av {{total}}",
+    "done": "klart",
+    "hide": "Dölj det här kortet",
+    "steps": {
+      "account": "Skapa ditt första konto: kontanter, bank eller en kund",
+      "baseCurrency": "Välj din basvaluta",
+      "firstTransaction": "Registrera din första inkomst eller utgift",
+      "install": "Installera appen på telefonen",
+      "guide": "Läs ”Så fungerar det”"
+    },
+    "go": {
+      "account": "Skapa ett konto",
+      "baseCurrency": "Välj valuta",
+      "firstTransaction": "Registrera nu",
+      "install": "Hur installerar jag den?",
+      "guide": "Öppna guiden"
+    }
   },
   "sidebar": {
     "logout": "Logga ut",

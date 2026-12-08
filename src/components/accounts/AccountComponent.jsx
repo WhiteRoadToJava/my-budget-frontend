@@ -8,6 +8,7 @@ import SearchInput from "../inputs/SearchInput";
 import { formatNumber } from "../../utils/formating";
 import { searchAccounts, splitAccounts, totalsByCurrency } from "../../utils/accounts/accountList";
 import i18n from "../../configuration/i18n";
+import GuideHint from "../guide/GuideHint";
 
 const AccountComponent = ({ accounts }) => {
   const [openCreateAccount, setOpenCreateAccount] = useState(false);
@@ -83,7 +84,10 @@ const AccountComponent = ({ accounts }) => {
           ))}
         </ul>
       ) : (
-        <p className={styles.empty}>{emptyText}</p>
+        <>
+          <p className={styles.empty}>{emptyText}</p>
+          {tab === "active" && !query.trim() && <GuideHint section="accounts" />}
+        </>
       )}
 
       <CreateAccount isOpen={openCreateAccount} isClose={() => setOpenCreateAccount(false)} />

@@ -8,6 +8,7 @@ import { getAccounts } from "../../api/accountService";
 import ScheduleForm from "./ScheduleForm";
 import ScheduleInfo from "./ScheduleInfo";
 import i18n from "../../configuration/i18n";
+import GuideHint from "../guide/GuideHint";
 
 const SchedulesComponent = ({ schedules }) => {
   // the type of the new schedule being made (INCOMSE, EXPENSE, TRANSFER), or null
@@ -94,7 +95,10 @@ const SchedulesComponent = ({ schedules }) => {
             />
           ))
         ) : (
-          <p className={styles.emptyState}>{i18n.t("messages.noSchedules")}</p>
+          <>
+            <p className={styles.emptyState}>{i18n.t("messages.noSchedules")}</p>
+            <GuideHint section="schedules" />
+          </>
         )}
       </div>
 

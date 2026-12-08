@@ -5,6 +5,7 @@ import Row from "../accounts/TransactionRow";
 import TransactionInfo from "../transactions/TransactionInfo";
 import { originalOf, rowKey } from "../../utils/transactions/transactionList";
 import i18n from "../../configuration/i18n";
+import GuideHint from "../guide/GuideHint";
 
 // the latest transactions; a click opens the usual details
 const RecentTransactions = ({ transactions, accounts, limit = 8 }) => {
@@ -20,7 +21,10 @@ const RecentTransactions = ({ transactions, accounts, limit = 8 }) => {
         <Link className={styles.link} to="/user/transactions">{i18n.t("overview.viewAll")}</Link>
       </div>
       {latest.length === 0 ? (
-        <p className={styles.empty}>{i18n.t("transactionsPage.empty")}</p>
+        <>
+          <p className={styles.empty}>{i18n.t("transactionsPage.empty")}</p>
+          <GuideHint section="start" />
+        </>
       ) : (
         <ul className={styles.list}>
           {latest.map((t) => (

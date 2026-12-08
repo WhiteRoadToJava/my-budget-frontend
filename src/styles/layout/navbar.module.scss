@@ -188,3 +188,20 @@
     font-size: variable.$font-sm;
   }
 }
+
+/* the narrowest phones (360px): everything in the bar a little tighter */
+@media (max-width: 400px) {
+  .navbarContainer {
+    padding-inline: 0.5rem 0.4rem;
+    gap: 0.25rem;
+  }
+
+  .iconsContainer {
+    gap: 0.25rem;
+  }
+
+  .chip {
+    padding-inline: 0.4rem;
+    font-size: 0.7rem;
+  }
+}

@@ -115,7 +115,8 @@
     "settings": "Settings",
     "exchangeRates": "Exchange rate",
     "support": "Support",
-    "projects": "Projects"
+    "projects": "Projects",
+    "guide": "How it works"
   },
   "support": {
     "title": "Support",
@@ -140,7 +141,203 @@
     "tooLong": "At most {{count}} characters.",
     "guideTitle": "User guide",
     "guideHint": "Step-by-step guides: client debts and part payments, project profit and partners, accounts in several currencies, and PDF statements (in Arabic for now).",
-    "guideLink": "Open the guide"
+    "guideLink": "Detailed articles (Arabic)",
+    "guideInApp": "How it works"
+  },
+  "guide": {
+    "title": "How it works",
+    "hint": "A short guide to every part of MyBudget. Tap a topic to open it.",
+    "search": "Search the guide",
+    "searchPlaceholder": "For example: transfer, debt, cancel",
+    "noMatch": "No topic matches “{{query}}”.",
+    "openPage": "Open the page",
+    "readMore": "Read more (Arabic)",
+    "notFoundTitle": "Didn't find the answer?",
+    "notFoundText": "Write to us and we answer on WhatsApp.",
+    "askUs": "Ask us",
+    "sections": {
+      "start": {
+        "title": "Getting started",
+        "intro": "A few steps to start following your money.",
+        "steps": [
+          "Create your first account under “Accounts”: cash, bank, card or a customer. Enter its balance today.",
+          "In “Settings” → “Preferences”, choose your base currency, language and default account.",
+          "Record your first expense or income under “Transactions”.",
+          "Install the app on your phone so it opens like an app, even offline."
+        ]
+      },
+      "accounts": {
+        "title": "Accounts and currencies",
+        "intro": "An account is a place that holds money: cash, a bank, a card, or a customer you deal with. One account can hold several currencies, each with its own balance.",
+        "steps": [
+          "Tap “Add Account” and enter the name, opening balance and currency.",
+          "Type “Personal” is for your own money, “Business” for a business or shared money.",
+          "Open an account to see the balance of each currency and its transactions.",
+          "Archive an account you no longer use instead of deleting it, so its transactions stay."
+        ]
+      },
+      "transactions": {
+        "title": "Income and expenses",
+        "intro": "Every amount that comes into or leaves an account.",
+        "steps": [
+          "Under “Transactions”, tap “Create Income” or “Create Expense”.",
+          "Choose the account and currency, enter the amount and pick a category.",
+          "The date is today by default; you can choose an earlier day.",
+          "Add a description and a photo of the receipt if you like, then save.",
+          "Tap any transaction to see its details, edit it or duplicate it."
+        ],
+        "tip": "The calendar on the transactions page shows the transactions of each day."
+      },
+      "transfers": {
+        "title": "Transfers and exchange",
+        "intro": "A transfer moves money from one account to another, even between two currencies.",
+        "steps": [
+          "Tap “Create Transfer” and choose the source and destination accounts.",
+          "Enter the amount sent and, if the currencies differ, the exchange rate; the amount received is calculated.",
+          "To exchange inside one account (dollars to pounds, for example), choose the same account on both sides with two different currencies.",
+          "Add a sending or receiving fee if there is one, in its currency and from the account that pays it."
+        ],
+        "tip": "Transfers between your own accounts are not counted as income or expenses in reports; fees are."
+      },
+      "cancel": {
+        "title": "Cancelling a transaction",
+        "intro": "Cancelling does not erase a transaction: it stays on its date and a reversing line returns its amount, so your balance history stays right.",
+        "steps": [
+          "Open the transaction and tap “Cancel transaction”.",
+          "Choose the cancellation date and, if you like, a reason.",
+          "To edit a cancelled transaction, restore it first, then edit it."
+        ]
+      },
+      "categories": {
+        "title": "Categories",
+        "intro": "A category says where money went or came from: food, housing, salary… You start with ready-made categories and change them as you like.",
+        "steps": [
+          "In “Settings”, open “Categories”.",
+          "Add a category with a name and an emoji, or rename a ready-made one.",
+          "Hide categories you don't need. A category used in transactions is hidden instead of deleted.",
+          "Order the categories so the most used come first in the forms."
+        ]
+      },
+      "debts": {
+        "title": "Debts",
+        "intro": "What others owe you and what you owe them, in any currency, with what is left.",
+        "steps": [
+          "Under “Debts”, tap “Add debt”: the name, the direction (owed to me or I owe), the currency and the amount.",
+          "Record every payment with “Add movement”; the remaining amount is updated.",
+          "For instalments add a “Recurring payment”: it is recorded by itself each period and stops when the debt is paid."
+        ],
+        "tip": "You need an active account in the debt's currency."
+      },
+      "schedules": {
+        "title": "Schedules",
+        "intro": "A repeating income, expense or transfer, such as salary or rent, recorded by itself when it is due.",
+        "steps": [
+          "Under “Schedule”, create a schedule and choose the type, the account and the amount.",
+          "Choose how often (daily, weekly, monthly, yearly) and the first date.",
+          "A monthly schedule keeps its day: the 31st becomes the 28th in February and the 31st again in March.",
+          "You get a notification when a schedule runs, and you can pause or edit it at any time."
+        ]
+      },
+      "reports": {
+        "title": "Reports and statements",
+        "intro": "See how much came in and went out, where the money went, and send a customer their statement.",
+        "steps": [
+          "Under “Reports”, choose the period, the currency, and one account or all of them.",
+          "You see income, expenses and net, the change from the previous period, and expenses by category.",
+          "Tap a category to see its transactions and how it changes month by month.",
+          "Download the report as CSV, or print it and save it as PDF.",
+          "Statement: open the account, tap “Share”, choose the period, then send it as text on WhatsApp or as a PDF."
+        ]
+      },
+      "exchangeRates": {
+        "title": "Exchange rates",
+        "intro": "The app keeps the last rate you used for each pair of currencies.",
+        "steps": [
+          "In “Settings”, open “Exchange rates”.",
+          "Every transfer between two currencies updates the rate by itself.",
+          "You can add a rate yourself, such as today's market rate."
+        ]
+      },
+      "projects": {
+        "title": "Projects",
+        "intro": "For money that belongs to something that makes a profit: a car for sale, an excavator rented by the hour, trading goods, or land with partners. The money stays in your accounts; the project gathers what belongs to it.",
+        "steps": [
+          "Turn projects on in “Settings” → “Preferences” → “Projects”.",
+          "Create a project, then choose it in the income, expense or transfer form.",
+          "The project page shows costs, income and profit per currency, customers and sales, stock, and partners.",
+          "Send a customer statement or the project report as PDF or on WhatsApp, and remind a customer what they owe with “Remind on WhatsApp”.",
+          "Close the project when it is finished; you can reopen it."
+        ]
+      },
+      "offline": {
+        "title": "On your phone and offline",
+        "intro": "Install MyBudget on your phone so it opens like an app and works even when the internet is down.",
+        "steps": [
+          "Tap “Install” when it is offered. On iPhone: “Share”, then “Add to Home Screen”.",
+          "Offline you see the last data saved on the device.",
+          "Income, expenses and transfers are kept offline as “waiting to be sent” and sent by themselves when you are back online.",
+          "Debts, schedules, editing and deleting need the internet.",
+          "To get notifications on your phone, turn them on from the “Notifications” page."
+        ]
+      },
+      "notifications": {
+        "title": "Notifications",
+        "intro": "The bell at the top tells you what happened by itself and what needs your attention.",
+        "steps": [
+          "A schedule ran or failed, and a schedule that runs tomorrow.",
+          "A reminder before your subscription ends.",
+          "Security alerts, such as a password change.",
+          "Notifications are kept for 90 days."
+        ]
+      },
+      "settings": {
+        "title": "Settings and subscription",
+        "intro": "Your details, preferences and subscription in one place.",
+        "steps": [
+          "Profile: name and phone.",
+          "Security: change your password.",
+          "Preferences: language, base currency, first day of the week, default account, and turning projects on.",
+          "Data: download all your transactions as a CSV file that opens in Excel, or import transactions from a file.",
+          "Subscription: you start with a trial, then renew on WhatsApp. After it ends you still see your data but cannot add anything until you renew."
+        ]
+      },
+      "import": {
+        "title": "Import from a file",
+        "intro": "Bring incomes and expenses from Excel or a CSV file, for example from your old notebook, in minutes.",
+        "steps": [
+          "In “Settings” → “Data”, tap “Import from a file”.",
+          "Choose a CSV or Excel file with one row per income or expense, up to 1000 rows.",
+          "Check which column holds the date, amount, account and category.",
+          "Match each account and category in the file to one of yours.",
+          "Review the rows and any duplicates, then import: all rows are saved or none, and you can undo the whole import."
+        ],
+        "tip": "Transfers and debts are not imported in this version."
+      }
+    },
+    "help": "Help for this page",
+    "fullGuide": "The whole guide",
+    "hintLink": "How does it work?",
+    "kicker": "How it works"
+  },
+  "quickStart": {
+    "title": "Get started in 5 steps",
+    "progress": "{{done}} of {{total}}",
+    "done": "done",
+    "hide": "Hide this card",
+    "steps": {
+      "account": "Create your first account: cash, a bank or a customer",
+      "baseCurrency": "Choose your base currency",
+      "firstTransaction": "Record your first income or expense",
+      "install": "Install the app on your phone",
+      "guide": "Read “How it works”"
+    },
+    "go": {
+      "account": "Create an account",
+      "baseCurrency": "Choose the currency",
+      "firstTransaction": "Record now",
+      "install": "How do I install it?",
+      "guide": "Open the guide"
+    }
   },
   "sidebar": {
     "logout": "Logout",

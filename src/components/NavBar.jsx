@@ -9,6 +9,8 @@ import { useAuth } from "../contexts/AuthContext";
 import { useDismiss } from "../utils/useDismiss";
 import i18n from "../configuration/i18n";
 import NotificationBell from "./notifications/NotificationBell";
+import GuideHelpButton from "./guide/GuideHelpButton";
+import { useIsPhone } from "../hooks/useIsPhone";
 
 // "Good morning" / "Good afternoon" / "Good evening" by the user's clock
 const greetingKey = (hour = new Date().getHours()) =>
@@ -92,6 +94,8 @@ const NavBar = ({ profiles, onMenuButtonClick }) => {
   const firstName = user.firstname || user.firstName || (user.fullname ?? "").split(" ")[0] || "";
   const fullName = user.fullname || [user.firstname, user.lastname].filter(Boolean).join(" ") || user.username || "";
   const initial = (firstName || fullName || user.username || "?").trim().charAt(0).toUpperCase();
+  // on a phone the bar is full (menu, plan, help, bell, language, you): the language as a code
+  const phone = useIsPhone();
 
   return (
     <div className={styles.navbarContainer}>
@@ -111,8 +115,9 @@ const NavBar = ({ profiles, onMenuButtonClick }) => {
 
       <div className={styles.iconsContainer}>
         <SubscriptionChip />
+        <GuideHelpButton />
         <NotificationBell />
-        <LanguageSelector />
+        <LanguageSelector compact={phone} />
         <UserMenu name={fullName || firstName} email={user.username} initial={initial} />
       </div>
     </div>

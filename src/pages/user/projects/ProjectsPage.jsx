@@ -9,6 +9,7 @@ import { isClosed, sortProjects } from "../../../utils/projects/projects";
 import overview from "../../../styles/components/overview/overview.module.scss";
 import styles from "../../../styles/pages/projects/projects.module.scss";
 import i18n from "../../../configuration/i18n";
+import GuideHint from "../../../components/guide/GuideHint";
 
 // All projects as cards: kind, open or closed, and the money per currency.
 const ProjectsPage = () => {
@@ -36,7 +37,10 @@ const ProjectsPage = () => {
       ) : isError ? (
         <p className={overview.empty}>{i18n.t("projects.errorLoad")}</p>
       ) : projects.length === 0 ? (
-        <p className={overview.empty}>{i18n.t("projects.empty")}</p>
+        <>
+          <p className={overview.empty}>{i18n.t("projects.empty")}</p>
+          <GuideHint section="projects" />
+        </>
       ) : (
         <div className={styles.cards}>
           {sortProjects(projects).map((project) => (

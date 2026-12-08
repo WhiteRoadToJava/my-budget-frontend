@@ -12,6 +12,7 @@ import Button from "../../../components/btns/Button";
 import i18n from "../../../configuration/i18n";
 import page from "../../../styles/components/debts/debts.module.scss";
 import styles from "../../../styles/pages/exchangeRates.module.scss";
+import GuideHint from "../../../components/guide/GuideHint";
 
 const emptyForm = { from: "", to: "", rate: "" };
 
@@ -142,7 +143,10 @@ const ExchangeRatesPage = () => {
       )}
 
       {rates.length === 0 ? (
-        <p className={page.empty}>{i18n.t("exchangeRates.empty")}</p>
+        <>
+          <p className={page.empty}>{i18n.t("exchangeRates.empty")}</p>
+          <GuideHint section="exchangeRates" />
+        </>
       ) : (
         <table className={styles.table}>
           <thead>
