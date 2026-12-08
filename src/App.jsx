@@ -34,6 +34,7 @@ import ExchangeRatesPage from "./pages/user/exchangeRates/ExchangeRatesPage.jsx"
 import AdminCurrenciesPage from "./pages/admin/AdminCurrenciesPage.jsx";
 import AdminUsagePage from "./pages/admin/AdminUsagePage.jsx";
 import SupportPage from "./pages/user/SupportPage.jsx";
+import ImportPage from "./pages/user/ImportPage.jsx";
 import ProjectsPage from "./pages/user/projects/ProjectsPage.jsx";
 import ProjectPage from "./pages/user/projects/ProjectPage.jsx";
 import PartnersPage from "./pages/user/projects/PartnersPage.jsx";
@@ -93,6 +94,7 @@ function App() {
                     element={<SubscriptionPage />}
                   />
                   <Route path="/user/support" element={<SupportPage />} />
+                  <Route path="/user/import" element={<ImportPage />} />
                   <Route path="/user/notifications" element={<NotificationsPage />} />
                   <Route path="/user/projects" element={<ProjectsPage />} />
                   <Route path="/user/projects/:id" element={<ProjectPage />} />

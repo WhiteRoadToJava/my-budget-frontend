@@ -26,6 +26,7 @@
     "react-dom": "^19.2.7",
     "react-i18next": "^17.0.9",
     "react-router-dom": "^7.18.1",
+    "read-excel-file": "^9.3.25",
     "recharts": "^3.9.2",
     "sass": "^1.101.0",
     "serve": "^14.2.6"
