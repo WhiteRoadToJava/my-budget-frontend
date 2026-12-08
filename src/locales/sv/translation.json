@@ -1201,7 +1201,10 @@
         "description": "Beskrivning",
         "project": "Projekt",
         "status": "Status"
-      }
+      },
+      "importTitle": "Importera från en fil",
+      "importText": "Hämta inkomster och utgifter från Excel eller en CSV-fil, till exempel från ditt gamla kassahäfte. Du ser varje rad innan något sparas, och en import kan ångras.",
+      "importLink": "Importera från en fil"
     }
   },
   "projects": {
@@ -1526,5 +1529,103 @@
     "unsupported": "Den här webbläsaren kan inte visa aviseringar från MyBudget.",
     "installFirst": "På en iPhone: installera MyBudget först (Dela › Lägg till på hemskärmen) och slå sedan på aviseringar i appen.",
     "failed": "Det gick inte att slå på. Försök igen."
+  },
+  "importFile": {
+    "title": "Importera från en fil",
+    "back": "← Inställningar",
+    "file": {
+      "title": "1. Välj filen",
+      "hint": "En CSV- eller Excelfil (.xlsx) med en rad per inkomst eller utgift, högst {{max}} rader. Filen från «Ladda ner mina transaktioner» fungerar som den är.",
+      "choose": "Välj en fil",
+      "read": "{{name}}: {{count}} rader"
+    },
+    "columns": {
+      "title": "2. Kolumner",
+      "hint": "Kontrollera vilken kolumn som innehåller vad. Datum och belopp behövs, resten är valfritt.",
+      "none": "— finns inte i filen —",
+      "unnamed": "Kolumn {{n}}",
+      "missing": "Välj kolumnen för: {{fields}}",
+      "date": "Datum",
+      "type": "Typ (inkomst/utgift)",
+      "account": "Konto",
+      "amount": "Belopp (utbetalning negativ)",
+      "amountIn": "Insättning",
+      "amountOut": "Uttag",
+      "currency": "Valuta",
+      "category": "Kategori",
+      "description": "Beskrivning",
+      "status": "Status"
+    },
+    "match": {
+      "title": "3. Konton och kategorier",
+      "allRows": "Konto för alla rader",
+      "accountFor": "Rader för «{{name}}»",
+      "chooseAccount": "Välj ett konto",
+      "categoryFor": "«{{name}}» ({{type}})",
+      "noCategory": "Ingen kategori"
+    },
+    "preview": {
+      "title": "4. Kontrollera och importera",
+      "ready": "Klara: {{count}}",
+      "duplicates": "Finns redan: {{count}}",
+      "skipped": "Importeras inte: {{count}}",
+      "errors": "Med problem: {{count}}",
+      "errorsHint": "Rader med problem hoppas över. Rätta dem i filen och välj den igen, eller importera resten.",
+      "line": "Rad",
+      "status": "Status",
+      "shown": "De första {{count}} av {{total}} raderna visas.",
+      "withDuplicates": "Importera även raderna som redan finns",
+      "check": "Kontrollera raderna",
+      "checking": "Kontrollerar…",
+      "import": "Importera {{count}} rader",
+      "import_one": "Importera 1 rad",
+      "importing": "Importerar…",
+      "type": "Typ",
+      "amount": "Belopp"
+    },
+    "status": {
+      "ready": "Klar",
+      "duplicate": "Finns redan",
+      "NOT_IMPORTED": "Överföring, skuld eller avgift: importeras inte",
+      "CANCELLED": "Makulerad: importeras inte",
+      "DATE": "Datumet förstås inte",
+      "FUTURE": "Datum i framtiden",
+      "AMOUNT": "Inget belopp",
+      "TYPE": "Okänd typ",
+      "ACCOUNT": "Välj dess konto",
+      "CURRENCY": "Kontot har ingen {{currency}}",
+      "CATEGORY": "Okänd kategori",
+      "DESCRIPTION": "För lång beskrivning",
+      "EMPTY": "Tom rad",
+      "SIZE": "För många rader"
+    },
+    "done": {
+      "title": "Importerat",
+      "text": "{{incomes}} inkomster och {{expenses}} utgifter lades till. Du kan ångra det nedan."
+    },
+    "history": {
+      "title": "Dina importer",
+      "empty": "Inga importer än.",
+      "loadError": "Importerna kunde inte laddas.",
+      "noName": "Fil",
+      "rows": "{{incomes}} inkomster · {{expenses}} utgifter",
+      "undone": "ångrad",
+      "undo": "Ångra",
+      "confirm": "Radera dessa {{count}} rader och återställ saldona?",
+      "yes": "Ja, radera dem"
+    },
+    "errors": {
+      "fileType": "Välj en .csv- eller .xlsx-fil.",
+      "empty": "Filen har inga rader.",
+      "tooMany": "Filen har fler än {{max}} rader. Dela upp den i mindre filer.",
+      "unreadable": "Filen kunde inte läsas.",
+      "server": "Inget importerades, på grund av dessa rader:",
+      "rowLine": "Rad {{line}}: {{problem}}",
+      "limit": "Du har importerat 10 filer i dag. Försök igen i morgon.",
+      "rateLimited": "För många ändringar på kort tid. Vänta en minut och försök igen.",
+      "tooLarge": "Filen är för stor. Dela upp den i mindre filer.",
+      "network": "Ingen kontakt med servern. Inget sparades.",
+      "undo": "Importen kunde inte ångras. Försök igen."
+    }
   }
 }

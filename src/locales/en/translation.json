@@ -1,5 +1,5 @@
 {
-    "imageUpload": {
+  "imageUpload": {
     "uploading": "Uploading the image…",
     "errorNetwork": "The image was not uploaded. Check your connection and try again",
     "errorTooLarge": "The image is larger than 10MB",
@@ -1217,7 +1217,10 @@
         "description": "Description",
         "project": "Project",
         "status": "Status"
-      }
+      },
+      "importTitle": "Import from a file",
+      "importText": "Bring incomes and expenses from Excel or a CSV file, for example from your old notebook. You see every row before anything is saved, and you can undo an import.",
+      "importLink": "Import from a file"
     }
   },
   "projects": {
@@ -1542,5 +1545,103 @@
     "unsupported": "This browser can not show notifications from MyBudget.",
     "installFirst": "On an iPhone, install MyBudget first (Share › Add to Home Screen), then turn notifications on in the app.",
     "failed": "They could not be turned on. Try again."
+  },
+  "importFile": {
+    "title": "Import from a file",
+    "back": "← Settings",
+    "file": {
+      "title": "1. Choose the file",
+      "hint": "A CSV or Excel (.xlsx) file with one row per income or expense, up to {{max}} rows. The file from «Download my transactions» works as it is.",
+      "choose": "Choose a file",
+      "read": "{{name}}: {{count}} rows"
+    },
+    "columns": {
+      "title": "2. Columns",
+      "hint": "Check which column holds what. A date and an amount are needed; the rest is optional.",
+      "none": "— not in the file —",
+      "unnamed": "Column {{n}}",
+      "missing": "Choose the column of: {{fields}}",
+      "date": "Date",
+      "type": "Type (income/expense)",
+      "account": "Account",
+      "amount": "Amount (money out negative)",
+      "amountIn": "Money in",
+      "amountOut": "Money out",
+      "currency": "Currency",
+      "category": "Category",
+      "description": "Description",
+      "status": "Status"
+    },
+    "match": {
+      "title": "3. Accounts and categories",
+      "allRows": "Account for all the rows",
+      "accountFor": "Rows of «{{name}}»",
+      "chooseAccount": "Choose an account",
+      "categoryFor": "«{{name}}» ({{type}})",
+      "noCategory": "No category"
+    },
+    "preview": {
+      "title": "4. Check and import",
+      "ready": "Ready: {{count}}",
+      "duplicates": "Already there: {{count}}",
+      "skipped": "Not imported: {{count}}",
+      "errors": "With a problem: {{count}}",
+      "errorsHint": "Rows with a problem are left out. Fix them in the file and choose it again, or import the rest.",
+      "line": "Row",
+      "status": "Status",
+      "shown": "The first {{count}} of {{total}} rows are shown.",
+      "withDuplicates": "Import the rows that are already there too",
+      "check": "Check the rows",
+      "checking": "Checking…",
+      "import": "Import {{count}} rows",
+      "import_one": "Import 1 row",
+      "importing": "Importing…",
+      "type": "Type",
+      "amount": "Amount"
+    },
+    "status": {
+      "ready": "Ready",
+      "duplicate": "Already there",
+      "NOT_IMPORTED": "Transfer, debt or fee: not imported",
+      "CANCELLED": "Cancelled: not imported",
+      "DATE": "Date not understood",
+      "FUTURE": "Date in the future",
+      "AMOUNT": "No amount",
+      "TYPE": "Unknown type",
+      "ACCOUNT": "Choose its account",
+      "CURRENCY": "The account has no {{currency}}",
+      "CATEGORY": "Unknown category",
+      "DESCRIPTION": "Description too long",
+      "EMPTY": "Empty row",
+      "SIZE": "Too many rows"
+    },
+    "done": {
+      "title": "Imported",
+      "text": "{{incomes}} incomes and {{expenses}} expenses were added. You can undo it below."
+    },
+    "history": {
+      "title": "Your imports",
+      "empty": "No imports yet.",
+      "loadError": "The imports could not be loaded.",
+      "noName": "File",
+      "rows": "{{incomes}} incomes · {{expenses}} expenses",
+      "undone": "undone",
+      "undo": "Undo",
+      "confirm": "Delete these {{count}} rows and put the balances back?",
+      "yes": "Yes, delete them"
+    },
+    "errors": {
+      "fileType": "Choose a .csv or .xlsx file.",
+      "empty": "The file has no rows.",
+      "tooMany": "The file has more than {{max}} rows. Split it into smaller files.",
+      "unreadable": "The file could not be read.",
+      "server": "Nothing was imported, because of these rows:",
+      "rowLine": "Row {{line}}: {{problem}}",
+      "limit": "You have imported 10 files today. Try again tomorrow.",
+      "rateLimited": "Too many changes in a short time. Wait a minute and try again.",
+      "tooLarge": "The file is too large. Split it into smaller files.",
+      "network": "No connection to the server. Nothing was saved.",
+      "undo": "The import could not be undone. Try again."
+    }
   }
 }
