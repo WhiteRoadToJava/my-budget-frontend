@@ -37,7 +37,9 @@
       "subscriptionEnded": "Ditt abonnemang gick ut {{date}}. Förnya för full åtkomst.",
       "passwordChanged": "Ditt lösenord har ändrats. Om det inte var du, ändra det nu.",
       "accountLocked": "Inloggningen låstes i {{minutes}} min efter fel lösenord. Om det inte var du, byt lösenord.",
-      "unknown": "Ny avisering"
+      "unknown": "Ny avisering",
+      "clientPaymentDue": "I morgon ska {{name}} ({{project}}) betala: {{money}}. Skicka en påminnelse?",
+      "clientPaymentLate": "{{name}} ({{project}}) betalade inte i tid: {{money}} kvar att betala."
     }
   },
   "seo": {
@@ -1459,7 +1461,13 @@
       "paid": "Betald",
       "partial": "{{amount}} kvar",
       "unpaid": "Obetald"
-    }
+    },
+    "dueDate": "Förfallodag",
+    "dueDateHint": "Valfritt: när kunden ska betala. Du får en avisering dagen före, och dagen efter om kunden inte har betalat.",
+    "late": "försenad",
+    "dueToday": "i dag",
+    "remind": "Påminn på WhatsApp",
+    "remindedOn": "Påmind {{date}}"
   },
   "scheduleForm": {
     "new": {
@@ -1627,5 +1635,13 @@
       "network": "Ingen kontakt med servern. Inget sparades.",
       "undo": "Importen kunde inte ångras. Försök igen."
     }
+  },
+  "reminder": {
+    "hello": "Hej {{name}},",
+    "owed": "En vänlig påminnelse om {{project}}: du har {{amount}} kvar att betala.",
+    "lastPayment": "Din senaste betalning: {{amount}} den {{date}}.",
+    "due": "Betalningsdag: {{date}}.",
+    "wasDue": "Betalningsdagen var {{date}}.",
+    "thanks": "Tack!"
   }
 }

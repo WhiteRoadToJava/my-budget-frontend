@@ -12,7 +12,8 @@ describe("clients and items", () => {
     expect(validateClients([{ name: " " }])).toBe("sales.validation.clientName");
     expect(validateClients([{ name: "Ali", phone: "0700" }])).toBe("");
     expect(toClientRequests([{ id: "", name: " Ali ", phone: "", notes: "" }]))
-      .toEqual([{ id: null, name: "Ali", phone: null, notes: null }]);
+      .toEqual([{ id: null, name: "Ali", phone: null, notes: null, dueDate: null }]);
+    expect(toClientRequests([{ id: "c1", name: "Ali", dueDate: "2026-12-20" }])[0].dueDate).toBe("2026-12-20");
   });
 
   it("an item needs a currency, and its own word for the unit OTHER", () => {
