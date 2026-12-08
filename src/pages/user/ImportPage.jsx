@@ -6,6 +6,7 @@ import { getAccounts } from "../../api/accountService";
 import { checkImport, getImports, importRows, undoImport } from "../../api/importService";
 import { useCategories } from "../../hooks/useCategories";
 import { categoryLabel } from "../../utils/categories/categories";
+import { isArchived } from "../../utils/accounts/accountList";
 import { typeLabelKey } from "../../utils/transactionTypes";
 import { FIELDS, guessColumns, missingColumns } from "../../utils/import/columns";
 import { decodeText, parseCsv } from "../../utils/import/csv";
@@ -39,7 +40,11 @@ const readFile = async (file) => {
 const ImportPage = () => {
   const queryClient = useQueryClient();
   const { data: accountsData } = useQuery({ queryKey: ["accounts"], queryFn: getAccounts });
-  const accounts = useMemo(() => (Array.isArray(accountsData) ? accountsData : []), [accountsData]);
+  // the server answers { accounts: [...] }; archived accounts take no new rows
+  const accounts = useMemo(
+    () => (accountsData?.accounts ?? []).filter((account) => !isArchived(account)),
+    [accountsData],
+  );
   const { categories } = useCategories();
   const history = useQuery({ queryKey: ["imports"], queryFn: getImports });
 
