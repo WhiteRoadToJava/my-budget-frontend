@@ -1,4 +1,11 @@
 {
+    "imageUpload": {
+    "uploading": "جارٍ رفع الصورة…",
+    "errorNetwork": "لم تُرفع الصورة. تحقق من الاتصال وحاول مرة أخرى",
+    "errorTooLarge": "حجم الصورة أكبر من 10MB",
+    "errorMissing": "تعذّر فتح صورة الإيصال",
+    "errorNotImage": "هذا الملف ليس صورة"
+  },
   "notifications": {
     "title": "الإشعارات",
     "seeAll": "كل الإشعارات",

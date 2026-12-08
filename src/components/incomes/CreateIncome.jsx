@@ -36,6 +36,8 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
     settledAmount: "",
   });
   const [imageUrls, setImageUrls] = useState(null);
+  // the save button waits for the image, or the row is saved without it
+  const [imageUploading, setImageUploading] = useState(false);
   const [date, setDate] = useState(todayString);
   const [error, setError] = useState({ hasError: false, message: "" });
 
@@ -101,7 +103,7 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
       setError({ hasError: true, message: i18n.t(clientProblem) });
       return false;
     }
-    if(isFutureDay(date)){
+    if (isFutureDay(date)) {
       setError({ hasError: true, message: i18n.t("transactionDate.future") });
       return false;
     }
@@ -115,65 +117,67 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
     <div className={styles.createIncomseContainer}>
       <Modal isOpen={isOpen} onClose={isClose}>
         <div className={styles.formContainer}>
-        <h2>{i18n.t("createIncomse.title")}</h2>
-        <form>
-          {!givenAccount && accounts && (
+          <h2>{i18n.t("createIncomse.title")}</h2>
+          <form>
+            {!givenAccount && accounts && (
+              <div className={styles.inputContainer}>
+                <AccountField label={i18n.t("createIncomse.account")} accounts={accounts} value={account}
+                  onChange={(picked) => {
+                    setPickedAccount(picked);
+                    setError({ hasError: false, message: "" });
+                    // the currency belongs to the account: the new account's first one
+                    setIncomseData((prev) => ({ ...prev, currency: "" }));
+                  }} />
+              </div>
+            )}
             <div className={styles.inputContainer}>
-              <AccountField label={i18n.t("createIncomse.account")} accounts={accounts} value={account}
-                onChange={(picked) => {
-                  setPickedAccount(picked);
-                  setError({ hasError: false, message: "" });
-                  // the currency belongs to the account: the new account's first one
-                  setIncomseData((prev) => ({ ...prev, currency: "" }));
-                }} />
+              <AmountWithCurrency
+                label={i18n.t("createIncomse.amount")}
+                placeholder={i18n.t("placeholder.amount")}
+                value={incomseData.amount}
+                onChange={handleInputChange}
+                account={account}
+                currency={chosenCurrency}
+                onCurrencyChange={(code) => setIncomseData((prev) => ({ ...prev, currency: code }))}
+              />
             </div>
-          )}
-          <div className={styles.inputContainer}>
-            <AmountWithCurrency
-              label={i18n.t("createIncomse.amount")}
-              placeholder={i18n.t("placeholder.amount")}
-              value={incomseData.amount}
-              onChange={handleInputChange}
-              account={account}
-              currency={chosenCurrency}
-              onCurrencyChange={(code) => setIncomseData((prev) => ({ ...prev, currency: code }))}
-            />
-          </div>
-          <div>
-            <CategoryPicker type="incomse" value={incomseData.category} onChange={handleCategoryChange} />
-          </div>
-          <ProjectPicker value={incomseData.projectId} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id, partnerId: "", clientId: "" }))} />
-          <PartnerPicker kind="incomse" projectId={incomseData.projectId} value={incomseData.partnerId ?? ""}
-            onChange={(id) => setIncomseData((prev) => ({ ...prev, partnerId: id }))} />
-          <ClientPicker projectId={incomseData.projectId} value={incomseData} incomeCurrency={chosenCurrency}
-            onChange={(patch) => { setIncomseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
-                    <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
-          <div className={styles.inputContainer}>
-            <FormInput
-              label={i18n.t("createIncomse.description")}
-              placeholder={i18n.t("placeholder.description")}
-              name="description"
-              type="text"
-              value={incomseData.description}
-              onChange={handleInputChange}
-            />
-          </div>
-          <div>
-            <ImagePicker onImageChange={setImageUrls} />
-          </div>
-          <div>
-            {error.hasError && <p style={{ color: "red" }}>{error.message}</p>}
-          </div>
-          <div className={styles.buttonContainer}>
-            <Button
-              variant="primary"
-              text={nutation.isPending ? i18n.t("buttons.loading") : i18n.t("buttons.createIncomse")}
-              type="submit"
-              onClick={handleCreateIncomse}
-            />
-            <Button variant="cancel" text={i18n.t("buttons.cancel")} onClick={isClose} />
-          </div>
-        </form>
+            <div>
+              <CategoryPicker type="incomse" value={incomseData.category} onChange={handleCategoryChange} />
+            </div>
+            <ProjectPicker value={incomseData.projectId} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id, partnerId: "", clientId: "" }))} />
+            <PartnerPicker kind="incomse" projectId={incomseData.projectId} value={incomseData.partnerId ?? ""}
+              onChange={(id) => setIncomseData((prev) => ({ ...prev, partnerId: id }))} />
+            <ClientPicker projectId={incomseData.projectId} value={incomseData} incomeCurrency={chosenCurrency}
+              onChange={(patch) => { setIncomseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
+            <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
+            <div className={styles.inputContainer}>
+              <FormInput
+                label={i18n.t("createIncomse.description")}
+                placeholder={i18n.t("placeholder.description")}
+                name="description"
+                type="text"
+                value={incomseData.description}
+                onChange={handleInputChange}
+              />
+            </div>
+            <div>
+              <ImagePicker onImageChange={setImageUrls} onUploadingChange={setImageUploading} />            </div>
+            <div>
+              {error.hasError && <p style={{ color: "red" }}>{error.message}</p>}
+            </div>
+            <div className={styles.buttonContainer}>
+              <Button
+                variant="primary"
+                text={imageUploading
+                  ? i18n.t("imageUpload.uploading")
+                  : nutation.isPending ? i18n.t("buttons.loading") : i18n.t("buttons.createIncomse")}
+                type="submit"
+                disabled={nutation.isPending || imageUploading}
+                onClick={handleCreateIncomse}
+              />
+              <Button variant="cancel" text={i18n.t("buttons.cancel")} onClick={isClose} />
+            </div>
+          </form>
         </div>
       </Modal>
     </div>

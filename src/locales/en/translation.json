@@ -1,4 +1,11 @@
 {
+    "imageUpload": {
+    "uploading": "Uploading the image…",
+    "errorNetwork": "The image was not uploaded. Check your connection and try again",
+    "errorTooLarge": "The image is larger than 10MB",
+    "errorMissing": "The receipt image could not be opened",
+    "errorNotImage": "This file is not an image"
+  },
   "notifications": {
     "title": "Notifications",
     "seeAll": "See all notifications",
