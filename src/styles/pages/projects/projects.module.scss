@@ -293,3 +293,33 @@
   color: #ff7a7a;
   background: rgba(255, 122, 122, 0.12);
 }
+
+/* ---------- settlements between partners ---------- */
+.settlements {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid variable.$color-border;
+}
+
+.suggestionRow {
+  grid-template-columns: 1fr auto auto;
+}
+
+.settlementRow {
+  grid-template-columns: auto 1fr auto auto;
+}
+
+@include variable.respond(mobile) {
+  /* on a phone the words get their own line */
+  .settlementRow {
+    grid-template-columns: 1fr auto auto;
+
+    > :nth-child(2) {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+  }
+}

@@ -1529,7 +1529,9 @@
     "noMovements": "Nothing yet.",
     "kinds": {
       "capital": "Put in",
-      "received": "Received"
+      "received": "Received",
+      "settlementPaid": "Paid a partner",
+      "settlementReceived": "Received from a partner"
     },
     "field": {
       "incomse": "Taken by partner",
@@ -1555,6 +1557,41 @@
     "pageHint": "Each person in all his projects: what is still due to him in total, and his share in each project. The same person is found by the account linked to him, else by his name.",
     "pageEmpty": "No project has partners yet.",
     "expectedTitle": "Expected share counting what clients owe (information only):"
+  },
+  "settlements": {
+    "title": "Settlement between partners",
+    "hint": "A partner paid another partner from his part. The project's money and profit do not change: the payer's “received” goes down and the receiver's goes up.",
+    "from": "Partner who paid",
+    "to": "To partner",
+    "choosePartner": "Choose a partner",
+    "amount": "Amount",
+    "currency": "Currency",
+    "date": "Date",
+    "note": "Note (optional)",
+    "summary": "{{from}} pays {{amount}} to {{to}}",
+    "withTransfer": "The money also moved between my accounts",
+    "withTransferHint": "After saving, the transfer form opens with the partners' accounts filled in, to record the money.",
+    "recordOnlyHint": "Record only: no account balance changes, for example when he paid cash by hand.",
+    "settleUp": "Settle up",
+    "add": "Settlement",
+    "record": "Record it",
+    "suggestion": "{{from}} pays {{to}}",
+    "allSettled": "✓ The partners are settled: nothing is left due to anyone.",
+    "nothingToSuggest": "Nothing to suggest: no partner got more than his part.",
+    "unassigned": "{{amount}} belongs to no partner, so it is left out of the suggestion. Open the project's transactions and check “Partner” in their details.",
+    "recorded": "Settlements",
+    "paidTo": "{{from}} paid {{to}}",
+    "delete": "Delete",
+    "transferDescription": "Settlement: {{from}} → {{to}} ({{project}})",
+    "errorSave": "The settlement could not be saved. Please try again.",
+    "validation": {
+      "partners": "Choose the partner who paid and the one who received.",
+      "samePartner": "Choose two different partners.",
+      "amount": "Enter an amount above zero.",
+      "currency": "Choose the currency.",
+      "future": "The date cannot be in the future.",
+      "note": "The note is too long."
+    }
   },
   "sales": {
     "title": "Sales and clients",
