@@ -69,3 +69,15 @@ export const downloadClientStatementPdf = async (projectId, clientId, lang) =>
 // the project report (money, sales, stock, clients, partners), as a PDF Blob
 export const downloadProjectReportPdf = async (projectId, lang) =>
   (await api.get(`/user/projects/${projectId}/report.pdf`, { params: { lang }, responseType: "blob" })).data;
+
+// ---------- settlements between partners ----------
+
+// newest first
+export const getSettlements = async (id) => (await api.get(`/user/projects/${id}/settlements`)).data;
+
+export const createSettlement = async (id, settlement) =>
+  (await api.post(`/user/projects/${id}/settlements`, settlement)).data;
+
+export const deleteSettlement = async (id, settlementId) => {
+  await api.delete(`/user/projects/${id}/settlements/${settlementId}`);
+};

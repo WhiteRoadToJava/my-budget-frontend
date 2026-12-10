@@ -49,8 +49,10 @@ export const roleForTransfer = (partner, sourceAccountId, destinationAccountId) 
   return "";
 };
 
-// what a row means for the partner: "capital" (he put it in or paid it) or "received"
+// what a row means for the partner: "capital" (he put it in or paid it), "received",
+// or for a settlement "settlementPaid" / "settlementReceived"
 export const partnerRowKind = (row) => {
+  if (row.kind) return row.kind; // a settlement row says it itself
   if (row.partnerRole === "CAPITAL") return "capital";
   if (row.partnerRole === "DISTRIBUTION") return "received";
   return row.type === "expense" ? "capital" : "received";

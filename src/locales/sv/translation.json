@@ -1513,7 +1513,9 @@
     "noMovements": "Inget än.",
     "kinds": {
       "capital": "Satt in",
-      "received": "Fått"
+      "received": "Fått",
+      "settlementPaid": "Betalade en delägare",
+      "settlementReceived": "Fick från en delägare"
     },
     "field": {
       "incomse": "Togs av delägare",
@@ -1539,6 +1541,41 @@
     "pageHint": "Varje person i alla sina projekt: vad han har kvar att få totalt och hans andel i varje projekt. Samma person känns igen på kontot som är kopplat till honom, annars på namnet.",
     "pageEmpty": "Inget projekt har delägare än.",
     "expectedTitle": "Förväntad andel inklusive kundfordringar (endast information):"
+  },
+  "settlements": {
+    "title": "Avräkning mellan delägare",
+    "hint": "En delägare betalade en annan delägare ur sin del. Projektets pengar och vinst ändras inte: betalarens ”fått” minskar och mottagarens ökar.",
+    "from": "Delägaren som betalade",
+    "to": "Till delägaren",
+    "choosePartner": "Välj en delägare",
+    "amount": "Belopp",
+    "currency": "Valuta",
+    "date": "Datum",
+    "note": "Anteckning (valfritt)",
+    "summary": "{{from}} betalar {{amount}} till {{to}}",
+    "withTransfer": "Pengarna flyttades också mellan mina konton",
+    "withTransferHint": "När du sparat öppnas överföringsformuläret med delägarnas konton ifyllda, för att registrera pengarna.",
+    "recordOnlyHint": "Bara registrera: inget kontosaldo ändras, till exempel när han betalade kontant.",
+    "settleUp": "Gör upp",
+    "add": "Avräkning",
+    "record": "Registrera",
+    "suggestion": "{{from}} betalar {{to}}",
+    "allSettled": "✓ Delägarna är avräknade: ingen har något kvar att få.",
+    "nothingToSuggest": "Inget förslag: ingen delägare har fått mer än sin del.",
+    "unassigned": "{{amount}} hör inte till någon delägare och lämnas utanför förslaget. Öppna projektets transaktioner och kontrollera ”Delägare” i detaljerna.",
+    "recorded": "Avräkningar",
+    "paidTo": "{{from}} betalade {{to}}",
+    "delete": "Radera",
+    "transferDescription": "Avräkning: {{from}} → {{to}} ({{project}})",
+    "errorSave": "Avräkningen kunde inte sparas. Försök igen.",
+    "validation": {
+      "partners": "Välj delägaren som betalade och den som fick.",
+      "samePartner": "Välj två olika delägare.",
+      "amount": "Ange ett belopp över noll.",
+      "currency": "Välj valuta.",
+      "future": "Datumet kan inte vara i framtiden.",
+      "note": "Anteckningen är för lång."
+    }
   },
   "sales": {
     "title": "Försäljning och kunder",
