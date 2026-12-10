@@ -1,6 +1,7 @@
 import React from "react";
 import DropDown from "../elements/DropDown";
 import FormInput from "../inputs/FormInput";
+import RateHint from "../exchange/RateHint";
 import { useProjects } from "../../hooks/useProjects";
 import { unitName } from "../../utils/projects/sales";
 import i18n from "../../configuration/i18n";
@@ -9,7 +10,8 @@ import i18n from "../../configuration/i18n";
 // Choosing an item asks how many units; when the money went out in another currency than the
 // item's, also what they cost in the item's currency (that is the exchange rate).
 // value: { itemId, quantity, costAmount }; onChange(patch)
-const ItemPurchasePicker = ({ projectId, value = {}, expenseCurrency, onChange }) => {
+// amount: the expense's amount, for the "at the last rate" hint
+const ItemPurchasePicker = ({ projectId, value = {}, expenseCurrency, amount, onChange }) => {
   const { projects } = useProjects();
   const items = projects.find((p) => p.id === projectId)?.items ?? [];
   if (!projectId || items.length === 0) return null;
@@ -50,6 +52,10 @@ const ItemPurchasePicker = ({ projectId, value = {}, expenseCurrency, onChange }
           value={value.costAmount ?? ""}
           onChange={(e) => onChange({ costAmount: e.target.value })}
         />
+      )}
+      {item && item.currency && item.currency !== expenseCurrency && (
+        <RateHint from={expenseCurrency} to={item.currency} amount={amount}
+          onUse={(costAmount) => onChange({ costAmount })} />
       )}
     </>
   );

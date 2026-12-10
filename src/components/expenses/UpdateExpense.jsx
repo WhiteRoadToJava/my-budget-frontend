@@ -142,7 +142,7 @@ useEffect(() => {
             <PartnerPicker kind="expense" projectId={expwnseData.projectId} value={expwnseData.partnerId ?? ""}
               onChange={(id) => setExpenseData((prev) => ({ ...prev, partnerId: id }))} />
             <ItemPurchasePicker projectId={expwnseData.projectId} value={expwnseData}
-              expenseCurrency={expwnseData.currency || firstCurrency(recordAccount)}
+              expenseCurrency={expwnseData.currency || firstCurrency(recordAccount)} amount={expwnseData.amount}
               onChange={(patch) => { setExpenseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
             <div className={styles.inputContainer}>
               <FormInput

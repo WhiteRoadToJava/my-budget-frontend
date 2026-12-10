@@ -21,6 +21,7 @@ import { quotaMessage } from "../../utils/quota";
 import styles from "../../styles/components/schedule/createdScheduledExpense.module.scss";
 import sheet from "../../styles/components/forms/formSheet.module.scss";
 import i18n from "../../configuration/i18n";
+import RateHint from "../exchange/RateHint";
 
 const currenciesOf = (account) => pocketsOf(account).map((p) => p.currency);
 
@@ -181,6 +182,8 @@ const ScheduleForm = ({ type, schedule, accounts = [], onClose, onSaved }) => {
                     value={form.rate}
                     onChange={(e) => set({ rate: e.target.value })}
                   />
+                  <RateHint from={current.sourceCurrency} to={current.destinationCurrency}
+                    onUse={(rate) => set({ rate })} />
                 </div>
               )}
             </>

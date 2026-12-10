@@ -254,7 +254,7 @@
         "intro": "Appen sparar den senaste kursen du använt för varje valutapar.",
         "steps": [
           "Öppna ”Växelkurser” under ”Inställningar”.",
-          "Varje överföring mellan två valutor uppdaterar kursen automatiskt.",
+          "Varje överföring mellan två valutor uppdaterar kursen automatiskt, och varje dags kurs sparas: tryck på ett par för att se kursen dag för dag.",
           "Du kan lägga till en kurs själv, till exempel dagens marknadskurs."
         ]
       },
@@ -1260,7 +1260,17 @@
     "sameError": "Välj två olika valutor.",
     "rateError": "Kursen måste vara större än noll.",
     "computeSent": "Räkna ut skickat belopp från kursen",
-    "lastUsed": "Senast sparade kurs"
+    "lastUsed": "Senast sparade kurs",
+    "lastRate": "Senaste kurs",
+    "useIt": "Använd den",
+    "showHistory": "Visa kursen för varje dag",
+    "historyError": "Kurshistoriken kunde inte laddas.",
+    "noHistory": "Ingen historik för det här paret än: från och med nu sparas varje dags kurs vid varje överföring eller kurs du lägger till.",
+    "historyRange": "Senaste 90 dagarna",
+    "day": "Dag",
+    "change": "Ändring",
+    "lowest": "lägst",
+    "highest": "högst"
   },
   "deleteAccount": {
     "title": "Radera kontot för gott?",

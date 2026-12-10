@@ -147,7 +147,7 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
             <ProjectPicker value={incomseData.projectId} onChange={(id) => setIncomseData((prev) => ({ ...prev, projectId: id, partnerId: "", clientId: "" }))} />
             <PartnerPicker kind="incomse" projectId={incomseData.projectId} value={incomseData.partnerId ?? ""}
               onChange={(id) => setIncomseData((prev) => ({ ...prev, partnerId: id }))} />
-            <ClientPicker projectId={incomseData.projectId} value={incomseData} incomeCurrency={chosenCurrency}
+            <ClientPicker projectId={incomseData.projectId} value={incomseData} incomeCurrency={chosenCurrency} amount={incomseData.amount}
               onChange={(patch) => { setIncomseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
             <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
             <div className={styles.inputContainer}>
