@@ -254,7 +254,7 @@
         "intro": "The app keeps the last rate you used for each pair of currencies.",
         "steps": [
           "In “Settings”, open “Exchange rates”.",
-          "Every transfer between two currencies updates the rate by itself.",
+          "Every transfer between two currencies updates the rate by itself, and each day's rate is kept: tap a pair to see its rate day by day.",
           "You can add a rate yourself, such as today's market rate."
         ]
       },
@@ -1276,7 +1276,17 @@
     "sameError": "Choose two different currencies.",
     "rateError": "The rate must be greater than zero.",
     "computeSent": "Calculate the amount sent from the rate",
-    "lastUsed": "Last saved rate"
+    "lastUsed": "Last saved rate",
+    "lastRate": "Last rate",
+    "useIt": "Use it",
+    "showHistory": "Show the rate of each day",
+    "historyError": "The rate history could not be loaded.",
+    "noHistory": "No history for this pair yet: from now on each day's rate is kept with every transfer or rate you add.",
+    "historyRange": "Last 90 days",
+    "day": "Day",
+    "change": "Change",
+    "lowest": "lowest",
+    "highest": "highest"
   },
   "deleteAccount": {
     "title": "Delete the account for good?",

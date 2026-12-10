@@ -15,6 +15,7 @@ import TransferFeesFields from "./TransferFeesFields";
 import TransferSummary from "./TransferSummary";
 import { firstCurrency } from "../../utils/accounts/pockets";
 import { emptyFees, feesFromTransfer, feesToRequest, validateFees } from "../../utils/transactions/transferFees";
+import RateHint from "../exchange/RateHint";
 
 const FEE_FIELDS = [
   "sendFee", "sendFeeDirection", "sendFeeAccount",
@@ -204,6 +205,10 @@ useEffect(() => {
               onChange={handleInputChange}
             />
           </div>
+          {sourceCurrency !== destinationCurrency && (
+            <RateHint from={sourceCurrency} to={destinationCurrency}
+              onUse={(rate) => handleInputChange({ target: { name: "exChangeRate", value: rate } })} />
+          )}
 
           <FormInput
             label={i18n.t("updateTransfer.amountReceived")}

@@ -136,7 +136,7 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
             <PartnerPicker kind="incomse" projectId={incomseData.projectId} value={incomseData.partnerId ?? ""}
               onChange={(id) => setIncomseData((prev) => ({ ...prev, partnerId: id }))} />
             <ClientPicker projectId={incomseData.projectId} value={incomseData}
-              incomeCurrency={incomseData.currency || firstCurrency(recordAccount)}
+              incomeCurrency={incomseData.currency || firstCurrency(recordAccount)} amount={incomseData.amount}
               onChange={(patch) => { setIncomseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
             <div className={styles.inputContainer}>
               <FormInput

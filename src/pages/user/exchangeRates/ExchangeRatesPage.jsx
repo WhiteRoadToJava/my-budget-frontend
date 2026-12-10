@@ -13,6 +13,8 @@ import i18n from "../../../configuration/i18n";
 import page from "../../../styles/components/debts/debts.module.scss";
 import styles from "../../../styles/pages/exchangeRates.module.scss";
 import GuideHint from "../../../components/guide/GuideHint";
+import RateHistory from "../../../components/exchange/RateHistory";
+import { equation, ltr } from "../../../utils/exchange/rateHints";
 
 const emptyForm = { from: "", to: "", rate: "" };
 
@@ -23,6 +25,7 @@ const ExchangeRatesPage = () => {
   const [form, setForm] = useState(emptyForm);
   const { codes } = useCurrencies();
   const [error, setError] = useState(null);
+  const [openPair, setOpenPair] = useState(null); // the row whose history is shown
   const {
     data: rates = [],
     isLoading,
@@ -36,6 +39,7 @@ const ExchangeRatesPage = () => {
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ["exchangeRates"] });
     queryClient.removeQueries({ queryKey: ["exchangeRate"] });
+    queryClient.invalidateQueries({ queryKey: ["rateHistory"] });
   };
 
   const addMutation = useMutation({
@@ -161,15 +165,20 @@ const ExchangeRatesPage = () => {
           </thead>
           <tbody>
             {rates.map((r) => (
-              <tr key={r.id}>
+              <React.Fragment key={r.id}>
+              <tr>
                 <td>
-                  {r.from} → {r.to}
+                  <button type="button" className={styles.pairButton} aria-expanded={openPair === r.id}
+                    title={i18n.t("exchangeRates.showHistory")}
+                    onClick={() => setOpenPair((open) => (open === r.id ? null : r.id))}>
+                    {ltr(`${r.from} → ${r.to}`)}
+                  </button>
                 </td>
                 <td>
-                  1 {r.from} = {formatRate(r.rate)} {r.to}
+                  {equation(r.from, formatRate(r.rate), r.to)}
                 </td>
                 <td className={styles.muted}>
-                  1 {r.to} = {formatRate(1 / r.rate)} {r.from}
+                  {equation(r.to, formatRate(1 / r.rate), r.from)}
                 </td>
                 <td className={styles.muted}>
                   {String(r.updatedAt ?? "").slice(0, 10)}
@@ -190,6 +199,14 @@ const ExchangeRatesPage = () => {
                   </button>
                 </td>
               </tr>
+              {openPair === r.id && (
+                <tr className={styles.historyRow}>
+                  <td colSpan={6}>
+                    <RateHistory from={r.from} to={r.to} />
+                  </td>
+                </tr>
+              )}
+              </React.Fragment>
             ))}
           </tbody>
         </table>
