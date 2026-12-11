@@ -38,7 +38,6 @@ const UpdateTransfer = ({ isOpen, isClose, accounts, transfer }) => {
     createdAt: "",
     image: null,
   });
-  const [imageUrls, setImageUrls] = useState(null);
   // the save button waits for the image, or the row is saved without it
   const [imageUploading, setImageUploading] = useState(false);
   const [error, setError] = useState({ hasError: false, message: "" });
@@ -46,24 +45,24 @@ const UpdateTransfer = ({ isOpen, isClose, accounts, transfer }) => {
 
   useEffect(() => {
     const fetchTransferData = async () => {
-    if (isOpen && transfer) {
-      const tranferIncomingFromServer  = await getTransferById(transfer.id);
-      // the fees live in their own state; drop them from the transfer fields
-      const fields = { ...tranferIncomingFromServer };
-      for (const key of FEE_FIELDS) delete fields[key];
-      setFees(feesFromTransfer(tranferIncomingFromServer));
-      setTransferData({
-        ...fields,
-        sourceAccount: tranferIncomingFromServer.sourceAccount || { id: "" },
-        destinationAccount: tranferIncomingFromServer.destinationAccount || { id: "" },
-        amountSent: tranferIncomingFromServer.amountSent || 0,
-        exChangeRate: tranferIncomingFromServer.exChangeRate || 1,
-        amountReceived: tranferIncomingFromServer.amountReceived || 0,
-        description: tranferIncomingFromServer.description || "", // تصحيح الخطأ الإملائي desccription
-        createdAt: tranferIncomingFromServer.createdAt || "",
-        image: tranferIncomingFromServer.image || null,
-      });
-    }
+      if (isOpen && transfer) {
+        const tranferIncomingFromServer = await getTransferById(transfer.id);
+        // the fees live in their own state; drop them from the transfer fields
+        const fields = { ...tranferIncomingFromServer };
+        for (const key of FEE_FIELDS) delete fields[key];
+        setFees(feesFromTransfer(tranferIncomingFromServer));
+        setTransferData({
+          ...fields,
+          sourceAccount: tranferIncomingFromServer.sourceAccount || { id: "" },
+          destinationAccount: tranferIncomingFromServer.destinationAccount || { id: "" },
+          amountSent: tranferIncomingFromServer.amountSent || 0,
+          exChangeRate: tranferIncomingFromServer.exChangeRate || 1,
+          amountReceived: tranferIncomingFromServer.amountReceived || 0,
+          description: tranferIncomingFromServer.description || "", // تصحيح الخطأ الإملائي desccription
+          createdAt: tranferIncomingFromServer.createdAt || "",
+          image: tranferIncomingFromServer.image || null,
+        });
+      }
     };
     fetchTransferData();
   }, [isOpen, transfer]);
@@ -97,11 +96,11 @@ const UpdateTransfer = ({ isOpen, isClose, accounts, transfer }) => {
 
     // الحسابات التلقائية للعملات
     if (name === "amountSent" || name === "exChangeRate") {
-      updatedData.amountReceived = 
+      updatedData.amountReceived =
         Number(updatedData.amountSent) * Number(updatedData.exChangeRate);
     }
     if (name === "amountReceived") {
-      updatedData.exChangeRate = 
+      updatedData.exChangeRate =
         Number(updatedData.amountReceived) / (Number(updatedData.amountSent) || 1);
     }
 
@@ -124,20 +123,10 @@ const UpdateTransfer = ({ isOpen, isClose, accounts, transfer }) => {
       });
     },
   });
-// Deliberate: syncs the picked image into the editable form state. Could be
-// computed at submit time instead of stored/synced; tracked as a follow-up
-// cleanup rather than changed here to keep this fix scoped to CI unblocking.
-useEffect(() => {
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  setTransferData((prev) => ({
-    ...prev,
-    image: imageUrls || null,
-  }));
-}, [imageUrls]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     // the same account is fine in two currencies (an exchange), not twice the same currency
     if (transferData.sourceAccount.id === transferData.destinationAccount.id && sourceCurrency === destinationCurrency) {
       return setError({
@@ -261,10 +250,10 @@ useEffect(() => {
                 }));
                 setError({ hasError: false, message: "" });
               }}
-            />  
+            />
           </div>
-          <ImagePicker onImageChange={setImageUrls} onUploadingChange={setImageUploading} />
-
+          <ImagePicker value={transferData.image} onUploadingChange={setImageUploading}
+            onImageChange={(image) => setTransferData((prev) => ({ ...prev, image }))} />
 
           {error.hasError && (
             <p className={styles.errorMessage}>{error.message}</p>
@@ -274,8 +263,8 @@ useEffect(() => {
             <Button
               variant="primary"
               text={imageUploading
-                    ? i18n.t("imageUpload.uploading")
-                    : mutation.isPending ? i18n.t("buttons.updating") : i18n.t("buttons.updateTransfer")}
+                ? i18n.t("imageUpload.uploading")
+                : mutation.isPending ? i18n.t("buttons.updating") : i18n.t("buttons.updateTransfer")}
               type="submit"
               disabled={mutation.isPending || imageUploading}
             />

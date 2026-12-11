@@ -26,7 +26,6 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
     createdAt: "",
     image: null,
   });
-  const [imageUrls, setImageUrls] = useState(null);
   // the save button waits for the image, or the row is saved without it
   const [imageUploading, setImageUploading] = useState(false);
   const [error, setError] = useState({ hasError: false, message: "" });
@@ -96,16 +95,6 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
     setIncomseData({ ...incomseData, [name]: value });
     setError({ hasError: false, message: "" }); // Clear error on input change
   };
-  // Deliberate: syncs the picked image into the editable form state. Could be
-  // computed at submit time instead of stored/synced; tracked as a follow-up
-  // cleanup rather than changed here to keep this fix scoped to CI unblocking.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIncomseData((prev) => ({
-      ...prev,
-      image: imageUrls || null,
-    }));
-  }, [imageUrls]);
 
   return (
     <div className={styles.createIncomseContainer}>
@@ -165,7 +154,8 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
               />
             </div>
             <div>
-              <ImagePicker onImageChange={setImageUrls} onUploadingChange={setImageUploading} />
+              <ImagePicker value={incomseData.image} onUploadingChange={setImageUploading}
+                onImageChange={(image) => setIncomseData((prev) => ({ ...prev, image }))} />
             </div>
             <div>
               {error.hasError && (
@@ -179,8 +169,8 @@ const UpdateIncomse = ({ isOpen, isClose, incomse }) => {
                   imageUploading
                     ? i18n.t("imageUpload.uploading")
                     : nutation.isPending
-                    ? i18n.t("buttons.loading")
-                    : i18n.t("buttons.updateIncomse")
+                      ? i18n.t("buttons.loading")
+                      : i18n.t("buttons.updateIncomse")
                 }
                 type="submit"
                 disabled={nutation.isPending || imageUploading}

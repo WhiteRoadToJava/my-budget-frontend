@@ -4,7 +4,9 @@
     "errorNetwork": "لم تُرفع الصورة. تحقق من الاتصال وحاول مرة أخرى",
     "errorTooLarge": "حجم الصورة أكبر من 10MB",
     "errorMissing": "تعذّر فتح صورة الإيصال",
-    "errorNotImage": "هذا الملف ليس صورة"
+    "errorNotImage": "هذا الملف ليس صورة",
+    "remove": "احذف الصورة",
+    "preview": "صورة الإيصال"
   },
   "notifications": {
     "title": "الإشعارات",

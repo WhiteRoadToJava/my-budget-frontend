@@ -4,7 +4,9 @@
     "errorNetwork": "Bilden laddades inte upp. Kontrollera anslutningen och försök igen",
     "errorTooLarge": "Bilden är större än 10MB",
     "errorMissing": "Kvittobilden kunde inte öppnas",
-    "errorNotImage": "Filen är inte en bild"
+    "errorNotImage": "Filen är inte en bild",
+    "remove": "Ta bort bilden",
+    "preview": "Kvittobild"
   },
   "notifications": {
     "title": "Aviseringar",

@@ -178,7 +178,7 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
               )}
             </div>
             <div>
-              <ImagePicker onImageChange={setImageUrls} onUploadingChange={setImageUploading} />
+              <ImagePicker value={imageUrls} onImageChange={setImageUrls} onUploadingChange={setImageUploading} />
             </div>
             <div className={styles.buttonContainer}>
               <Button
