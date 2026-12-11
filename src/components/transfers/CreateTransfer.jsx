@@ -276,7 +276,7 @@ const TransferForm = ({
       exChangeRate: Number(transferData.exChangeRate),
       amountReceived: Number(transferData.amountReceived),
       category: "transfer",
-      imageUrls,
+      image: imageUrls,
       createdAt: createdAtFor(date),
       ...feesToRequest(fees, { sourceCurrency, destinationCurrency }),
     });
