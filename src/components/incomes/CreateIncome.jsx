@@ -161,7 +161,7 @@ const CreateIncomse = ({ isOpen, isClose, account: givenAccount, initialData, cu
               />
             </div>
             <div>
-              <ImagePicker onImageChange={setImageUrls} onUploadingChange={setImageUploading} />
+              <ImagePicker value={imageUrls} onImageChange={setImageUrls} onUploadingChange={setImageUploading} />
             </div>
             <div>
               {error.hasError && <p style={{ color: "red" }}>{error.message}</p>}

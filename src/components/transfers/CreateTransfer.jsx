@@ -88,7 +88,7 @@ const TransferForm = ({
     ...initialTransfer,
   }));
   const [fees, setFees] = useState(() => initialFees ?? emptyFees());
-  const [image, setImage] = useState(null);
+  const [imageUrls, setImageUrls] = useState(null);
   // the save button waits for the image, or the row is saved without it
   const [imageUploading, setImageUploading] = useState(false);
   const [date, setDate] = useState(todayString);
@@ -276,7 +276,7 @@ const TransferForm = ({
       exChangeRate: Number(transferData.exChangeRate),
       amountReceived: Number(transferData.amountReceived),
       category: "transfer",
-      image,
+      image: imageUrls,
       createdAt: createdAtFor(date),
       ...feesToRequest(fees, { sourceCurrency, destinationCurrency }),
     });
@@ -485,7 +485,7 @@ const TransferForm = ({
           value={transferData.description || ""}
           onChange={(e) => set({ description: e.target.value })}
         />
-        <ImagePicker onImageChange={setImage} onUploadingChange={setImageUploading} />
+        <ImagePicker value={imageUrls} onImageChange={setImageUrls} onUploadingChange={setImageUploading} />
 
         {error && (
           <p className={sheet.error} role="alert">
