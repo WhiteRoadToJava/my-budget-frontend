@@ -323,3 +323,15 @@
     }
   }
 }
+
+
+
+/* "with receipts" next to a PDF button */
+.receiptsOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: variable.$font-sm;
+  color: variable.$color-text-muted;
+  cursor: pointer;
+}

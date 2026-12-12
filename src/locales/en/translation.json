@@ -1510,7 +1510,8 @@
     "addExpense": "+ Expense",
     "addIncome": "+ Income",
     "reportPdf": "Report PDF",
-    "reportFile": "project-report"
+    "reportFile": "project-report",
+    "withReceipts": "With receipts"
   },
   "partners": {
     "title": "Partners",
