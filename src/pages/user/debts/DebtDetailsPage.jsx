@@ -146,7 +146,7 @@ const DebtDetailsPage = () => {
 
       {debt.note && <p className={styles.subtitle}>{debt.note}</p>}
 
-      <div className={styles.header}>
+      <div className={styles.sectionHeader}>
         <h3 className={styles.sectionTitle}>{i18n.t("debts.movements")}</h3>
         <Button text={i18n.t("debts.addMovement")} onClick={() => setShowAddMovement(true)} />
       </div>

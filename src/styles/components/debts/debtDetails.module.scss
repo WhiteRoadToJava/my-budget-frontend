@@ -6,6 +6,12 @@
   gap: 1.25rem;
   padding: 1.5rem;
   max-width: 1100px;
+  min-width: 0;
+
+  @media (max-width: 640px) {
+    padding: 1rem 0;
+    gap: 1rem;
+  }
 }
 
 .back {
@@ -31,6 +37,11 @@
   font-size: 24px;
   font-weight: bold;
   margin: 0;
+  overflow-wrap: anywhere;
+
+  @media (max-width: 640px) {
+    font-size: 20px;
+  }
 }
 
 .subtitle {
@@ -55,9 +66,28 @@
 
 .actions {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
+/* on a phone: the title on its own line, the badge and buttons under it */
+.header {
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+}
+
+/* section title with its button: stays on one line */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
 /* ---------- info and summary ---------- */
 
 .infoGrid,
@@ -87,7 +117,26 @@
   font-weight: bold;
 }
 
+.infoGrid,
+.summaryGrid {
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+}
+
+.infoItem,
+.summaryItem {
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  @media (max-width: 640px) {
+    padding: 0.6rem 0.75rem;
+  }
+}
+
 .summaryItem[data-main="true"] {
+  grid-column: 1 / -1;
   border-color: variable.$color-border-strong;
 
   .value {
@@ -110,6 +159,8 @@
 
 .tableWrapper {
   overflow-x: auto;
+  /* keeps absolutely placed children (.visuallyHidden) inside the scroll box */
+  position: relative;
   border: 1px solid variable.$color-border;
   border-radius: variable.$radius-md;
 }
@@ -192,7 +243,63 @@
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ---------- movements on a phone ---------- */
+
+.movementList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.movementCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  background: variable.$surface-1;
+  border: 1px solid variable.$color-border;
+  border-radius: variable.$radius-md;
+}
+
+.movementTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.movementAmount {
+  font-weight: bold;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.movementLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.movementDescription {
+  margin: 0;
+  color: variable.$color-text-gray;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.movementActions {
+  display: flex;
+  justify-content: flex-end;
 }
 
 /* ---------- recurring payments ---------- */
