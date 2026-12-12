@@ -17,6 +17,10 @@ const day = (iso) => new Date(iso).toLocaleDateString(i18n.language, { day: "num
 // and his numbers per currency (capital, part of the profit, received, still due)
 // Sent as a PDF (download, or the phone's share sheet) or as text in WhatsApp.
 const PartnerStatement = ({ partner, projectId, projectName, transactions = [], partners = [], onClose }) => {
+  // the PDF with his receipt photos at the end (off by default: a much bigger file)
+  const [withReceipts, setWithReceipts] = useState(false);
+
+
   // the same query as the settlements under the partners table (already loaded there)
   const { data: settlements = [] } = useQuery({ queryKey: ["settlements", projectId], queryFn: () => getSettlements(projectId) });
   const nameOf = (id) => partners.find((p) => p.id === id)?.name ?? "";
@@ -36,7 +40,7 @@ const PartnerStatement = ({ partner, projectId, projectName, transactions = [], 
     setPdfError("");
     setBusy(true);
     try {
-      const blob = await downloadPartnerStatementPdf(projectId, partner.id, i18n.language);
+      const blob = await downloadPartnerStatementPdf(projectId, partner.id, i18n.language, withReceipts);
       await action(new File([blob], fileName, { type: "application/pdf" }));
     } catch (err) {
       // the user closing the share sheet is not an error
@@ -107,6 +111,10 @@ const PartnerStatement = ({ partner, projectId, projectName, transactions = [], 
 
         {pdfError && <p className={formStyles.errorMessage} role="alert">{pdfError}</p>}
         <div className={`${styles.actions} ${styles.statementActions}`}>
+          <label className={styles.receiptsOption}>
+            <input type="checkbox" checked={withReceipts} onChange={(e) => setWithReceipts(e.target.checked)} />
+            {i18n.t("projects.withReceipts")}
+          </label>
           <Button variant="secondary" type="button" disabled={busy}
             text={busy ? i18n.t("share.pdfPreparing") : i18n.t("share.pdfDownload")} onClick={downloadPdf} />
           {canSharePdf && (

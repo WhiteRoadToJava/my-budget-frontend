@@ -7,8 +7,8 @@ import { formatNumber } from "../../utils/formating";
 import { dateFnsLocale } from "../../utils/dates";
 import i18n from "../../configuration/i18n";
 
-// Transactions grouped by month, each month with its money in and out.
-const TransactionList = ({ transactions, onSelect, showAccount = false, emptyText }) => {
+const TransactionList = ({ transactions, onSelect, showAccount = false, showReceipt = false, emptyText }) => {
+
   const groups = groupByMonth(transactions);
   const locale = dateFnsLocale(i18n.language);
 
@@ -36,6 +36,7 @@ const TransactionList = ({ transactions, onSelect, showAccount = false, emptyTex
                   transaction={t}
                   onClick={() => onSelect(originalOf(t, transactions))}
                   showAccount={showAccount}
+                  showReceipt={showReceipt}
                 />
               </li>
             ))}

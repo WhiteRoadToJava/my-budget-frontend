@@ -1494,7 +1494,8 @@
     "addExpense": "+ Utgift",
     "addIncome": "+ Inkomst",
     "reportPdf": "Rapport PDF",
-    "reportFile": "projektrapport"
+    "reportFile": "projektrapport",
+    "withReceipts": "Med kvitton"
   },
   "partners": {
     "title": "Delägare",

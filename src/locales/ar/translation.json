@@ -1534,7 +1534,8 @@
     "addExpense": "+ مصروف",
     "addIncome": "+ دخل",
     "reportPdf": "تقرير PDF",
-    "reportFile": "تقرير-مشروع"
+    "reportFile": "تقرير-مشروع",
+    "withReceipts": "مع الإيصالات"
   },
   "partners": {
     "title": "الشركاء",

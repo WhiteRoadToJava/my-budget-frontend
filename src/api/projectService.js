@@ -27,11 +27,16 @@ export const updatePartners = async (id, partners) =>
 
 
 // one partner's statement in a project as a PDF (made by the backend): a Blob to save or share
-export const downloadPartnerStatementPdf = async (projectId, partnerId, lang) =>
+// receipts: add the photos of his rows at the end (a bigger file)
+export const downloadPartnerStatementPdf = async (projectId, partnerId, lang, receipts = false) =>
   (await api.get(`/user/projects/${projectId}/partners/${partnerId}/statement.pdf`, {
-    params: { lang },
+    params: { lang, receipts },
     responseType: "blob",
   })).data;
+
+// receipts: add the photos of the project's rows at the end (a bigger file)
+export const downloadProjectReportPdf = async (projectId, lang, receipts = false) =>
+  (await api.get(`/user/projects/${projectId}/report.pdf`, { params: { lang, receipts }, responseType: "blob" })).data;
 // ---------- phase 2: clients, items and sale lines ----------
 
 // the whole clients list: [{ id?, name, phone?, notes? }]; one with sales or payments cannot be removed (409)
@@ -66,9 +71,6 @@ export const downloadClientStatementPdf = async (projectId, clientId, lang) =>
     params: { lang }, responseType: "blob",
   })).data;
 
-// the project report (money, sales, stock, clients, partners), as a PDF Blob
-export const downloadProjectReportPdf = async (projectId, lang) =>
-  (await api.get(`/user/projects/${projectId}/report.pdf`, { params: { lang }, responseType: "blob" })).data;
 
 // ---------- settlements between partners ----------
 
@@ -81,3 +83,4 @@ export const createSettlement = async (id, settlement) =>
 export const deleteSettlement = async (id, settlementId) => {
   await api.delete(`/user/projects/${id}/settlements/${settlementId}`);
 };
+
