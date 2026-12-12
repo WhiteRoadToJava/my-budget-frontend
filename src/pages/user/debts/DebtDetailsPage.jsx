@@ -157,7 +157,7 @@ const DebtDetailsPage = () => {
         deletingId={deleteMovementMutation.isPending ? movementToDelete?.id : null}
       />
 
-      <div className={styles.header}>
+      <div className={styles.sectionHeader}>
         <h3 className={styles.sectionTitle}>{i18n.t("debts.recurringPayments")}</h3>
         <Button
           text={i18n.t("debts.recurringPayment")}
