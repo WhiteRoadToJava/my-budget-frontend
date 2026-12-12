@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "../../styles/components/debts/debts.module.scss";
-import { formatNumber } from "../../utils/formating";
+import { formatAmount } from "../../utils/currencies/amountFormat";
 import i18n from "../../configuration/i18n";
 
 // one card per currency: what I owe, what I am owed, and the difference
@@ -14,16 +14,16 @@ const DebtsSummary = ({ totals }) => {
           <span className={styles.summaryCurrency}>{t.currency}</span>
           <div className={styles.summaryLine}>
             <span>{i18n.t("debts.owedByMe")}</span>
-            <span className={styles.amountOut}>{formatNumber(t.owedByMe)}</span>
+            <span className={styles.amountOut}><bdi dir="ltr">{formatAmount(t.owedByMe)}</bdi></span>
           </div>
           <div className={styles.summaryLine}>
             <span>{i18n.t("debts.owedToMe")}</span>
-            <span className={styles.amountIn}>{formatNumber(t.owedToMe)}</span>
+<span className={styles.amountIn}><bdi dir="ltr">{formatAmount(t.owedToMe)}</bdi></span>
           </div>
           <div className={styles.summaryLine}>
             <strong>{i18n.t("debts.net")}</strong>
             <strong className={t.net < 0 ? styles.amountOut : styles.amountIn}>
-              {formatNumber(t.net)}
+              <bdi dir="ltr">{formatAmount(t.net)}</bdi>
             </strong>
           </div>
         </div>
