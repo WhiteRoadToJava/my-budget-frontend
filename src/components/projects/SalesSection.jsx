@@ -5,9 +5,10 @@ import ClientsFormModal from "./ClientsFormModal";
 import ItemsFormModal from "./ItemsFormModal";
 import SaleFormModal from "./SaleFormModal";
 import ClientStatement from "./ClientStatement";
-import { deleteSale, getSales } from "../../api/projectService";
+import { deleteSale, getSales, markClientReminded } from "../../api/projectService";
 import { formatAmount } from "../../utils/currencies/amountFormat";
-import { hasStock, round2, saleStatuses, saleTitle, unitName } from "../../utils/projects/sales";
+import { clientStatementRows, hasStock, round2, saleStatuses, saleTitle, unitName } from "../../utils/projects/sales";
+import { clientReminderText, dueState, lastPayment, owedAmounts, reminderLink } from "../../utils/projects/reminders";
 import overview from "../../styles/components/overview/overview.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
 import i18n from "../../configuration/i18n";
@@ -49,6 +50,24 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
     if (window.confirm(i18n.t("sales.deleteConfirm"))) removal.mutate(line.id);
   };
   const clientName = (id) => clients.find((c) => c.id === id)?.name ?? "—";
+
+  // WhatsApp opens with a short reminder; the server remembers the day it was sent
+  const reminded = useMutation({
+    mutationFn: (clientId) => markClientReminded(project.id, clientId),
+    onSuccess: (saved) => {
+      queryClient.setQueryData(["projects", project.id], saved);
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
+    },
+  });
+  const remind = (c) => {
+    const rows = clientStatementRows({ sales, transactions, projectId: project.id, clientId: c.id, items, t });
+    const text = clientReminderText({
+      client: c, projectName: project.name, payment: lastPayment(rows), money: formatAmount, day, t,
+    });
+    window.open(reminderLink(c.phone, text), "_blank", "noopener");
+    reminded.mutate(c.id);
+  };
+  const DUE_CLASS = { late: overview.negative, today: overview.out, soon: overview.out };
 
   return (
     <section className={overview.card} aria-labelledby="project-sales">
@@ -109,6 +128,7 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
                 <th scope="col">{i18n.t("sales.sold")}</th>
                 <th scope="col">{i18n.t("sales.paid")}</th>
                 <th scope="col">{i18n.t("sales.due")}</th>
+                <th scope="col">{i18n.t("sales.dueDate")}</th>
               </tr>
             </thead>
             <tbody>
@@ -131,6 +151,25 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
                       </>
                     ) : (
                       <td colSpan={3} className={overview.muted}>{i18n.t("sales.noLines")}</td>
+                    )}
+                    {i === 0 && (
+                      <td rowSpan={amounts.length}>
+                        {c.dueDate && (
+                          <div className={DUE_CLASS[dueState(c)] ?? ""}>
+                            {day(c.dueDate)}
+                            {dueState(c) === "late" && ` · ${i18n.t("sales.late")}`}
+                            {dueState(c) === "today" && ` · ${i18n.t("sales.dueToday")}`}
+                          </div>
+                        )}
+                        {owedAmounts(c).length > 0 && !closed && (
+                          <button type="button" className={styles.linkButton} onClick={() => remind(c)}>
+                            {i18n.t("sales.remind")}
+                          </button>
+                        )}
+                        {c.remindedAt && (
+                          <div className={overview.muted}>{i18n.t("sales.remindedOn", { date: day(c.remindedAt) })}</div>
+                        )}
+                      </td>
                     )}
                   </tr>
                 ));

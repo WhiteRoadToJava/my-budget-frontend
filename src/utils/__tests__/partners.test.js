@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
-  evenShares, partnerRowKind, partnerRowsOf, partnerStatementRows, roleForTransfer, sharesTotal,
+  evenShares, partnerRowKind, rowPartner, partnerRowsOf, partnerStatementRows, roleForTransfer, sharesTotal,
   toPartnerRequests, validatePartners,
 } from "../projects/partners";
 import en from "../../locales/en/translation.json";
@@ -122,5 +122,28 @@ describe("partners across projects", () => {
       { currency: "SEK", capital: 0, profitShare: 0, received: 200, due: -200 },
     ]);
     expect(people[0].projects[1]).toMatchObject({ projectId: "car", closed: true, share: 30 });
+  });
+});
+describe("rowPartner", () => {
+  const project = { id: "p1", partners: [{ id: "a", name: "Abbas" }, { id: "b", name: "Altaha" }] };
+
+  it("names the partner and what the row is for him", () => {
+    expect(rowPartner({ type: "incomse", partnerId: "a" }, project)).toEqual({ kind: "took", name: "Abbas" });
+    expect(rowPartner({ type: "expense", partnerId: "b" }, project)).toEqual({ kind: "paid", name: "Altaha" });
+    expect(rowPartner({ type: "out-transfer", partnerId: "a", partnerRole: "CAPITAL" }, project))
+      .toEqual({ kind: "capital", name: "Abbas" });
+    expect(rowPartner({ type: "in-transfer", partnerId: "b", partnerRole: "DISTRIBUTION" }, project))
+      .toEqual({ kind: "distribution", name: "Altaha" });
+  });
+
+  it("gives no partner to a row without one, or to the other side of his transfer", () => {
+    expect(rowPartner({ type: "expense", projectId: "p1" }, project)).toBeNull();
+    expect(rowPartner({ type: "in-transfer", partnerId: "a", partnerRole: "CAPITAL" }, project)).toBeNull();
+    expect(rowPartner({ type: "transfer-fee-out", partnerId: "a", partnerRole: "CAPITAL" }, project)).toBeNull();
+    expect(rowPartner(null, project)).toBeNull();
+  });
+
+  it("keeps the kind when the project is not loaded", () => {
+    expect(rowPartner({ type: "incomse", partnerId: "a" }, undefined)).toEqual({ kind: "took", name: null });
   });
 });

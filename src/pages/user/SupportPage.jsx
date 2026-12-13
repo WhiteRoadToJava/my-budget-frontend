@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext.jsx";
 import { SUPPORT_WHATSAPP, whatsappLink } from "../../utils/subscription/subscription";
 import {
@@ -40,6 +41,7 @@ const SupportPage = () => {
         <h3 id="support-guide" className={styles.cardTitle}>{i18n.t("support.guideTitle")}</h3>
         <p className={styles.muted} style={{ margin: 0 }}>{i18n.t("support.guideHint")}</p>
         <div className={styles.actions}>
+          <Link className={styles.quick} to="/user/guide">{i18n.t("support.guideInApp")}</Link>
           {/* the public guide pages (public/help), a plain page outside the app */}
           <a className={styles.quick} href="/help/" target="_blank" rel="noopener">{i18n.t("support.guideLink")}</a>
         </div>

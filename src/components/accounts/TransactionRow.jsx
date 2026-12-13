@@ -11,11 +11,12 @@ import { dateFnsLocale } from "../../utils/dates";
 import { onEnterOrSpace } from "../../utils/accessibility";
 import { transactionCurrency } from "../../utils/accounts/pockets";
 import i18n from "../../configuration/i18n";
+// imports
+import { hasImage } from "../../utils/images/images";
+import { openReceipt } from "../../utils/images/openReceipt";
 
-// One transaction: what it was (category or other account), where and when,
-// and the amount with the sign of its effect on the account.
-// showAccount: also name the account (lists that mix several accounts).
-const Row = ({ transaction, onClick, showAccount = false }) => {
+// showReceipt: a 📎 that opens the receipt photo, on rows that have one (the project page).
+const Row = ({ transaction, onClick, showAccount = false, showReceipt = false }) => {
   const { find } = useCategories();
   const category = find(transaction.category, transaction.type);
   const incoming = isIncoming(transaction);
@@ -29,14 +30,14 @@ const Row = ({ transaction, onClick, showAccount = false }) => {
 
   const what = isFee
     ? i18n.t("transactionsPage.transferFee", {
-        from: transaction.sourceAccount?.name ?? i18n.t("account.accountdeleted"),
-        to: transaction.destinationAccount?.name ?? i18n.t("account.accountdeleted"),
-      })
+      from: transaction.sourceAccount?.name ?? i18n.t("account.accountdeleted"),
+      to: transaction.destinationAccount?.name ?? i18n.t("account.accountdeleted"),
+    })
     : isTransfer
-    ? i18n.t(incoming ? "transactionsPage.fromAccount" : "transactionsPage.toAccount", {
+      ? i18n.t(incoming ? "transactionsPage.fromAccount" : "transactionsPage.toAccount", {
         name: other || i18n.t("account.accountdeleted"),
       })
-    : categoryName(category) || (typeKey ? i18n.t(typeKey) : transaction.type);
+      : categoryName(category) || (typeKey ? i18n.t(typeKey) : transaction.type);
   const title = reversal ? i18n.t("cancel.reversalOf", { what }) : what;
 
   const accountName = showAccount ? transaction.sourceAccount?.name : null;
@@ -70,6 +71,21 @@ const Row = ({ transaction, onClick, showAccount = false }) => {
           )}
           {transaction.pending && (
             <span className={styles.cancelledBadge}>{i18n.t("pwa.pendingBadge")}</span>
+          )}
+          {showReceipt && !reversal && hasImage(transaction.image) && (
+            <button
+              type="button"
+              className={styles.receipt}
+              title={i18n.t("transactionDetails.openImage")}
+              aria-label={i18n.t("transactionDetails.openImage")}
+              onClick={(e) => {
+                e.stopPropagation(); // the photo, not the details
+                openReceipt(transaction.image.url);
+              }}
+              onKeyDown={(e) => e.stopPropagation()}
+            >
+              📎
+            </button>
           )}
         </span>
         <span className={styles.meta}>

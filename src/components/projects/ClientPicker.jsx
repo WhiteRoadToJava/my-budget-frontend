@@ -2,6 +2,7 @@ import React from "react";
 import DropDown from "../elements/DropDown";
 import FormInput from "../inputs/FormInput";
 import CurrencyLabel from "../currencies/CurrencyLabel";
+import RateHint from "../exchange/RateHint";
 import { useProjects } from "../../hooks/useProjects";
 import i18n from "../../configuration/i18n";
 
@@ -9,7 +10,8 @@ import i18n from "../../configuration/i18n";
 // The payment settles the client's debt in the income's currency; when his debt is in another
 // currency, the user picks it and types how much of it this money settles (the exchange rate).
 // value: { clientId, settledCurrency, settledAmount }; onChange(patch)
-const ClientPicker = ({ projectId, value = {}, incomeCurrency, onChange }) => {
+// amount: the income's amount, for the "at the last rate" hint
+const ClientPicker = ({ projectId, value = {}, incomeCurrency, amount, onChange }) => {
   const { projects } = useProjects();
   const clients = projects.find((p) => p.id === projectId)?.clients ?? [];
   if (!projectId || clients.length === 0) return null;
@@ -51,6 +53,10 @@ const ClientPicker = ({ projectId, value = {}, incomeCurrency, onChange }) => {
           value={value.settledAmount ?? ""}
           onChange={(e) => onChange({ settledAmount: e.target.value })}
         />
+      )}
+      {other && (
+        <RateHint from={incomeCurrency} to={settledCurrency} amount={amount}
+          onUse={(settledAmount) => onChange({ settledAmount })} />
       )}
     </>
   );

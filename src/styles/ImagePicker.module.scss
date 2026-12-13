@@ -5,6 +5,8 @@ img {
 }
 .imagePicker {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 20px;
 }
 .cameraButton {
@@ -17,4 +19,45 @@ img {
       border: 1px solid variable.$color-border;
       background: variable.$surface-3;
       cursor: pointer;
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+}
+
+/* the photo, with the bin in its bottom left corner */
+.preview {
+    position: relative;
+    width: 100px;
+    height: 100px;
+
+    > img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: variable.$radius-xs;
+    }
+}
+
+.remove {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.65);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        background: variable.$color-error;
+        outline: none;
+    }
 }

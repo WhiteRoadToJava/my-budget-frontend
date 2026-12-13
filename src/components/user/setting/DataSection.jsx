@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import Button from "../../btns/Button";
 import { getUserAllTransactions } from "../../../api/accountService";
 import { useCategories } from "../../../hooks/useCategories";
@@ -47,6 +48,13 @@ const DataSection = () => {
           text={isLoading ? i18n.t("messages.loading") : i18n.t("settings.data.download")}
         />
       </div>
+
+      <h3 className={styles.sectionTitle}>{i18n.t("settings.data.importTitle")}</h3>
+      <p className={styles.label}>{i18n.t("settings.data.importText")}</p>
+      <div className={styles.actions}>
+        <Link to="/user/import">{i18n.t("settings.data.importLink")}</Link>
+      </div>
+
       <p className={styles.label}>{i18n.t("settings.data.deleteHint")}</p>
     </section>
   );

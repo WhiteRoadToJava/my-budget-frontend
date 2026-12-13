@@ -9,6 +9,7 @@ import CashFlowChart from "../../components/overview/CashFlowChart";
 import TopCategories from "../../components/overview/TopCategories";
 import RecentTransactions from "../../components/overview/RecentTransactions";
 import UpcomingAndDebts from "../../components/overview/UpcomingAndDebts";
+import QuickStartCard from "../../components/overview/QuickStartCard";
 import { splitAccounts } from "../../utils/accounts/accountList";
 import { summarizeDebts } from "../../utils/debts/summarizeDebts";
 import {
@@ -57,6 +58,7 @@ const UserDashboard = () => {
   return (
     <div className={styles.page}>
       <h2 className={styles.title}>{i18n.t("dashboard.overview")}</h2>
+      <QuickStartCard accounts={accounts} transactions={transactions} />
       <BalancesStrip activeAccounts={active} />
       <MonthSummary totals={thisMonth} />
       <div className={styles.grid}>

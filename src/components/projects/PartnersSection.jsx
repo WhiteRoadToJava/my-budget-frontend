@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Button from "../btns/Button";
 import PartnersFormModal from "./PartnersFormModal";
 import PartnerStatement from "./PartnerStatement";
+import SettlementsBlock from "./SettlementsBlock";
 import { formatAmount } from "../../utils/currencies/amountFormat";
 import { expectedShares } from "../../utils/projects/sales";
 import overview from "../../styles/components/overview/overview.module.scss";
@@ -75,13 +76,15 @@ const PartnersSection = ({ project, accounts, transactions }) => {
             </p>
           )}
           <p className={overview.muted}>{i18n.t("partners.rules")}</p>
+          <SettlementsBlock project={project} accounts={accounts} />
         </>
       )}
 
       {editing && <PartnersFormModal project={project} accounts={accounts} onClose={() => setEditing(false)} />}
       {open && (
         <PartnerStatement partner={open} projectId={project.id} projectName={project.name} transactions={transactions}
-          onClose={() => setOpen(null)} />      )}
+          partners={partners} onClose={() => setOpen(null)} />
+      )}
     </section>
   );
 };

@@ -40,6 +40,29 @@ import { formatAmount } from "../../utils/currencies/amountFormat";
 import CreateExpense from "../expenses/CreateExpense";
 import CreateIncomse from "../incomes/CreateIncome";
 import CreateTransfer from "../transfers/CreateTransfer";
+import { useProjects } from "../../hooks/useProjects";
+import { rowPartner } from "../../utils/projects/partners";
+
+// the project of a row and, inside it, the partner it belongs to ("no partner" when none)
+const projectFields = (transaction, projects) => {
+  if (!transaction?.projectId) return [];
+  const project = projects.find((p) => p.id === transaction.projectId);
+  const partner = rowPartner(transaction, project);
+  return [
+    {
+      label: i18n.t("transactionDetails.project"),
+      value: project?.name ?? i18n.t("transactionDetails.projectDeleted"),
+    },
+    {
+      label: i18n.t("transactionDetails.partner"),
+      value: partner
+        ? i18n.t(`transactionDetails.partnerKinds.${partner.kind}`, {
+            name: partner.name ?? i18n.t("transactionDetails.partnerDeleted"),
+          })
+        : i18n.t("transactionDetails.noPartner"),
+    },
+  ];
+};
 
 // a fee row belongs to its transfer: cancelling or restoring it does it to the transfer
 const CANCEL_FN = {
@@ -116,6 +139,8 @@ const TransactionInfo = ({ isOpen, onClose, accounts, transaction }) => {
   const [error, setError] = useState(null);
   const [duplicate, setDuplicate] = useState(null);
   const [cancelling, setCancelling] = useState(false);
+  // forced: a project row still shows its project after the feature is turned off
+  const { projects } = useProjects({ force: !!transaction?.projectId });
   const { data: accountsData } = useQuery({
     queryKey: ["accounts"],
     queryFn: getAccounts,
@@ -270,6 +295,7 @@ const TransactionInfo = ({ isOpen, onClose, accounts, transaction }) => {
         : format(date, "d MMMM yyyy", { locale }),
     },
     ...transferBreakdown(fullTransfer),
+    ...projectFields(transaction, projects),
     cancelled && {
       label: i18n.t("cancel.cancelledOn"),
       value: transaction?.cancelledAt

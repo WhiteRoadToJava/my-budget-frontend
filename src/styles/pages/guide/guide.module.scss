@@ -1,0 +1,213 @@
+@use "../../variables" as variable;
+
+.search {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.6rem 0.9rem;
+  color: variable.$color-text;
+  background: variable.$surface-2;
+  border: 1px solid variable.$color-border;
+  border-radius: variable.$radius-md;
+  font: inherit;
+  box-sizing: border-box;
+
+  &:focus-visible {
+    outline: none;
+    border-color: variable.$color-border-strong;
+    box-shadow: variable.$shadow-glow;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.section {
+  background: variable.$surface-1;
+  border: 1px solid variable.$color-border;
+  border-radius: variable.$radius-md;
+  scroll-margin-top: 6.5rem;
+
+  &[open] {
+    border-color: variable.$color-border-strong;
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  font-size: variable.$font-md;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "+";
+    color: variable.$color-text-muted;
+    font-weight: 400;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: variable.$shadow-glow;
+    border-radius: variable.$radius-md;
+  }
+}
+
+.section[open] > .summary::after {
+  content: "−";
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0 1.1rem 1rem;
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+  }
+}
+
+.steps {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tip {
+  padding: 0.5rem 0.75rem;
+  background: variable.$surface-2;
+  border-inline-start: 3px solid variable.$color-tennis;
+  border-radius: variable.$radius-xs;
+  font-size: variable.$font-sm;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* the "?" in the top bar */
+.helpMark {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* the link under an empty list */
+.hint {
+  margin: 0.4rem 0 0;
+  font-size: variable.$font-sm;
+  text-align: center;
+
+  a {
+    color: variable.$color-tennis;
+  }
+}
+
+/* room for the sheet's close button */
+.helpHeader {
+  padding-inline-start: 2rem;
+}
+
+/* ---------- quick start card (overview) ---------- */
+.quickStart {
+  border-color: variable.$color-border-strong;
+}
+
+.progress {
+  height: 6px;
+  background: variable.$surface-2;
+  border-radius: 999px;
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: variable.$color-tennis;
+    border-radius: inherit;
+    transition: width 0.3s ease;
+  }
+}
+
+.quickSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  li[data-done="true"] .quickText {
+    color: variable.$color-text-muted;
+    text-decoration: line-through;
+  }
+}
+
+.check {
+  display: grid;
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  border: 1.5px solid variable.$color-border-strong;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  li[data-done="true"] & {
+    color: #0b1020;
+    background: variable.$color-tennis;
+    border-color: variable.$color-tennis;
+  }
+}
+
+.quickText {
+  flex: 1;
+  min-width: 0;
+}
+
+.hideQuickStart {
+  align-self: flex-start;
+  padding: 0;
+  color: variable.$color-text-muted;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: variable.$font-sm;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

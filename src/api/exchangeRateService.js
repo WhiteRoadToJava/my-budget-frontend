@@ -19,3 +19,6 @@ export const addExchangeRate = async(rate) => {
 export const deleteExchangeRate = async(id) => {
     await api.delete(`/user/exchange-rates/${id}`);
 };
+// the rate of a pair on each day it was used, oldest first: [{ day: "2026-12-08", rate }]
+export const getRateHistory = async (from, to, days = 90) =>
+    (await api.get("/user/exchange-rates/history", { params: { from, to, days } })).data;

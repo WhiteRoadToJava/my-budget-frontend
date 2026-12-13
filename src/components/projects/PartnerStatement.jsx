@@ -1,7 +1,9 @@
 import React, { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Modal from "../modals/Modal";
 import Button from "../btns/Button";
-import { downloadPartnerStatementPdf } from "../../api/projectService";
+import { downloadPartnerStatementPdf, getSettlements } from "../../api/projectService";
+import { settlementRows } from "../../utils/projects/settlements";
 import { formatAmount } from "../../utils/currencies/amountFormat";
 import { partnerRowKind, partnerStatementRows, partnerStatementText } from "../../utils/projects/partners";
 import formStyles from "../../styles/components/debts/debtForm.module.scss";
@@ -14,8 +16,18 @@ const day = (iso) => new Date(iso).toLocaleDateString(i18n.language, { day: "num
 // One partner in one project: every capital he put in or cost he paid, every amount he got,
 // and his numbers per currency (capital, part of the profit, received, still due)
 // Sent as a PDF (download, or the phone's share sheet) or as text in WhatsApp.
-const PartnerStatement = ({ partner, projectId, projectName, transactions = [], onClose }) => {
-  const rows = partnerStatementRows(transactions, projectId, partner.id);
+const PartnerStatement = ({ partner, projectId, projectName, transactions = [], partners = [], onClose }) => {
+  // the PDF with his receipt photos at the end (off by default: a much bigger file)
+  const [withReceipts, setWithReceipts] = useState(false);
+
+
+  // the same query as the settlements under the partners table (already loaded there)
+  const { data: settlements = [] } = useQuery({ queryKey: ["settlements", projectId], queryFn: () => getSettlements(projectId) });
+  const nameOf = (id) => partners.find((p) => p.id === id)?.name ?? "";
+  const rows = [
+    ...partnerStatementRows(transactions, projectId, partner.id),
+    ...settlementRows(settlements, partner.id, nameOf),
+  ].sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
   const [busy, setBusy] = useState(false);
   const [pdfError, setPdfError] = useState("");
 
@@ -28,7 +40,7 @@ const PartnerStatement = ({ partner, projectId, projectName, transactions = [], 
     setPdfError("");
     setBusy(true);
     try {
-      const blob = await downloadPartnerStatementPdf(projectId, partner.id, i18n.language);
+      const blob = await downloadPartnerStatementPdf(projectId, partner.id, i18n.language, withReceipts);
       await action(new File([blob], fileName, { type: "application/pdf" }));
     } catch (err) {
       // the user closing the share sheet is not an error
@@ -88,7 +100,7 @@ const PartnerStatement = ({ partner, projectId, projectName, transactions = [], 
                     {i18n.t(`partners.kinds.${kind}`)}
                     {row.description ? <span className={overview.muted}> · {row.description}</span> : null}
                   </span>
-                  <strong className={kind === "capital" ? overview.in : ""}>
+                  <strong className={kind === "capital" || kind === "settlementPaid" ? overview.in : ""}>
                     {formatAmount(row.amount, row.currency)}
                   </strong>
                 </li>
@@ -99,6 +111,10 @@ const PartnerStatement = ({ partner, projectId, projectName, transactions = [], 
 
         {pdfError && <p className={formStyles.errorMessage} role="alert">{pdfError}</p>}
         <div className={`${styles.actions} ${styles.statementActions}`}>
+          <label className={styles.receiptsOption}>
+            <input type="checkbox" checked={withReceipts} onChange={(e) => setWithReceipts(e.target.checked)} />
+            {i18n.t("projects.withReceipts")}
+          </label>
           <Button variant="secondary" type="button" disabled={busy}
             text={busy ? i18n.t("share.pdfPreparing") : i18n.t("share.pdfDownload")} onClick={downloadPdf} />
           {canSharePdf && (

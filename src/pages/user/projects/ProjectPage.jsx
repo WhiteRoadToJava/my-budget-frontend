@@ -39,6 +39,10 @@ const ProjectPage = () => {
   // a transaction added, changed or cancelled (here or elsewhere) changes the project's numbers
   // (the first load is skipped: the project was just fetched with them)
   const transactionsUpdatedAt = transactionsQuery.dataUpdatedAt;
+  // with the other useState calls, before transactionsQuery
+  // the report with the receipt photos at the end (off by default: a much bigger file)
+  const [withReceipts, setWithReceipts] = useState(false);
+
   const seenUpdate = useRef(0);
   useEffect(() => {
     if (!transactionsUpdatedAt) return;
@@ -66,7 +70,7 @@ const ProjectPage = () => {
   });
 
   const project = projectQuery.data;
-  const report = usePdf(() => downloadProjectReportPdf(id, i18n.language),
+  const report = usePdf(() => downloadProjectReportPdf(id, i18n.language, withReceipts),
     pdfFileName(project?.name, i18n.t("projects.reportFile")));
   if (projectQuery.isLoading) return <div className={overview.page}>{i18n.t("messages.loading")}</div>;
   if (projectQuery.isError || !project) {
@@ -98,6 +102,10 @@ const ProjectPage = () => {
         <div className={styles.actions}>
           <Button variant="secondary" disabled={report.busy} onClick={report.download}
             text={report.busy ? i18n.t("share.pdfPreparing") : i18n.t("projects.reportPdf")} />
+          <label className={styles.receiptsOption}>
+            <input type="checkbox" checked={withReceipts} onChange={(e) => setWithReceipts(e.target.checked)} />
+            {i18n.t("projects.withReceipts")}
+          </label>
           {report.canShare && (
             <Button variant="secondary" disabled={report.busy} text={i18n.t("share.pdfShare")} onClick={report.share} />
           )}
@@ -167,7 +175,7 @@ const ProjectPage = () => {
         {transactionsQuery.isLoading ? (
           <p className={overview.empty}>{i18n.t("messages.loading")}</p>
         ) : (
-          <TransactionList transactions={rows} onSelect={setSelected} showAccount
+          <TransactionList transactions={rows} onSelect={setSelected} showAccount showReceipt
             emptyText={i18n.t(closed ? "projects.noTransactions" : "projects.noTransactionsHint")} />
         )}
       </section>

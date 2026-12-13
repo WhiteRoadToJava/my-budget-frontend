@@ -8,6 +8,7 @@ import DebtCard from "../../../components/debts/DebtCard";
 import DebtFormModal from "../../../components/debts/DebtFormModal";
 import Button from "../../../components/btns/Button";
 import { filterDebts, sortDebts, summarizeDebts } from "../../../utils/debts/summarizeDebts";
+import GuideHint from "../../../components/guide/GuideHint";
 
 const FILTERS = [
   { value: "ALL", label: "debts.all" },
@@ -38,7 +39,10 @@ const DebtsPage = () => {
       </div>
 
       {debts.length === 0 ? (
-        <p className={styles.empty}>{i18n.t("debts.empty")}</p>
+        <>
+          <p className={styles.empty}>{i18n.t("debts.empty")}</p>
+          <GuideHint section="debts" />
+        </>
       ) : (
         <>
           <DebtsSummary totals={totals} />

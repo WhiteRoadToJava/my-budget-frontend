@@ -65,3 +65,58 @@
   color: variable.$color-error;
   cursor: pointer;
 }
+/* "Last rate: …  Use it" under a field */
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin: 0.25rem 0 0;
+  color: variable.$color-text-gray;
+  font-size: variable.$font-sm;
+}
+
+.use {
+  padding: 0;
+  color: variable.$color-tennis;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* the history of one pair, under its row */
+.pairButton {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+
+.historyRow > td {
+  padding: 0.25rem 0.5rem 1rem;
+  background: variable.$surface-2;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chart {
+  color: variable.$color-tennis;
+}
+
+.up {
+  color: variable.$color-success;
+}
+
+.down {
+  color: variable.$color-error;
+}

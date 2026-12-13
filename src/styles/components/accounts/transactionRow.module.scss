@@ -145,3 +145,26 @@
   font-weight: 600;
   vertical-align: middle;
 }
+
+
+
+
+
+/* the 📎 that opens a row's receipt photo */
+.receipt {
+  margin-inline-start: 0.4rem;
+  padding: 0 0.25rem;
+  background: none;
+  border: 0;
+  border-radius: variable.$radius-xs;
+  font-size: 0.95em;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: variable.$surface-2;
+    outline: none;
+  }
+}

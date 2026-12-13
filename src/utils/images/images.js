@@ -37,3 +37,9 @@ export function imageApiPath(url) {
   const at = url.indexOf("/user/images/");
   return at === -1 ? null : url.slice(at);
 }
+
+
+// a transaction's image is there: the server sends { url: "", filename: "" } when it has none
+export function hasImage(image) {
+  return Boolean(image && typeof image.url === "string" && image.url.trim() !== "");
+}
