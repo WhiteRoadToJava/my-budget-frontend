@@ -9,7 +9,7 @@ export default function SearchInput({
     value,
     onChange,
     placeholder,
-    icon = <Search color="#737379" width={14} height={14} />, 
+    icon = <Search color="var(--icon-muted)" width={14} height={14} />,
     disabled,
     required,
     type = "text",

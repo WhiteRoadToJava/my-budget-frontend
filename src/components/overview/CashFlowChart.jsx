@@ -8,7 +8,8 @@ import i18n from "../../configuration/i18n";
 import { formatAmount } from "../../utils/currencies/amountFormat";
 
 // money in and out for the last six months, in one currency
-const CashFlowChart = ({ flows, currency, currencies, onCurrencyChange, title = i18n.t("overview.cashFlow") }) => {  const locale = dateFnsLocale(i18n.language);
+const CashFlowChart = ({ flows, currency, currencies, onCurrencyChange, title = i18n.t("overview.cashFlow") }) => {
+  const locale = dateFnsLocale(i18n.language);
   const data = flows.map((f) => ({
     name: format(parseISO(`${f.key}-01`), "MMM", { locale }),
     in: f.in,
@@ -28,18 +29,19 @@ const CashFlowChart = ({ flows, currency, currencies, onCurrencyChange, title = 
       ) : (
         <ResponsiveContainer width="100%" height={220}>
           <BarChart data={data} margin={{ top: 4, right: 4, left: 4, bottom: 0 }} barGap={2}>
-            <CartesianGrid stroke="rgba(174, 184, 203, 0.12)" strokeDasharray="4 4" vertical={false} />
+            <CartesianGrid stroke="var(--grid-line)" strokeDasharray="4 4" vertical={false} />
             <XAxis dataKey="name" reversed={rtl} axisLine={false} tickLine={false} tick={{ fill: "#8490aa", fontSize: 11 }} />
             <YAxis orientation={rtl ? "right" : "left"} axisLine={false} tickLine={false} width={56}
-              tick={{ fill: "#8490aa", fontSize: 11 }} tickFormatter={(v) => new Intl.NumberFormat("en", { notation: "compact" }).format(v)} />
+              tick={{ fill: "var(--color-text-muted)", fontSize: 11 }}
+              tickFormatter={(v) => new Intl.NumberFormat("en", { notation: "compact" }).format(v)} />
             <Tooltip
-              cursor={{ fill: "rgba(174, 184, 203, 0.08)" }}
-              contentStyle={{ background: "#172139", border: "1px solid rgba(174, 184, 203, 0.14)", borderRadius: "12px", color: "#f8fafc" }}
+              cursor={{ fill: "var(--hover-wash)" }}
+              contentStyle={{ background: "var(--surface-2)", border: "1px solid var(--color-border)", borderRadius: "12px", color: "var(--color-text)" }}
               formatter={(value, name) => [formatAmount(value, currency), name]}
             />
-            <Legend wrapperStyle={{ fontSize: "12px", color: "#aeb8cb" }} />
-            <Bar dataKey="in" name={i18n.t("share.moneyIn")} fill="#8be28b" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="out" name={i18n.t("share.moneyOut")} fill="#ff6b78" radius={[4, 4, 0, 0]} />
+            <Legend wrapperStyle={{ fontSize: "12px", color: "var(--color-text-gray)" }} />
+            <Bar dataKey="in" name={i18n.t("share.moneyIn")} fill="var(--color-success)" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="out" name={i18n.t("share.moneyOut")} fill="var(--color-error)" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       )}

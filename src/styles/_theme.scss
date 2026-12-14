@@ -1,0 +1,98 @@
+// The app colors as CSS variables, so a theme can change them while the app runs.
+// _variables.scss points every color variable here, so the .module.scss files stay as they are.
+// Phase 1: only the dark palette (the look of today). The light palette comes in phase 2.
+
+@mixin dark-palette {
+  color-scheme: dark;
+
+  --primary-bg: #0b1020;
+
+  --color-tennis: #d6ff41;
+  --color-purple: #dabdff;
+  --color-fire: #f87931;
+  --color-blue: #5aa9ff;
+  --color-blue-hover: #8bc4ff;
+
+  --color-gray-dark: #151b2d;
+  --color-gray-caviar: #1a2235;
+  --color-gray-medium: #232d45;
+  --color-gray-jet: #34415d;
+  --color-gray-light: #8490aa;
+
+  --color-text: #f8fafc;
+  --color-text-gray: #aeb8cb;
+  --color-icy-lilac: #e9eaf8;
+  --color-black: #000;
+  --color-white: #fff;
+
+  --color-error: #ff6b78;
+  --color-success: #8be28b;
+
+  --surface-1: #11182a;
+  --surface-2: #172139;
+  --surface-3: #1e2a45;
+  --color-border: rgba(174, 184, 203, 0.14);
+  --color-border-strong: rgba(214, 255, 65, 0.35);
+  --color-text-muted: #8490aa;
+  --shadow-card: 0 18px 45px rgba(2, 6, 23, 0.24);
+  --shadow-glow: 0 0 0 4px rgba(214, 255, 65, 0.1);
+
+  --hover-primary: #e5ff87;
+  --hover-secondary: #f0e3ff;
+  --hover-light: #c2c3d0;
+  --hover-dark: #202b43;
+  --hover-cancel: #f9935a;
+  --hover-error: #e91000;
+
+  --light-success: #b7dc99;
+  --light-error: #e36b63;
+
+  --gradient-bg: linear-gradient(160deg, #18233b 0%, #11182a 52%, #0d1425 100%);
+  --gradient-horizontal: linear-gradient(90deg, #1d2943 0%, #d6ff41 50%, #1d2943 100%);
+  --gradient-tennis: linear-gradient(90deg, #1d2943 0%, #d6ff41 50%, #1d2943 100%);
+
+  // colors that were written straight into the components
+  --on-accent: #0b1020; // text and icons on the tennis yellow
+  --accent-text: #d6ff41; // the accent used as text, links and thin lines
+  --error-bg: rgba(255, 107, 120, 0.1);
+  --error-border: rgba(255, 107, 120, 0.25);
+  --error-border-strong: rgba(255, 107, 120, 0.35);
+  --success-bg: rgba(139, 226, 139, 0.1);
+  --success-border: rgba(139, 226, 139, 0.25);
+  --mint: #7ee2b8;
+  --mint-bg: rgba(126, 226, 184, 0.1);
+  --mint-border: rgba(126, 226, 184, 0.25);
+  --status-ok: #7ee08a;
+  --status-ok-bg: rgba(126, 224, 138, 0.12);
+  --status-warn: #f5c451;
+  --status-warn-bg: rgba(245, 196, 81, 0.12);
+  --status-bad: #ff7a7a;
+  --status-bad-bg: rgba(255, 122, 122, 0.12);
+  --glass-bg: rgba(23, 33, 57, 0.9);
+  --navbar-bg: rgba(23, 33, 57, 0.82);
+  --input-bg: rgba(11, 16, 32, 0.52);
+  --input-bg-focus: rgba(11, 16, 32, 0.72);
+  --row-bg: rgba(11, 16, 32, 0.34);
+  --row-bg-hover: rgba(30, 42, 69, 0.8);
+  --shadow-row: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --overlay: rgba(0, 0, 0, 0.3);
+  --overlay-strong: rgba(2, 6, 23, 0.6);
+  --accent-wash: rgba(214, 255, 65, 0.05);
+  --accent-halo: rgba(214, 255, 65, 0.08);
+  --accent-glow: rgba(214, 255, 65, 0.12);
+  --accent-glow-strong: rgba(214, 255, 65, 0.2);
+  --blue-halo: rgba(90, 169, 255, 0.1);
+  --hover-wash: rgba(174, 184, 203, 0.08);
+  --grid-line: rgba(174, 184, 203, 0.12);
+  --icon-muted: #737379;
+  --icon-light: #e7e7e7;
+  --terminal-dot: #64708a;
+  --terminal-bar: #26334d;
+  --terminal-bg: #0d1425;
+  --shadow-terminal: 0 1rem 2rem rgba(2, 6, 23, 0.28);
+}
+
+:root,
+:root[data-theme="dark"] {
+  @include dark-palette;
+}

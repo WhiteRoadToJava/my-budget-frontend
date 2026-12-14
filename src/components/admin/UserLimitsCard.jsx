@@ -65,7 +65,7 @@ const LimitsForm = ({ userId, data }) => {
                       aria-label={i18n.t(`admin.limits.keys.${k}`)}
                       aria-invalid={wrong.includes(k)}
                       onChange={(e) => setForm({ ...form, [k]: e.target.value })}
-                      style={{ width: "7rem" }}
+                      style={{ color: "var(--color-error)" }}
                     />
                   </td>
                 </tr>
