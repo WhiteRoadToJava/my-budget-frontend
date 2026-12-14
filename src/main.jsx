@@ -4,6 +4,7 @@ import "./index.scss";
 import App from "./App.jsx";
 // listens for the browser's "install the app" offer before React starts
 import "./utils/pwa/install.js";
+import { startTheme } from "./configuration/theme.js";
 import { QueryClient } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { MAX_AGE, cacheOwner, persister, shouldKeep } from "./utils/pwa/offlineCache.js";
@@ -23,6 +24,9 @@ const queryClient = new QueryClient({
   },
 });
 setOutboxQueryClient(queryClient);
+
+// light, dark or auto; with auto it follows the device
+startTheme();
 
 // the last loaded data comes back from the device when the app opens (offline too);
 // buster: the cache of another user is not restored

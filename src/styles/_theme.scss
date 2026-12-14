@@ -1,6 +1,8 @@
 // The app colors as CSS variables, so a theme can change them while the app runs.
 // _variables.scss points every color variable here, so the .module.scss files stay as they are.
-// Phase 1: only the dark palette (the look of today). The light palette comes in phase 2.
+// Two palettes with the same names: dark (the look the app had) and light.
+// Light rule: the tennis yellow is only a background with dark text on it;
+// as text, links, borders and focus rings it becomes olive (--accent-text), because yellow on white can't be read.
 
 @mixin dark-palette {
   color-scheme: dark;
@@ -86,13 +88,121 @@
   --grid-line: rgba(174, 184, 203, 0.12);
   --icon-muted: #737379;
   --icon-light: #e7e7e7;
+  --cancel-text: #f9935a; // the cancel orange used as text and lines
+  --error-fill: #ff6b78; // the status colors used as backgrounds
+  --success-fill: #8be28b;
+  --blue-fill: #5aa9ff;
+  --blue-fill-hover: #8bc4ff;
+  --purple-fill: #dabdff;
+  --fire-fill: #f87931;
   --terminal-dot: #64708a;
   --terminal-bar: #26334d;
   --terminal-bg: #0d1425;
   --shadow-terminal: 0 1rem 2rem rgba(2, 6, 23, 0.28);
 }
 
+@mixin light-palette {
+  color-scheme: light;
+
+  --primary-bg: #f3f5f9;
+
+  --color-tennis: #d6ff41;
+  --color-purple: #6b3fb8;
+  --color-fire: #b4460b;
+  --color-blue: #1d5fbf;
+  --color-blue-hover: #174c99;
+
+  --color-gray-dark: #ffffff;
+  --color-gray-caviar: #f6f8fb;
+  --color-gray-medium: #ffffff;
+  --color-gray-jet: #c5cdd9;
+  --color-gray-light: #5b6478;
+
+  --color-text: #0b1020;
+  --color-text-gray: #3d4659;
+  --color-icy-lilac: #e9eaf8;
+  --color-black: #000;
+  --color-white: #fff;
+
+  --color-error: #c81e3a;
+  --color-success: #237a2e;
+
+  --surface-1: #ffffff;
+  --surface-2: #f6f8fb;
+  --surface-3: #eef2f7;
+  --color-border: rgba(15, 23, 42, 0.12);
+  --color-border-strong: rgba(63, 98, 18, 0.45);
+  --color-text-muted: #5b6478;
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-glow: 0 0 0 4px rgba(63, 98, 18, 0.18);
+
+  --hover-primary: #e5ff87;
+  --hover-secondary: #f0e3ff;
+  --hover-light: #c2c3d0;
+  --hover-dark: #e2e8f0;
+  --hover-cancel: #f9935a;
+  --hover-error: #e91000;
+
+  --light-success: #4f9a3a;
+  --light-error: #d64550;
+
+  --gradient-bg: linear-gradient(160deg, #ffffff 0%, #f6f8fb 52%, #eef2f7 100%);
+  --gradient-horizontal: linear-gradient(90deg, #e2e8f0 0%, #84a31a 50%, #e2e8f0 100%);
+  --gradient-tennis: linear-gradient(90deg, #e2e8f0 0%, #84a31a 50%, #e2e8f0 100%);
+
+  --on-accent: #0b1020;
+  --accent-text: #3f6212;
+  --error-bg: rgba(200, 30, 58, 0.08);
+  --error-border: rgba(200, 30, 58, 0.3);
+  --error-border-strong: rgba(200, 30, 58, 0.45);
+  --success-bg: rgba(35, 122, 46, 0.08);
+  --success-border: rgba(35, 122, 46, 0.3);
+  --mint: #0f7a55;
+  --mint-bg: rgba(15, 122, 85, 0.08);
+  --mint-border: rgba(15, 122, 85, 0.3);
+  --status-ok: #237a2e;
+  --status-ok-bg: rgba(35, 122, 46, 0.1);
+  --status-warn: #8a5a00;
+  --status-warn-bg: rgba(180, 120, 0, 0.12);
+  --status-bad: #c81e3a;
+  --status-bad-bg: rgba(200, 30, 58, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --navbar-bg: rgba(255, 255, 255, 0.88);
+  --input-bg: #ffffff;
+  --input-bg-focus: #ffffff;
+  --row-bg: #ffffff;
+  --row-bg-hover: #f1f5f9;
+  --shadow-row: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --overlay: rgba(15, 23, 42, 0.35);
+  --overlay-strong: rgba(15, 23, 42, 0.45);
+  --accent-wash: rgba(132, 163, 26, 0.08);
+  --accent-halo: rgba(132, 163, 26, 0.1);
+  --accent-glow: rgba(63, 98, 18, 0.15);
+  --accent-glow-strong: rgba(63, 98, 18, 0.22);
+  --blue-halo: rgba(29, 95, 191, 0.08);
+  --hover-wash: rgba(15, 23, 42, 0.05);
+  --grid-line: rgba(15, 23, 42, 0.08);
+  --icon-muted: #6b7280;
+  --icon-light: #5b6478;
+  --cancel-text: #b4460b;
+  --error-fill: #ff6b78;
+  --success-fill: #8be28b;
+  --blue-fill: #5aa9ff;
+  --blue-fill-hover: #8bc4ff;
+  --purple-fill: #dabdff;
+  --fire-fill: #f87931;
+  --terminal-dot: #94a3b8;
+  --terminal-bar: #e2e8f0;
+  --terminal-bg: #f8fafc;
+  --shadow-terminal: 0 1rem 2rem rgba(15, 23, 42, 0.08);
+}
+
+// light is the default; public/theme-init.js puts the chosen look on <html> before the page is drawn
 :root,
+:root[data-theme="light"] {
+  @include light-palette;
+}
+
 :root[data-theme="dark"] {
   @include dark-palette;
 }

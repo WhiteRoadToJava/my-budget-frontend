@@ -55,7 +55,7 @@
 
   &:focus {
     background: variable.$input-bg-focus;
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
     box-shadow: variable.$shadow-glow;
   }
 
@@ -92,7 +92,7 @@
 
   &:hover,
   &:focus-visible {
-    color: variable.$color-tennis;
+    color: variable.$accent-text;
   }
 }
 
@@ -104,7 +104,7 @@
   text-align: center;
 
   a {
-    color: variable.$color-tennis;
+    color: variable.$accent-text;
     text-decoration: none;
 
     &:hover,

@@ -29,7 +29,7 @@
 
   &:hover > *,
   &:focus-visible > * {
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
   }
 
   &:focus-visible {
@@ -105,7 +105,7 @@
 }
 
 .budgetOver {
-  background: variable.$color-error;
+  background: variable.$error-fill;
 }
 
 // the budget line and its bar
@@ -153,7 +153,7 @@
 // a text button: a partner's name, "remove"
 .linkButton {
   padding: 0;
-  color: variable.$color-tennis;
+  color: variable.$accent-text;
   font: inherit;
   background: none;
   border: none;

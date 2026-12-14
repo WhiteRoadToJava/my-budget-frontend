@@ -1,6 +1,7 @@
 import api from "./axios";
 
-// { language, baseCurrency, firstDayOfWeek, defaultAccountId }, null when not chosen.
+// { language, baseCurrency, firstDayOfWeek, defaultAccountId, amountDisplay, projectsEnabled, theme },
+// null when not chosen. theme: LIGHT, DARK or AUTO.
 export const getPreferences = async () => {
   try {
     const response = await api.get("/user/preferences");

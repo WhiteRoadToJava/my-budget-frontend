@@ -5,7 +5,7 @@ import { isArchived } from "../utils/accounts/accountList";
 import i18n from "../configuration/i18n";
 
 
-const NONE = {language: null, baseCurrency: null, firstDayOfWeek: null, defaultAccountId: null};
+const NONE = {language: null, baseCurrency: null, firstDayOfWeek: null, defaultAccountId: null, theme: null};
 
 export const usePreferences = () => {
     const {data, isLoading, isError} = useQuery({

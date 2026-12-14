@@ -10,6 +10,7 @@ import InstallBanner from "../pwa/InstallBanner.jsx";
 import OutboxPanel from "../pwa/OutboxPanel.jsx";
 import styles from "../../styles/layout/layout.module.scss";
 import { useLanguageSync } from "../../hooks/useLanguageSync.js";
+import { useThemeSync } from "../../hooks/useThemeSync.js";
 import { useCurrencies } from "../../hooks/useCurrencies.js";
 import { useAmountDisplay, useProjectsEnabled } from "../../hooks/usePreferences.js";
 import { configureAmounts } from "../../utils/currencies/amountFormat.js";
@@ -25,6 +26,7 @@ const UserLayout = () => {
   );
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   useLanguageSync();
+  useThemeSync();
   // loads the currency list early, so the forms have it when they open
   const { allCodes } = useCurrencies();
   // every amount of the pages below follows the user's choice (code or symbol)

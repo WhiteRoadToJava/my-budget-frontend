@@ -90,7 +90,7 @@
 .tip {
   padding: 0.5rem 0.75rem;
   background: variable.$surface-2;
-  border-inline-start: 3px solid variable.$color-tennis;
+  border-inline-start: 3px solid variable.$accent-text;
   border-radius: variable.$radius-xs;
   font-size: variable.$font-sm;
 }
@@ -119,7 +119,7 @@
   text-align: center;
 
   a {
-    color: variable.$color-tennis;
+    color: variable.$accent-text;
   }
 }
 
@@ -182,7 +182,7 @@
   li[data-done="true"] & {
     color: variable.$on-accent;
     background: variable.$color-tennis;
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
   }
 }
 

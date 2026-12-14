@@ -105,7 +105,7 @@
   }
 
   &:has(input:checked) {
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
     background: variable.$surface-3;
   }
 
@@ -135,7 +135,7 @@
   border-radius: variable.$radius-md;
 
   &:focus-within {
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
     box-shadow: variable.$shadow-glow;
   }
 
@@ -201,7 +201,7 @@
 
   &:focus-visible {
     outline: none;
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
   }
 }
 
@@ -232,7 +232,7 @@
 
   &:focus {
     outline: none;
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
     box-shadow: variable.$shadow-glow;
   }
 }

@@ -14,7 +14,7 @@
   transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
   &[data-type="INCOMSE"] {
-    border-left-color: variable.$color-tennis;
+    border-left-color: variable.$accent-text;
   }
   &[data-type="EXPENSE"] {
     border-left-color: variable.$color-error;
@@ -38,7 +38,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid variable.$color-tennis;
+    outline: 2px solid variable.$accent-text;
     outline-offset: 2px;
   }
 
@@ -54,10 +54,10 @@
   text-transform: capitalize;
 
   &[data-type="in-transfer"] {
-    color: variable.$color-tennis;
+    color: variable.$accent-text;
   }
   &[data-type="out-transfer"] {
-    color: variable.$hover-cancel;
+    color: variable.$cancel-text;
   }
 }
 
