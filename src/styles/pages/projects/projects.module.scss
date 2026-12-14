@@ -280,18 +280,18 @@
 }
 
 .status_paid {
-  color: #7ee08a;
-  background: rgba(126, 224, 138, 0.12);
+  color: variable.$status-ok;
+  background: variable.$status-ok-bg;
 }
 
 .status_partial {
-  color: #f5c451;
-  background: rgba(245, 196, 81, 0.12);
+  color: variable.$status-warn;
+  background: variable.$status-warn-bg;
 }
 
 .status_unpaid {
-  color: #ff7a7a;
-  background: rgba(255, 122, 122, 0.12);
+  color: variable.$status-bad;
+  background: variable.$status-bad-bg;
 }
 
 /* ---------- settlements between partners ---------- */

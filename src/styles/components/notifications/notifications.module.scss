@@ -115,7 +115,7 @@
   align-items: flex-start;
   border-radius: variable.$radius-xs;
 
-  &[data-read="false"] { background: rgba(214, 255, 65, 0.05); }
+  &[data-read="false"] { background: variable.$accent-wash; }
   &:hover { background: variable.$surface-3; }
 }
 

@@ -10,7 +10,7 @@
   min-height: 4rem;
   padding-block: 0.6rem;
   padding-inline: 1.25rem 0.75rem;
-  background: rgba(23, 33, 57, 0.82);
+  background: variable.$navbar-bg;
   border: 1px solid variable.$color-border;
   border-radius: variable.$radius-small;
   box-shadow: variable.$shadow-card;
@@ -82,7 +82,7 @@
   font-family: "Manrope", sans-serif;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 0 0 4px rgba(214, 255, 65, 0.1);
+  box-shadow: variable.$shadow-glow;
 
   &:focus-visible {
     outline: 2px solid variable.$color-text;

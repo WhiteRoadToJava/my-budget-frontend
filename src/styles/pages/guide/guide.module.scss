@@ -180,7 +180,7 @@
   font-weight: 700;
 
   li[data-done="true"] & {
-    color: #0b1020;
+    color: variable.$on-accent;
     background: variable.$color-tennis;
     border-color: variable.$color-tennis;
   }

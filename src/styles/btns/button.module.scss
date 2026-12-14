@@ -36,11 +36,11 @@
 .primary {
   color: variable.$color-black;
   background: variable.$color-tennis;
-  box-shadow: 0 8px 20px rgba(214, 255, 65, 0.12);
+  box-shadow: 0 8px 20px variable.$accent-glow;
 
   &:hover:not(:disabled) {
     background: variable.$hover-primary;
-    box-shadow: 0 10px 24px rgba(214, 255, 65, 0.2);
+    box-shadow: 0 10px 24px variable.$accent-glow-strong;
   }
 }
 

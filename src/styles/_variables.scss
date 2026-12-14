@@ -1,4 +1,5 @@
 @use "sass:map";
+
 // colors: the values live in _theme.scss as CSS variables, one set per theme
 $primaryBg: var(--primary-bg);
 $color-tennis: var(--color-tennis);
@@ -78,6 +79,7 @@ $terminal-dot: var(--terminal-dot);
 $terminal-bar: var(--terminal-bar);
 $terminal-bg: var(--terminal-bg);
 $shadow-terminal: var(--shadow-terminal);
+
 // border-radius
 $radius-large: 24px;
 $radius-small: 16px;

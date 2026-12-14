@@ -11,7 +11,7 @@
   margin-top: 0;
   padding: 7px 4px;
   overflow: hidden;
-    background: radial-gradient(circle, variable.$terminal-dot 50%, transparent 50.2%) 0.5em 0.4em / 0.8em 0.8em,
+  background: radial-gradient(circle, variable.$terminal-dot 50%, transparent 50.2%) 0.5em 0.4em / 0.8em 0.8em,
     radial-gradient(circle, variable.$terminal-dot 50%, transparent 50.2%) 1.3em 0.4em / 0.8em 0.8em,
     radial-gradient(circle, variable.$terminal-dot 50%, transparent 50.2%) 2.1em 0.4em / 0.8em 0.8em,
     linear-gradient(variable.$terminal-bar, variable.$terminal-bar) 0 0 / 100% 1.5em, variable.$terminal-bg;

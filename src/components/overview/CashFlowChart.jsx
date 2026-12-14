@@ -30,7 +30,7 @@ const CashFlowChart = ({ flows, currency, currencies, onCurrencyChange, title = 
         <ResponsiveContainer width="100%" height={220}>
           <BarChart data={data} margin={{ top: 4, right: 4, left: 4, bottom: 0 }} barGap={2}>
             <CartesianGrid stroke="var(--grid-line)" strokeDasharray="4 4" vertical={false} />
-            <XAxis dataKey="name" reversed={rtl} axisLine={false} tickLine={false} tick={{ fill: "#8490aa", fontSize: 11 }} />
+            <XAxis dataKey="name" reversed={rtl} axisLine={false} tickLine={false} tick={{ fill: "var(--color-text-muted)", fontSize: 11 }} />
             <YAxis orientation={rtl ? "right" : "left"} axisLine={false} tickLine={false} width={56}
               tick={{ fill: "var(--color-text-muted)", fontSize: 11 }}
               tickFormatter={(v) => new Intl.NumberFormat("en", { notation: "compact" }).format(v)} />

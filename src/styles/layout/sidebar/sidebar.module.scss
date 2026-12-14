@@ -166,7 +166,7 @@
 
   &:hover {
     color: variable.$color-error;
-    background: rgba(255, 107, 120, 0.1);
+    background: variable.$error-bg;
   }
 }
 
@@ -245,7 +245,7 @@
     position: fixed;
     inset: 0;
     z-index: 1090;
-    background: rgba(2, 6, 23, 0.6);
+    background: variable.$overlay-strong;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease;

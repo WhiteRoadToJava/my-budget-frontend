@@ -6,7 +6,7 @@
   align-items: center;
   padding: 0.85rem 1rem;
   color: variable.$color-text;
-  background: rgba(11, 16, 32, 0.34);
+  background: variable.$row-bg;
   border: 1px solid variable.$color-border;
   border-left: 4px solid transparent;
   border-radius: variable.$radius-small;
@@ -32,9 +32,9 @@
   }
 
   &:hover {
-    background: rgba(30, 42, 69, 0.8);
+    background: variable.$row-bg-hover;
     border-color: variable.$color-border-strong;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    box-shadow: variable.$shadow-row;
   }
 
   &:focus-visible {

@@ -65,7 +65,7 @@ const LimitsForm = ({ userId, data }) => {
                       aria-label={i18n.t(`admin.limits.keys.${k}`)}
                       aria-invalid={wrong.includes(k)}
                       onChange={(e) => setForm({ ...form, [k]: e.target.value })}
-                      style={{ color: "var(--color-error)" }}
+                      style={{ width: "7rem" }}
                     />
                   </td>
                 </tr>
@@ -76,7 +76,7 @@ const LimitsForm = ({ userId, data }) => {
       </div>
 
       {wrong.length > 0 && (
-        <p className={styles.muted} role="alert" style={{ color: "#ff6b6b" }}>
+        <p className={styles.muted} role="alert" style={{ color: "var(--color-error)" }}>
           {i18n.t("admin.limits.wrong", { max: numbers.format(MAX_LIMIT) })}
         </p>
       )}

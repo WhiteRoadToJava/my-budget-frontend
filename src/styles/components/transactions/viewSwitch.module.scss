@@ -29,10 +29,10 @@
 }
 
 .active {
-  color: #0b1020;
+  color: variable.$on-accent;
   background: variable.$color-tennis;
 
   &:hover {
-    color: #0b1020;
+    color: variable.$on-accent;
   }
 }
