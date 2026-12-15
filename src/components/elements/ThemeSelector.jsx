@@ -1,8 +1,9 @@
 import React from "react";
 import i18n from "../../configuration/i18n";
-import { THEMES } from "../../configuration/theme";
 import { useTheme } from "../../hooks/useTheme";
 import styles from "../../styles/elements/themeSelector.module.scss";
+import { THEMES, markThemePending } from "../../configuration/theme";
+
 
 const ICONS = {
   light: (
@@ -26,13 +27,16 @@ const ICONS = {
 };
 
 // Light / dark / auto as three small buttons with icons (the sign-in pages).
-// onChange: called after the look changes, e.g. to save it on the server.
+// The choice is kept on this device, and marked to be saved with the user after login,
+// where it wins over the look saved before (themeAfterLogin).
+// onChange: called after the look changes.
 const ThemeSelector = ({ onChange }) => {
   const [theme, setTheme] = useTheme();
 
   const choose = (choice) => {
     if (choice === theme) return;
     setTheme(choice);
+    markThemePending();
     onChange?.(choice);
   };
 
