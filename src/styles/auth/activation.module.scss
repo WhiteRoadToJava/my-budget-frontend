@@ -3,7 +3,7 @@
 .formContainer {
   width: min(100%, 34rem);
   padding: clamp(1.5rem, 5vw, 3rem);
-  background: rgba(23, 33, 57, 0.9);
+  background: variable.$glass-bg;
   border: 1px solid variable.$color-border;
   border-radius: variable.$radius-large;
   box-shadow: variable.$shadow-card;
@@ -57,14 +57,14 @@
   min-height: 3.25rem;
   padding: 0.9rem 1rem;
   color: variable.$color-text;
-  background: rgba(11, 16, 32, 0.52);
+  background: variable.$input-bg;
   border: 1px solid variable.$color-border;
   border-radius: variable.$radius-md;
   outline: none;
   font-size: variable.$font-base;
 
   &:focus {
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
     box-shadow: variable.$shadow-glow;
   }
 
@@ -75,9 +75,9 @@
 
 .successMessage {
   padding: 0.75rem 0.9rem;
-  color: #7ee2b8;
-  background: rgba(126, 226, 184, 0.1);
-  border: 1px solid rgba(126, 226, 184, 0.25);
+  color: variable.$mint;
+  background: variable.$mint-bg;
+  border: 1px solid variable.$mint-border;
   border-radius: variable.$radius-md;
   font-size: variable.$font-sm;
 }
@@ -85,8 +85,8 @@
 .errorMessage {
   padding: 0.75rem 0.9rem;
   color: variable.$color-error;
-  background: rgba(255, 107, 120, 0.1);
-  border: 1px solid rgba(255, 107, 120, 0.25);
+  background: variable.$error-bg;
+  border: 1px solid variable.$error-border;
   border-radius: variable.$radius-md;
   font-size: variable.$font-sm;
 }
@@ -115,7 +115,7 @@
   text-align: center;
 
   a {
-    color: variable.$color-tennis;
+    color: variable.$accent-text;
     text-decoration: none;
 
     &:hover,

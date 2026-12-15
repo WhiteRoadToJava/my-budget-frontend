@@ -10,6 +10,8 @@ import CurrencyLabel from "../../currencies/CurrencyLabel";
 import { formatAmount } from "../../../utils/currencies/amountFormat";
 import { usePreferences, useUpdatePreferences } from "../../../hooks/usePreferences";
 import SearchableDropDown from "../../elements/SearchableDropDown";
+import { THEMES, toServerTheme } from "../../../configuration/theme";
+import { useTheme } from "../../../hooks/useTheme";
 
 const WEEK_DAYS = ["SATURDAY", "SUNDAY", "MONDAY"];
 const AMOUNT_DISPLAYS = ["CODE", "SYMBOL"];
@@ -41,6 +43,7 @@ const Choices = ({ id, title, options, value, onChoose, disabled }) => (
 // Every choice is saved on the server at once, so it follows the user to every device.
 const PreferencesSection = () => {
   const [language, setLanguage] = useState(i18n.language);
+  const [theme, setTheme] = useTheme();
   const { codes, allCodes } = useCurrencies();
   const { preferences, isLoading, isError } = usePreferences();
   const { mutate, isPending, isSuccess, isError: saveFailed } = useUpdatePreferences();
@@ -59,6 +62,13 @@ const PreferencesSection = () => {
   const chooseLanguage = (code) => {
     i18n.changeLanguage(code);
     saveLanguage(code);
+  };
+
+  // the look changes at once on this device, and is saved with the user for the other devices
+  const chooseTheme = (choice) => {
+    if (choice === theme) return;
+    setTheme(choice);
+    mutate({ theme: toServerTheme(choice) });
   };
 
   const save = (field) => (value) => {
@@ -91,6 +101,17 @@ const PreferencesSection = () => {
         value={language}
         onChoose={chooseLanguage}
       />
+
+      <div>
+        <Choices
+          id="settings-theme"
+          title={i18n.t("theme.label")}
+          options={THEMES.map((choice) => ({ value: choice, label: i18n.t(`theme.${choice}`) }))}
+          value={theme}
+          onChoose={chooseTheme}
+        />
+        <p className={styles.label}>{i18n.t("theme.hint")}</p>
+      </div>
 
       {isError ? (
         <p className={styles.error} role="alert">{i18n.t("settings.preferences.loadError")}</p>

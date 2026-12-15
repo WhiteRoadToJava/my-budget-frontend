@@ -11,14 +11,14 @@
   margin-top: 0;
   padding: 7px 4px;
   overflow: hidden;
-  background: radial-gradient(circle, #64708a 50%, transparent 50.2%) 0.5em 0.4em / 0.8em 0.8em,
-    radial-gradient(circle, #64708a 50%, transparent 50.2%) 1.3em 0.4em / 0.8em 0.8em,
-    radial-gradient(circle, #64708a 50%, transparent 50.2%) 2.1em 0.4em / 0.8em 0.8em,
-    linear-gradient(#26334d, #26334d) 0 0 / 100% 1.5em, #0d1425;
+  background: radial-gradient(circle, variable.$terminal-dot 50%, transparent 50.2%) 0.5em 0.4em / 0.8em 0.8em,
+    radial-gradient(circle, variable.$terminal-dot 50%, transparent 50.2%) 1.3em 0.4em / 0.8em 0.8em,
+    radial-gradient(circle, variable.$terminal-dot 50%, transparent 50.2%) 2.1em 0.4em / 0.8em 0.8em,
+    linear-gradient(variable.$terminal-bar, variable.$terminal-bar) 0 0 / 100% 1.5em, variable.$terminal-bg;
   background-repeat: no-repeat;
   border: 1px solid variable.$color-border;
   border-radius: 0.85em;
-  box-shadow: 0 1rem 2rem rgba(2, 6, 23, 0.28);
+  box-shadow: variable.$shadow-terminal;
 }
 
 .typingDemo,
@@ -28,7 +28,7 @@
   left: 0.7rem;
   width: 90%;
   overflow: hidden;
-  color: variable.$color-tennis;
+  color: variable.$accent-text;
   font-family: monospace;
   font-size: 1em;
   white-space: nowrap;

@@ -8,7 +8,7 @@
   width: 100%;
   padding: 1.5rem;
   background:
-    radial-gradient(circle at 15% 20%, rgba(214, 255, 65, 0.08), transparent 24rem),
-    radial-gradient(circle at 85% 80%, rgba(90, 169, 255, 0.1), transparent 26rem),
+    radial-gradient(circle at 15% 20%, variable.$accent-halo, transparent 24rem),
+    radial-gradient(circle at 85% 80%, variable.$blue-halo, transparent 26rem),
     variable.$primaryBg;
 }

@@ -1901,5 +1901,12 @@
     "due": "Betalningsdag: {{date}}.",
     "wasDue": "Betalningsdagen var {{date}}.",
     "thanks": "Tack!"
+  },
+  "theme": {
+    "label": "Utseende",
+    "light": "Ljust",
+    "dark": "Mörkt",
+    "auto": "Auto",
+    "hint": "Auto följer din enhet. Ditt val sparas med ditt konto och syns på alla dina enheter."
   }
 }

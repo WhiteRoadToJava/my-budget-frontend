@@ -1,0 +1,40 @@
+@use "../variables" as variable;
+
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 2.5rem;
+  padding: 3px;
+  border: 1px solid variable.$color-border;
+  border-radius: variable.$radius-pill;
+  background: variable.$surface-1;
+}
+
+.option {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 100%;
+  padding: 0;
+  color: variable.$color-text-gray;
+  background: transparent;
+  border: 0;
+  border-radius: variable.$radius-pill;
+  cursor: pointer;
+
+  &:hover {
+    color: variable.$color-text;
+    background: variable.$surface-3;
+  }
+
+  &[aria-pressed="true"] {
+    color: variable.$on-accent;
+    background: variable.$color-tennis;
+  }
+
+  &:focus-visible {
+    outline: 2px solid variable.$accent-text;
+    outline-offset: 2px;
+  }
+}

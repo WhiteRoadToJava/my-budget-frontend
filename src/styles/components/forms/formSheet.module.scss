@@ -105,7 +105,7 @@
   }
 
   &:has(input:checked) {
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
     background: variable.$surface-3;
   }
 
@@ -135,7 +135,7 @@
   border-radius: variable.$radius-md;
 
   &:focus-within {
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
     box-shadow: variable.$shadow-glow;
   }
 
@@ -167,8 +167,8 @@
   margin: 0;
   padding: 0.65rem 0.85rem;
   color: variable.$color-error;
-  background: rgba(255, 107, 120, 0.1);
-  border: 1px solid rgba(255, 107, 120, 0.25);
+  background: variable.$error-bg;
+  border: 1px solid variable.$error-border;
   border-radius: variable.$radius-xs;
   font-size: variable.$font-sm;
 }
@@ -201,7 +201,7 @@
 
   &:focus-visible {
     outline: none;
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
   }
 }
 
@@ -232,7 +232,7 @@
 
   &:focus {
     outline: none;
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
     box-shadow: variable.$shadow-glow;
   }
 }
