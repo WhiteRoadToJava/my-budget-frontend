@@ -18,6 +18,8 @@ import { purchaseFields, validatePurchase } from "../../utils/projects/sales";
 import AccountField from "../inputs/AccountField";
 import { createdAtFor, isFutureDay, todayString } from "../../utils/transactions/transactionDate.js";
 import TransactionDateField from "../inputs/TransactionDateField.jsx";
+import WorkerPicker from "../projects/WorkerPicker";
+import { validateWorkerPay, workerPayFields } from "../../utils/projects/workers";
 
 // currency: the currency of the account the money is in (empty = the account's first one)
 // accounts: opened without an account (from a project's page), the user picks one of these
@@ -35,6 +37,8 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
     itemId: "",
     quantity: "",
     costAmount: "",
+    workerId: initialData?.workerId ?? "",
+    settledAmount: "",
   });
   const [imageUrls, setImageUrls] = useState(null);
   // the save button waits for the image, or the row is saved without it
@@ -72,6 +76,9 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
   const itemCurrency = projects.find((p) => p.id === expenseData.projectId)?.items
     ?.find((i) => i.id === expenseData.itemId)?.currency;
 
+  const workerCurrency = projects.find((p) => p.id === expenseData.projectId)?.workers
+    ?.find((w) => w.id === expenseData.workerId)?.currency;
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setExpenseData({ ...expenseData, [name]: value });
@@ -84,6 +91,7 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
     const finalExpenseData = {
       ...expenseData,
       ...purchaseFields(expenseData, itemCurrency, chosenCurrency),
+      ...workerPayFields(expenseData, workerCurrency, chosenCurrency),
       account: { id: account?.id || "" },
       currency: chosenCurrency,
       image: imageUrls || null,
@@ -112,9 +120,14 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
       setError({ hasError: true, message: i18n.t(purchaseProblem) });
       return false;
     }
+    const workerProblem = validateWorkerPay(expenseData, workerCurrency, chosenCurrency);
+    if (workerProblem) {
+      setError({ hasError: true, message: i18n.t(workerProblem) });
+      return false;
+    }
     if (isFutureDay(date)) {
-      setError({ hasError: true, message: i18n.t("transactionDate.future")  })
-    return false;
+      setError({ hasError: true, message: i18n.t("transactionDate.future") })
+      return false;
     }
     return true;
   };
@@ -155,10 +168,12 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
             <div>
               <CategoryPicker type="expense" value={expenseData.category} onChange={handleCategoryChange} />
             </div>
-            <ProjectPicker value={expenseData.projectId} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "", itemId: "" }))} />
+            <ProjectPicker value={expenseData.projectId} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "", itemId: "", workerId: "", settledAmount: "" }))} />
             <PartnerPicker kind="expense" projectId={expenseData.projectId} value={expenseData.partnerId ?? ""}
               onChange={(id) => setExpenseData((prev) => ({ ...prev, partnerId: id }))} />
             <ItemPurchasePicker projectId={expenseData.projectId} value={expenseData} expenseCurrency={chosenCurrency} amount={expenseData.amount}
+              onChange={(patch) => { setExpenseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
+            <WorkerPicker projectId={expenseData.projectId} value={expenseData} expenseCurrency={chosenCurrency} amount={expenseData.amount}
               onChange={(patch) => { setExpenseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
             <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
 
@@ -187,8 +202,8 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
                   imageUploading
                     ? i18n.t("imageUpload.uploading")
                     : mutation.isPending
-                    ? i18n.t("buttons.loading")
-                    : i18n.t("buttons.createExpense")
+                      ? i18n.t("buttons.loading")
+                      : i18n.t("buttons.createExpense")
                 }
                 type="submit"
                 disabled={mutation.isPending || imageUploading}

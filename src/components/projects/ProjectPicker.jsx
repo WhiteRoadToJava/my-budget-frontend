@@ -7,7 +7,7 @@ import i18n from "../../configuration/i18n";
 // The "Project" field of the income, expense and transfer forms. Shown only when the
 // projects feature is on and there is a project to choose; the form keeps the row's
 // project in its data either way, so editing never drops the link.
-const ProjectPicker = ({ value = "", onChange }) => {
+const ProjectPicker = ({ value = "", onChange, }) => {
   const { projects, enabled } = useProjects();
   if (!enabled) return null;
   const options = pickerProjects(projects, value);

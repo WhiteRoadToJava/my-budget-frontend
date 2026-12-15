@@ -48,7 +48,8 @@ describe("translations", () => {
 
   it.each(Object.keys(LANGUAGES))("%s has every key the code uses", (language) => {
     const flat = flatten(LANGUAGES[language]);
-    const missing = keys.filter((key) => !(key in flat));
+    // a plural key ("x_one", "x_other"...) is asked for as "x" with a count
+    const missing = keys.filter((key) => !(key in flat) && !(`${key}_other` in flat));
     expect(missing).toEqual([]);
   });
 
