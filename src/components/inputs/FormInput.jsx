@@ -4,6 +4,7 @@ import styles from "../../styles/inputs/formInput.module.scss";
 import Error from "../../components/icons/states/Error.jsx";
 import Success from "../../components/icons/states/Success.jsx";
 import PasswordInput from "./PasswordInput.jsx";
+import i18n from "../../configuration/i18n.js";
 
 export default function FormInput({
   label,
@@ -19,13 +20,12 @@ export default function FormInput({
   success,
   ...restProps
 }) {
-    // a password field gets the eye button
+  // a password field gets the eye button
   const Field = type === "password" ? PasswordInput : "input";
   return (
     <div
-      className={`${styles.formInput} ${error ? styles.hasError : ""} ${
-        success ? styles.success : ""
-      }`}
+      className={`${styles.formInput} ${error ? styles.hasError : ""} ${success ? styles.success : ""
+        }`}
     >
       {label && (
         <label htmlFor={name} className={styles.label}>
@@ -39,12 +39,11 @@ export default function FormInput({
         name={name}
         value={value}
         onChange={onChange}
-        placeholder={placeholder}
+        placeholder={placeholder ?? i18n.t("dropDown.placeholder")}
         disabled={disabled}
         type={type}
-        className={`${error ? styles.inputError : ""} ${
-          success ? styles.inputSuccess : ""
-        }`}
+        className={`${error ? styles.inputError : ""} ${success ? styles.inputSuccess : ""
+          }`}
         required={required}
         {...restProps}
       />
