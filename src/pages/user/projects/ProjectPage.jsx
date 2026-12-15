@@ -18,6 +18,8 @@ import { formatAmount } from "../../../utils/currencies/amountFormat";
 import overview from "../../../styles/components/overview/overview.module.scss";
 import styles from "../../../styles/pages/projects/projects.module.scss";
 import i18n from "../../../configuration/i18n";
+import WorkersSection from "../../../components/projects/WorkersSection";
+import OwedWages from "../../../components/projects/OwedWages";
 
 // One project: its money per currency, the budget, and the transactions linked to it.
 // The transactions come from the shared "transactions" query, so they are always up to date.
@@ -126,6 +128,7 @@ const ProjectPage = () => {
       <section className={overview.card} aria-labelledby="project-money">
         <h3 id="project-money" className={overview.cardTitle}>{i18n.t("projects.money")}</h3>
         <ProjectTotals totals={project.totals} />
+        <OwedWages project={project} />
         <p className={overview.muted}>{i18n.t("projects.moneyRules")}</p>
       </section>
 
@@ -133,6 +136,7 @@ const ProjectPage = () => {
         closed={closed} adding={adding === "sale"} onAddingDone={() => setAdding(null)} />
 
       <PartnersSection project={project} accounts={accountsData?.accounts ?? []} transactions={transactions} />
+      <WorkersSection project={project} accounts={accountsData?.accounts ?? []} closed={closed} />
 
       {(budget || project.notes || project.startDate || project.endDate) && (
         <section className={overview.card} aria-labelledby="project-about">

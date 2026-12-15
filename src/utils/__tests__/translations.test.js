@@ -38,6 +38,8 @@ const usedKeys = () => {
   }
   return [...keys].sort();
 };
+// a plural key ("x_one", "x_other"...) is asked for as "x" with a count
+const missing = keys.filter((key) => !(key in flat) && !(`${key}_other` in flat));
 
 describe("translations", () => {
   const keys = usedKeys();

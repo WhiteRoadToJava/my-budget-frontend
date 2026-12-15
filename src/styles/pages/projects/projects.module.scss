@@ -122,6 +122,7 @@
 // ---------- partners ----------
 
 .tableWrap {
+  position: relative; // keeps hidden labels (.srOnly) inside the scrolling box
   overflow-x: auto;
 }
 
@@ -218,15 +219,10 @@
   align-self: flex-start;
 }
 
-
-
 // the PDF and WhatsApp buttons under a partner's statement
 .statementActions {
   margin-top: 1rem;
 }
-
-
-
 
 // a person's projects on the partners page
 .personProjects {
@@ -324,8 +320,6 @@
   }
 }
 
-
-
 /* "with receipts" next to a PDF button */
 .receiptsOption {
   display: inline-flex;
@@ -334,4 +328,129 @@
   font-size: variable.$font-sm;
   color: variable.$color-text-muted;
   cursor: pointer;
+}
+
+
+// ---------- workers ----------
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// a fixed-price worker's jobs, inside his row of the workers form
+.jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.jobRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0;
+  border-top: 1px dashed variable.$color-border;
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+
+  .linkButton {
+    font-size: 1.4rem;
+    padding: 0 0.75rem;
+  }
+}
+
+.calendar {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+
+  th {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: variable.$color-text-muted;
+  }
+
+  td {
+    padding: 0;
+  }
+}
+
+.day {
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 36px;
+  border-radius: variable.$radius-xs;
+  border: 1px solid variable.$color-border;
+  background: variable.$surface-2;
+  color: variable.$color-text;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid variable.$accent-text;
+    outline-offset: 1px;
+  }
+}
+
+.dayPRESENT {
+  background: variable.$status-ok-bg;
+  border-color: variable.$status-ok;
+  color: variable.$status-ok;
+  font-weight: 600;
+}
+
+.dayABSENT {
+  background: variable.$status-bad-bg;
+  border-color: variable.$status-bad;
+  color: variable.$status-bad;
+  font-weight: 600;
+}
+
+.dayLEAVE {
+  background: variable.$status-warn-bg;
+  border-color: variable.$status-warn;
+  color: variable.$status-warn;
+  font-weight: 600;
+}
+
+// a day that does not count toward the wage (absent, or leave not paid)
+.dayUnpaid {
+  border-style: dashed;
+}
+
+// the day being changed
+.dayPicked {
+  outline: 2px solid variable.$accent-text;
+  outline-offset: 1px;
+}
+
+.dayForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border-radius: variable.$radius-md;
+  background: variable.$surface-2;
+}
+
+// a line under a name or an amount in the workers table
+.smallBlock {
+  display: block;
 }

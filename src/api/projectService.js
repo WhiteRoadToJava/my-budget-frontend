@@ -84,3 +84,21 @@ export const deleteSettlement = async (id, settlementId) => {
   await api.delete(`/user/projects/${id}/settlements/${settlementId}`);
 };
 
+
+
+// ---------- workers (phase 5A) ----------
+
+// the whole workers list; a worker with days or payments cannot be removed (409)
+export const updateWorkers = async (id, workers) =>
+  (await api.put(`/user/projects/${id}/workers`, workers)).data;
+
+// one worker's days; month "2026-12" = only that month
+export const getAttendance = async (id, workerId, month) =>
+  (await api.get(`/user/projects/${id}/attendance`, { params: { workerId, month } })).data;
+
+// one day: { workerId, date, status: PRESENT | ABSENT | LEAVE, paid }
+export const saveAttendance = async (id, day) => (await api.put(`/user/projects/${id}/attendance`, day)).data;
+
+export const deleteAttendance = async (id, attendanceId) => {
+  await api.delete(`/user/projects/${id}/attendance/${attendanceId}`);
+};
