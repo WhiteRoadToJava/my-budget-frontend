@@ -368,6 +368,21 @@
     "backToLogin": "Tillbaka till inloggningen",
     "genericError": "Det gick inte att skicka mejlet. Försök igen senare."
   },
+    "deviceCode": {
+    "header": "Bekräfta inloggningen från en ny enhet",
+    "intro": "Det här är en ny enhet. Vi skickade en 6-siffrig kod till",
+    "label": "Inloggningskod",
+    "submit": "Bekräfta",
+    "sixDigits": "Skriv den 6-siffriga koden från mejlet.",
+    "wrong": "Koden är fel. Kontrollera den och försök igen.",
+    "tooMany": "För många felaktiga försök. Logga in igen för att få en ny kod.",
+    "expired": "Koden har gått ut. Logga in igen för att få en ny kod.",
+    "tooSoon": "Vänta en stund innan du ber om en ny kod.",
+    "sent": "Vi skickade en ny kod.",
+    "resend": "Skicka en ny kod",
+    "resendIn": "Ny kod om {{count}} s",
+    "back": "Tillbaka"
+  },
   "login": {
     "header": "Vänligen ange dina inloggningsuppgifter",
     "tagline": "Dina konton, skulder och projekt, i alla valutor, på ett ställe.",
@@ -1375,7 +1390,11 @@
       "currentWrong": "Det nuvarande lösenordet är fel.",
       "weak": "Det nya lösenordet uppfyller inte reglerna nedan.",
       "same": "Det nya lösenordet är samma som det nuvarande.",
-      "mismatch": "De nya lösenorden stämmer inte överens."
+      "mismatch": "De nya lösenorden stämmer inte överens.",
+            "deviceApproval": "Inloggning från en ny enhet",
+      "deviceApprovalOn": "Be om en kod via mejl",
+      "deviceApprovalOff": "Be inte om kod",
+      "deviceApprovalHint": "När du loggar in från en webbläsare du inte använt förut mejlar vi en 6-siffrig kod. Då kan ingen logga in, även om de kan ditt lösenord."
     },
     "preferences": {
       "title": "Inställningar",

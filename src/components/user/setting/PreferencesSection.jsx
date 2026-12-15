@@ -22,7 +22,7 @@ const accountLabel = (account) => `${account.name} (${account.currency})`;
 
 
 // One group of pill buttons. "" is the "not chosen" pill, which clears the value.
-const Choices = ({ id, title, options, value, onChoose, disabled }) => (
+export const Choices = ({ id, title, options, value, onChoose, disabled }) => (
 
 
   <div>

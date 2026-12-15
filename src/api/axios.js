@@ -23,9 +23,7 @@ api.defaults.adapter = outboxAdapter(axios.getAdapter(axios.defaults.adapter));
 export const CSRF_HEADER = { 'X-Requested-With': 'MyBudget' };
 
 // requests that must never start a refresh themselves
-const AUTH_PATHS = ['/auth/login', '/auth/refresh', '/auth/logout'];
-const isAuthRequest = (config) => AUTH_PATHS.some((path) => config?.url?.includes(path));
-
+const AUTH_PATHS = ['/auth/login', '/auth/refresh', '/auth/logout', '/auth/verify-device', '/auth/resend-device-code'];const isAuthRequest = (config) => AUTH_PATHS.some((path) => config?.url?.includes(path));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // One refresh at a time in this tab (and, with the lock, across tabs): every request that
