@@ -1363,7 +1363,8 @@
   "dropDown": {
     "search": "بحث...",
     "searchAccount": "ابحث عن حساب",
-    "noResults": "لا توجد نتائج"
+    "noResults": "لا توجد نتائج",
+    "placeholder": "اختر"
   },
   "cancel": {
     "cancelled": "ملغاة",
