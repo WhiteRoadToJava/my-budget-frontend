@@ -1,5 +1,4 @@
 import { createContext, useState, useEffect } from "react";
-import api from "../api/axios";
 import { useContext } from "react";
 import { getUser } from "../api/userService";
 import { useQueryClient } from "@tanstack/react-query";
@@ -8,7 +7,8 @@ import { cacheOwner, clearOfflineCache, isOtherUser } from "../utils/pwa/offline
 import { itemsOf, keepOnlyUser, loadOutbox, removeUser } from "../utils/pwa/outbox";
 import { disablePushQuietly } from "../utils/pwa/push";
 import i18n from "../configuration/i18n";
-
+import api, { refreshAccessToken } from "../api/axios";
+import { clearAccessToken, getAccessToken, setAccessToken, takeLegacyToken } from "../api/session";
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -20,8 +20,27 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const queryClient = useQueryClient();
 
+  // A new page has no access token (it lives in memory): get one from the refresh cookie.
+  // Only when someone signed in on this device before; a visitor is simply not signed in.
+  // false: nothing answered (no internet), the caller keeps the last user.
+  const restoreSession = async () => {
+    const legacy = takeLegacyToken();
+    const signedInBefore = Boolean(legacy || localStorage.getItem("authUser"));
+    if (getAccessToken() || !signedInBefore) return true;
+    try {
+      await refreshAccessToken();
+      return true;
+    } catch (error) {
+      if (!error.response) return false;
+      // signed in with the old version: no refresh cookie yet, its token works until it expires
+      if (legacy) setAccessToken(legacy);
+      return true;
+    }
+  };
+
   const checkAuthStatus = async () => {
     try {
+      if (!(await restoreSession())) throw new Error("Network Error");
       const response = await api.get("/auth/check", {
         withCredentials: true,
       });
@@ -35,6 +54,7 @@ export const AuthProvider = ({ children }) => {
         setCurrentUser(offlineUser);
       } else {
         setCurrentUser(null);
+        clearAccessToken();
         localStorage.removeItem("token");
         forgetUser();
       }
@@ -42,9 +62,15 @@ export const AuthProvider = ({ children }) => {
       setLoading(false);
     }
   };
+
+
+
+  // once, when the app opens
   useEffect(() => {
     checkAuthStatus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
 
   const login = async (loginData) => {
     try {
@@ -62,7 +88,9 @@ export const AuthProvider = ({ children }) => {
           // nor their rows waiting to be sent
           await keepOnlyUser(response.data.username);
         }
-        localStorage.setItem("token", token); // تخزين التوكن الحقيقي
+        // in memory only; the refresh cookie (HttpOnly) brings the next ones
+        setAccessToken(token);
+        localStorage.removeItem("token");
         const profiles = await getUser();
         localStorage.setItem("profiles", JSON.stringify(profiles));
         rememberUser(response.data);
@@ -82,21 +110,19 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
- const register = async (registerData) => {
-  try {
-    const response = await api.post("/auth/register", registerData);
-    // الحساب غير مفعّل لحد ما يتأكد الإيميل، فمش بنعمل setCurrentUser هنا
-    return response.data;
-  } catch (error) {
-    console.error("Error during register:", error.response?.data || error.message);
-    throw error;
-  }
-};
+  const register = async (registerData) => {
+    try {
+      const response = await api.post("/auth/register", registerData);
+      // الحساب غير مفعّل لحد ما يتأكد الإيميل، فمش بنعمل setCurrentUser هنا
+      return response.data;
+    } catch (error) {
+      console.error("Error during register:", error.response?.data || error.message);
+      throw error;
+    }
+  };
 
-  // The server clears its cookie, but the token is also kept in localStorage and
-  // sent as a Bearer header: without removing it here, reloading the page signed
-  // the user straight back in. The local cleanup runs even when the request fails.
-  // The language choice is kept on purpose.
+  // The server ends the refresh token and clears its cookie; the access token in memory
+  // is dropped here. The local cleanup runs even when the request fails.
   const logout = async () => {
     // rows still waiting to be sent are lost with the logout: ask first
     const user = cacheOwner();
@@ -109,6 +135,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error("Error during logout:", error.response?.data || error.message);
     } finally {
+      clearAccessToken();
       localStorage.removeItem("token");
       localStorage.removeItem("profiles");
       forgetUser();

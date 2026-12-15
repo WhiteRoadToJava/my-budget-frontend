@@ -14,11 +14,11 @@ export const rememberUser = (user, storage = localStorage) => {
 
 export const forgetUser = (storage = localStorage) => storage.removeItem(KEY);
 
-// the user to keep when /auth/check failed: only when nothing answered (no internet,
-// server down) and a token is still there; null otherwise (signed out)
+// the user to keep when the refresh or /auth/check failed: only when nothing answered
+// (no internet, server down) and a user was signed in here; null otherwise (signed out).
+// The token itself is never kept on the device (it lives in memory and in an HttpOnly cookie).
 export const userWhenOffline = (error, storage = localStorage) => {
   if (error?.response) return null;
-  if (!storage.getItem("token")) return null;
   try {
     return JSON.parse(storage.getItem(KEY)) ?? null;
   } catch {
