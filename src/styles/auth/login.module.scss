@@ -27,11 +27,21 @@
 .lForm {
   width: 100%;
 }
-
-.terminal {
+// the logo and one line about the app, above the form
+.brand {
   display: flex;
-  justify-content: center;
-  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 26rem;
+  color: variable.$color-text-gray;
+  font-size: variable.$font-md;
+  line-height: 1.5;
 }
 
 .form {

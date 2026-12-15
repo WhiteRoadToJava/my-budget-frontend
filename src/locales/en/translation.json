@@ -370,6 +370,8 @@
   },
   "login": {
     "header": "Please enter your details",
+    "tagline": "Your accounts, debts and projects, in every currency, in one place.",
+
     "username": "Username",
     "email": "Email",
     "password": "Password",

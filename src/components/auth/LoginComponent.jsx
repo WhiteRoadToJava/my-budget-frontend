@@ -1,7 +1,6 @@
 "use client";
 import styles from "../../styles/auth/login.module.scss";
-import LoginTerminal from "./LoginTerminal";
-import Button from "../../components/btns/Button";
+import MyBudgetLogo from "../icons/logos/MyBudgetLogo"; import Button from "../../components/btns/Button";
 import ResendActivation from "./ResendActivation.jsx";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -84,7 +83,11 @@ export default function LoginComponent() {
 
   return (
     <div className={styles.formContainer}>
-      <div className={styles.terminal}><LoginTerminal /></div>
+      {/* who we are, in one line, above the form */}
+      <div className={styles.brand}>
+        <MyBudgetLogo size={48} large />
+        <p className={styles.tagline}>{i18n.t("login.tagline")}</p>
+      </div>
       <div className={styles.header}><p>{i18n.t("login.header")}</p></div>
       <div className={styles.lForm}>
         <form className={styles.form} onSubmit={handleSubmit}>
