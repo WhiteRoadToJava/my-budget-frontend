@@ -57,7 +57,6 @@ const SettingPage = () => {
           ) : (
             <ProfileSection key={user.username} user={user} />
           ))}
-        {tab === "security" && <SecuritySection />}
         {tab === "preferences" && <PreferencesSection />}
         {tab === "data" && <DataSection />}
         {tab === "security" && (
