@@ -107,6 +107,60 @@ flex-shrink: 0;
   justify-content: flex-end;
 }
 
+// a part of the security tab under the password form, with a line above it
+.separated {
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid variable.$color-border;
+}
+
+// "My devices"
+.deviceList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.device {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid variable.$color-border;
+  border-radius: variable.$radius-md;
+  background: variable.$surface-1;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.deviceText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  min-width: 0;
+
+  .label {
+    flex-basis: 100%;
+    margin: 0;
+  }
+}
+
+.deviceBadge {
+  padding: 0.1rem 0.55rem;
+  border-radius: variable.$radius-pill;
+  background: variable.$color-tennis;
+  color: variable.$on-accent;
+  font-size: variable.$font-sm;
+}
+
 .error,
 .saved {
   margin: 0;

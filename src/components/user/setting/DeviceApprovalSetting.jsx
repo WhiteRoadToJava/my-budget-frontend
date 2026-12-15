@@ -12,7 +12,7 @@ const DeviceApprovalSetting = () => {
   const on = preferences.newDeviceApproval !== false;
 
   return (
-    <div className={styles.section}>
+    <div className={`${styles.section} ${styles.separated}`}>
       <Choices
         id="settings-device-approval"
         title={i18n.t("settings.security.deviceApproval")}

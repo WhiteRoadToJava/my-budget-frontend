@@ -368,7 +368,7 @@
     "backToLogin": "Back to login",
     "genericError": "Could not send the email. Please try again later."
   },
-    "deviceCode": {
+  "deviceCode": {
     "header": "Confirm the sign-in from a new device",
     "intro": "This is a new device. We sent a 6-digit code to",
     "label": "Sign-in code",
@@ -1408,10 +1408,22 @@
       "weak": "The new password does not meet the rules below.",
       "same": "The new password is the same as the current one.",
       "mismatch": "The new passwords do not match.",
-            "deviceApproval": "Sign-in from a new device",
+      "deviceApproval": "Sign-in from a new device",
       "deviceApprovalOn": "Ask for an email code",
       "deviceApprovalOff": "Don't ask",
       "deviceApprovalHint": "When you sign in from a browser you haven't used before, we email you a 6-digit code. So nobody can sign in, even if they know your password."
+    },
+    "devices": {
+      "title": "My devices",
+      "hint": "The browsers you signed in from. If you don't know one, sign it out and change your password.",
+      "thisDevice": "This device",
+      "lastUsed": "Last used",
+      "added": "Added",
+      "signOut": "Sign out",
+      "signOutOthers": "Sign out all other devices",
+      "confirmOne": "Sign out \"{{name}}\"? It will need an email code to sign in again.",
+      "confirmOthers": "Sign out every device but this one? They will all need an email code to sign in again.",
+      "loadError": "Couldn't load your devices."
     },
     "preferences": {
       "title": "Preferences",
