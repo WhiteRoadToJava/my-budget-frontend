@@ -1,7 +1,6 @@
 "use client";
 import styles from "../../styles/auth/login.module.scss";
-import LoginTerminal from "./LoginTerminal";
-import Button from "../../components/btns/Button";
+import MyBudgetLogo from "../icons/logos/MyBudgetLogo"; import Button from "../../components/btns/Button";
 import ResendActivation from "./ResendActivation.jsx";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -12,6 +11,7 @@ import { minutesToWait } from "../../utils/auth/tooManyAttempts.js";
 import Turnstile from "./Turnstile.jsx";
 import { TURNSTILE_SITE_KEY } from "../../utils/auth/turnstile.js";
 import PasswordInput from "../inputs/PasswordInput.jsx";
+import DeviceCodeForm from "./DeviceCodeForm.jsx";
 
 export default function LoginComponent() {
   const [user, setUser] = useState({ username: "", password: "" });
@@ -24,6 +24,8 @@ export default function LoginComponent() {
   const [captchaNeeded, setCaptchaNeeded] = useState(false);
   const [captchaToken, setCaptchaToken] = useState("");
   const [captchaRound, setCaptchaRound] = useState(0);
+  // a new browser: the server sent a code by email, { challengeId, email }
+  const [challenge, setChallenge] = useState(null);
   const navigation = useNavigate();
   const { login, currentUser, loading } = useAuth();
 
@@ -55,7 +57,8 @@ export default function LoginComponent() {
     }
     setIsLoading(true);
     try {
-      await login({ ...user, captchaToken });
+      const result = await login({ ...user, captchaToken });
+      if (result?.deviceApproval) setChallenge(result.deviceApproval);
     } catch (error) {
       if (captchaNeeded) setCaptchaRound((r) => r + 1);
       const status = error.response?.status;
@@ -84,8 +87,29 @@ export default function LoginComponent() {
 
   return (
     <div className={styles.formContainer}>
-      <div className={styles.terminal}><LoginTerminal /></div>
-      <div className={styles.header}><p>{i18n.t("login.header")}</p></div>
+      {/* who we are, in one line, above the form */}
+      <div className={styles.brand}>
+        <MyBudgetLogo size={48} large />
+        <p className={styles.tagline}>{i18n.t("login.tagline")}</p>
+      </div>
+      <div className={styles.header}>
+        <p>{challenge ? i18n.t("deviceCode.header") : i18n.t("login.header")}</p>
+      </div>
+      <div className={styles.lForm}>
+        {challenge ? (
+          <DeviceCodeForm
+            challenge={challenge}
+            onBack={(message) => {
+              setChallenge(null);
+              setErrorMessage(message);
+            }}
+          />
+        ) : (
+          <form className={styles.form} onSubmit={handleSubmit}>
+            {/* … the form as it is … */}
+          </form>
+        )}
+      </div>
       <div className={styles.lForm}>
         <form className={styles.form} onSubmit={handleSubmit}>
           <input className={styles.input} type="text" placeholder={i18n.t("login.username")} value={user.username} onChange={handleInputChange} name="username" autoComplete="username" required />

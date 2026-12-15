@@ -4,7 +4,7 @@
   width: min(100%, 34rem);
   min-height: 36rem;
   padding: clamp(1.5rem, 5vw, 3rem);
-  background: rgba(23, 33, 57, 0.9);
+  background: variable.$glass-bg;
   border: 1px solid variable.$color-border;
   border-radius: variable.$radius-large;
   box-shadow: variable.$shadow-card;
@@ -27,11 +27,21 @@
 .lForm {
   width: 100%;
 }
-
-.terminal {
+// the logo and one line about the app, above the form
+.brand {
   display: flex;
-  justify-content: center;
-  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 26rem;
+  color: variable.$color-text-gray;
+  font-size: variable.$font-md;
+  line-height: 1.5;
 }
 
 .form {
@@ -46,7 +56,7 @@
   min-height: 3.25rem;
   padding: 0.9rem 1rem;
   color: variable.$color-text;
-  background: rgba(11, 16, 32, 0.52);
+  background: variable.$input-bg;
   border: 1px solid variable.$color-border;
   border-radius: variable.$radius-md;
   outline: none;
@@ -54,8 +64,8 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 
   &:focus {
-    background: rgba(11, 16, 32, 0.72);
-    border-color: variable.$color-tennis;
+    background: variable.$input-bg-focus;
+    border-color: variable.$accent-text;
     box-shadow: variable.$shadow-glow;
   }
 
@@ -92,7 +102,7 @@
 
   &:hover,
   &:focus-visible {
-    color: variable.$color-tennis;
+    color: variable.$accent-text;
   }
 }
 
@@ -104,7 +114,7 @@
   text-align: center;
 
   a {
-    color: variable.$color-tennis;
+    color: variable.$accent-text;
     text-decoration: none;
 
     &:hover,
@@ -123,8 +133,8 @@
 .errorMessage {
   padding: 0.75rem 0.9rem;
   color: variable.$color-error;
-  background: rgba(255, 107, 120, 0.1);
-  border: 1px solid rgba(255, 107, 120, 0.25);
+  background: variable.$error-bg;
+  border: 1px solid variable.$error-border;
   border-radius: variable.$radius-md;
   font-size: variable.$font-sm;
 }
@@ -137,5 +147,31 @@
   .formContainer {
     min-height: auto;
     border-radius: variable.$radius-large;
+  }
+}
+
+
+// the 6-digit code from the email (a sign-in from a new browser)
+.codeInput {
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 0.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+// "send a new code" and "back", in the line under the button
+.linkButton {
+  padding: 0;
+  color: variable.$accent-text;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+
+  &:disabled {
+    color: variable.$color-text-muted;
+    cursor: default;
+    text-decoration: none;
   }
 }

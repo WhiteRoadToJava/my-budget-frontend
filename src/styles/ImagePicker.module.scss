@@ -57,7 +57,7 @@ img {
 
     &:hover,
     &:focus-visible {
-        background: variable.$color-error;
+        background: variable.$error-fill;
         outline: none;
     }
 }

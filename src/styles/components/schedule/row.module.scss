@@ -6,7 +6,7 @@
   align-items: center;
   padding: 0.85rem 1rem;
   color: variable.$color-text;
-  background: rgba(11, 16, 32, 0.34);
+  background: variable.$row-bg;
   border: 1px solid variable.$color-border;
   border-left: 4px solid transparent;
   border-radius: variable.$radius-small;
@@ -14,7 +14,7 @@
   transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
   &[data-type="INCOMSE"] {
-    border-left-color: variable.$color-tennis;
+    border-left-color: variable.$accent-text;
   }
   &[data-type="EXPENSE"] {
     border-left-color: variable.$color-error;
@@ -32,13 +32,13 @@
   }
 
   &:hover {
-    background: rgba(30, 42, 69, 0.8);
+    background: variable.$row-bg-hover;
     border-color: variable.$color-border-strong;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    box-shadow: variable.$shadow-row;
   }
 
   &:focus-visible {
-    outline: 2px solid variable.$color-tennis;
+    outline: 2px solid variable.$accent-text;
     outline-offset: 2px;
   }
 
@@ -54,10 +54,10 @@
   text-transform: capitalize;
 
   &[data-type="in-transfer"] {
-    color: variable.$color-tennis;
+    color: variable.$accent-text;
   }
   &[data-type="out-transfer"] {
-    color: variable.$hover-cancel;
+    color: variable.$cancel-text;
   }
 }
 

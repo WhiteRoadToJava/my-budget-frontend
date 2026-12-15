@@ -19,7 +19,7 @@ export default function MenuItem({ item, isOpen, onClick }) {
       <div className={styles.menuIcon}>
         {item.icon
           ? React.cloneElement(item.icon, {
-            fill: isActive ? "#0b1020" : "#aeb8cb",
+            fill: isActive ? "var(--on-accent)" : "var(--color-text-gray)",
           })
           : item.component || null}
       </div>

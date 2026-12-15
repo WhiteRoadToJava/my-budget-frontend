@@ -14,7 +14,6 @@ const memory = () => {
 describe("opening the app offline", () => {
   it("keeps the last user when the server could not be reached", () => {
     const storage = memory();
-    storage.setItem("token", "t");
     rememberUser({ jwtToken: "secret", username: "sara@mail.se", roles: ["USER"] }, storage);
     // the token is not kept twice
     expect(storage.getItem("authUser")).not.toContain("secret");
@@ -23,16 +22,13 @@ describe("opening the app offline", () => {
 
   it("signs out when the server answered (the token is no longer good)", () => {
     const storage = memory();
-    storage.setItem("token", "t");
     rememberUser({ username: "sara@mail.se" }, storage);
     expect(userWhenOffline({ response: { status: 401 } }, storage)).toBeNull();
     expect(userWhenOffline({ response: { status: 403 } }, storage)).toBeNull();
   });
 
-  it("needs a token and a remembered user", () => {
+   it("needs a remembered user (the token is never kept on the device)", () => {
     const storage = memory();
-    expect(userWhenOffline(new Error("Network Error"), storage)).toBeNull();
-    storage.setItem("token", "t");
     expect(userWhenOffline(new Error("Network Error"), storage)).toBeNull();
     rememberUser({ username: "a" }, storage);
     forgetUser(storage);

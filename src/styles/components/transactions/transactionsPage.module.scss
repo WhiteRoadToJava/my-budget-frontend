@@ -122,7 +122,7 @@
   &[aria-selected="true"] {
     color: variable.$color-text;
     background: variable.$surface-3;
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
   }
 
   &:focus-visible {

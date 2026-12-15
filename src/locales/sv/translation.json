@@ -368,8 +368,24 @@
     "backToLogin": "Tillbaka till inloggningen",
     "genericError": "Det gick inte att skicka mejlet. Försök igen senare."
   },
+  "deviceCode": {
+    "header": "Bekräfta inloggningen från en ny enhet",
+    "intro": "Det här är en ny enhet. Vi skickade en 6-siffrig kod till",
+    "label": "Inloggningskod",
+    "submit": "Bekräfta",
+    "sixDigits": "Skriv den 6-siffriga koden från mejlet.",
+    "wrong": "Koden är fel. Kontrollera den och försök igen.",
+    "tooMany": "För många felaktiga försök. Logga in igen för att få en ny kod.",
+    "expired": "Koden har gått ut. Logga in igen för att få en ny kod.",
+    "tooSoon": "Vänta en stund innan du ber om en ny kod.",
+    "sent": "Vi skickade en ny kod.",
+    "resend": "Skicka en ny kod",
+    "resendIn": "Ny kod om {{count}} s",
+    "back": "Tillbaka"
+  },
   "login": {
     "header": "Vänligen ange dina inloggningsuppgifter",
+    "tagline": "Dina konton, skulder och projekt, i alla valutor, på ett ställe.",
     "username": "Användarnamn",
     "email": "E-postadress",
     "password": "Lösenord",
@@ -1374,7 +1390,23 @@
       "currentWrong": "Det nuvarande lösenordet är fel.",
       "weak": "Det nya lösenordet uppfyller inte reglerna nedan.",
       "same": "Det nya lösenordet är samma som det nuvarande.",
-      "mismatch": "De nya lösenorden stämmer inte överens."
+      "mismatch": "De nya lösenorden stämmer inte överens.",
+      "deviceApproval": "Inloggning från en ny enhet",
+      "deviceApprovalOn": "Be om en kod via mejl",
+      "deviceApprovalOff": "Be inte om kod",
+      "deviceApprovalHint": "När du loggar in från en webbläsare du inte använt förut mejlar vi en 6-siffrig kod. Då kan ingen logga in, även om de kan ditt lösenord."
+    },
+    "devices": {
+      "title": "Mina enheter",
+      "hint": "Webbläsarna du loggat in från. Känner du inte igen en, logga ut den och byt lösenord.",
+      "thisDevice": "Den här enheten",
+      "lastUsed": "Senast använd",
+      "added": "Tillagd",
+      "signOut": "Logga ut",
+      "signOutOthers": "Logga ut alla andra enheter",
+      "confirmOne": "Logga ut \"{{name}}\"? Den behöver en kod via mejl för att logga in igen.",
+      "confirmOthers": "Logga ut alla enheter utom den här? De behöver en kod via mejl för att logga in igen.",
+      "loadError": "Kunde inte hämta dina enheter."
     },
     "preferences": {
       "title": "Inställningar",
@@ -1901,5 +1933,12 @@
     "due": "Betalningsdag: {{date}}.",
     "wasDue": "Betalningsdagen var {{date}}.",
     "thanks": "Tack!"
+  },
+  "theme": {
+    "label": "Utseende",
+    "light": "Ljust",
+    "dark": "Mörkt",
+    "auto": "Auto",
+    "hint": "Auto följer din enhet. Ditt val sparas med ditt konto och syns på alla dina enheter."
   }
 }

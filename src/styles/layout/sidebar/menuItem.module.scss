@@ -14,7 +14,7 @@
 
   .item {
     background: variable.$color-tennis;
-    box-shadow: 0 8px 20px rgba(214, 255, 65, 0.12);
+    box-shadow: 0 8px 20px variable.$accent-glow;
   }
 
   .menuText {
@@ -57,7 +57,7 @@
 
   &:hover {
     color: variable.$color-text;
-    background: rgba(174, 184, 203, 0.08);
+    background: variable.$hover-wash;
     border-color: variable.$color-border;
   }
 }
@@ -97,6 +97,6 @@
 }
 
 .menuItem:focus-within .item {
-  outline: 2px solid variable.$color-tennis;
+  outline: 2px solid variable.$accent-text;
   outline-offset: 2px;
 }

@@ -215,7 +215,7 @@
   cursor: pointer;
 
   &[aria-pressed="true"] {
-    border-color: variable.$color-tennis;
+    border-color: variable.$accent-text;
   }
 
   &:focus-visible {

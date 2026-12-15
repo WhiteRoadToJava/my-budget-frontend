@@ -18,12 +18,12 @@
   transition: background 0.2s;
 
   &:focus-visible {
-    outline: 2px solid variable.$color-tennis;
+    outline: 2px solid variable.$accent-text;
     outline-offset: 2px;
   }
 
   &:hover {
-    background-color: variable.$color-blue-hover;
+    background-color: variable.$blue-fill-hover;
   }
 
   .dot {

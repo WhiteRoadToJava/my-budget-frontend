@@ -23,7 +23,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid variable.$color-tennis;
+    outline: 2px solid variable.$accent-text;
     outline-offset: 3px;
   }
 
@@ -36,24 +36,24 @@
 .primary {
   color: variable.$color-black;
   background: variable.$color-tennis;
-  box-shadow: 0 8px 20px rgba(214, 255, 65, 0.12);
+  box-shadow: 0 8px 20px variable.$accent-glow;
 
   &:hover:not(:disabled) {
     background: variable.$hover-primary;
-    box-shadow: 0 10px 24px rgba(214, 255, 65, 0.2);
+    box-shadow: 0 10px 24px variable.$accent-glow-strong;
   }
 }
 
 .secondary {
   color: variable.$color-black;
-  background: variable.$color-purple;
+  background: variable.$purple-fill;
 
   &:hover:not(:disabled) { background: variable.$hover-secondary; }
 }
 
 .cancel {
   color: variable.$color-black;
-  background: variable.$color-fire;
+  background: variable.$fire-fill;
 
   &:hover:not(:disabled) { background: variable.$hover-cancel; }
 }
@@ -67,9 +67,9 @@
 
 .blue {
   color: variable.$color-black;
-  background: variable.$color-blue;
+  background: variable.$blue-fill;
 
-  &:hover:not(:disabled) { background: variable.$color-blue-hover; }
+  &:hover:not(:disabled) { background: variable.$blue-fill-hover; }
 }
 
 .dark {
@@ -87,15 +87,15 @@
   border-color: variable.$color-fire;
 
   &:hover:not(:disabled) {
-    color: variable.$hover-cancel;
-    border-color: variable.$hover-cancel;
+    color: variable.$cancel-text;
+    border-color: variable.$cancel-text;
   }
 }
 
 .delete,
 .delete-outlined {
   color: variable.$color-black;
-  background: variable.$color-error;
+  background: variable.$error-fill;
 
   &:hover:not(:disabled) { background: variable.$hover-error; }
 }
@@ -108,9 +108,9 @@
 
 .yellow-outlined,
 .yellow-outlined-success {
-  color: variable.$color-tennis;
+  color: variable.$accent-text;
   background: transparent;
-  border-color: variable.$color-tennis;
+  border-color: variable.$accent-text;
 
   &:hover:not(:disabled) {
     color: variable.$color-black;
@@ -125,7 +125,7 @@
 
   &:hover:not(:disabled) {
     color: variable.$color-black;
-    background: variable.$color-purple;
+    background: variable.$purple-fill;
   }
 }
 

@@ -1,54 +1,87 @@
 @use "sass:map";
 
-// colors
-$primaryBg: #0b1020;
-
-$color-tennis: #d6ff41;
-$color-purple: #dabdff;
-$color-fire: #f87931;
-$color-blue: #5aa9ff;
-$color-blue-hover: #8bc4ff;
-
-$color-gray-dark: #151b2d;
-$color-gray-caviar: #1a2235;
-$color-gray-medium: #232d45;
-$color-gray-jet: #34415d;
-$color-gray-light: #8490aa;
-
-$color-text: #f8fafc;
-$color-text-gray: #aeb8cb;
-$color-icy-lilac: #e9eaf8;
-$color-black: #000;
-
-$color-error: #ff6b78;
-$color-success: #8be28b;
-
+// colors: the values live in _theme.scss as CSS variables, one set per theme
+$primaryBg: var(--primary-bg);
+$color-tennis: var(--color-tennis);
+$color-purple: var(--color-purple);
+$color-fire: var(--color-fire);
+$color-blue: var(--color-blue);
+$color-blue-hover: var(--color-blue-hover);
+$color-gray-dark: var(--color-gray-dark);
+$color-gray-caviar: var(--color-gray-caviar);
+$color-gray-medium: var(--color-gray-medium);
+$color-gray-jet: var(--color-gray-jet);
+$color-gray-light: var(--color-gray-light);
+$color-text: var(--color-text);
+$color-text-gray: var(--color-text-gray);
+$color-icy-lilac: var(--color-icy-lilac);
+$color-black: var(--color-black);
+$color-error: var(--color-error);
+$color-success: var(--color-success);
 // semantic surfaces
-$surface-1: #11182a;
-$surface-2: #172139;
-$surface-3: #1e2a45;
-$color-border: rgba(174, 184, 203, 0.14);
-$color-border-strong: rgba(214, 255, 65, 0.35);
-$color-text-muted: #8490aa;
-$shadow-card: 0 18px 45px rgba(2, 6, 23, 0.24);
-$shadow-glow: 0 0 0 4px rgba(214, 255, 65, 0.1);
-
+$surface-1: var(--surface-1);
+$surface-2: var(--surface-2);
+$surface-3: var(--surface-3);
+$color-border: var(--color-border);
+$color-border-strong: var(--color-border-strong);
+$color-text-muted: var(--color-text-muted);
+$shadow-card: var(--shadow-card);
+$shadow-glow: var(--shadow-glow);
 // hover colors
-$hover-primary: #e5ff87;
-$hover-secondary: #f0e3ff;
-$hover-light: #c2c3d0;
-$hover-dark: #202b43;
-$hover-cancel: #f9935a;
-$hover-error: #e91000;
-
+$hover-primary: var(--hover-primary);
+$hover-secondary: var(--hover-secondary);
+$hover-light: var(--hover-light);
+$hover-dark: var(--hover-dark);
+$hover-cancel: var(--hover-cancel);
+$hover-error: var(--hover-error);
 // light shades success and hover
-$light-success: #b7dc99;
-$light-error: #e36b63;
-
+$light-success: var(--light-success);
+$light-error: var(--light-error);
 // gradients
-$gradient-bg: linear-gradient(160deg, #18233b 0%, #11182a 52%, #0d1425 100%);
-$gradient-horizontal: linear-gradient(90deg, #1d2943 0%, #d6ff41 50%, #1d2943 100%);
-$gradient-tennis: linear-gradient(90deg, #1d2943 0%, #d6ff41 50%, #1d2943 100%);
+$gradient-bg: var(--gradient-bg);
+$gradient-horizontal: var(--gradient-horizontal);
+$gradient-tennis: var(--gradient-tennis);
+
+// colors that were written straight into the components
+$on-accent: var(--on-accent);
+$accent-text: var(--accent-text);
+$error-bg: var(--error-bg);
+$error-border: var(--error-border);
+$error-border-strong: var(--error-border-strong);
+$success-bg: var(--success-bg);
+$success-border: var(--success-border);
+$mint: var(--mint);
+$mint-bg: var(--mint-bg);
+$mint-border: var(--mint-border);
+$status-ok: var(--status-ok);
+$status-ok-bg: var(--status-ok-bg);
+$status-warn: var(--status-warn);
+$status-warn-bg: var(--status-warn-bg);
+$status-bad: var(--status-bad);
+$status-bad-bg: var(--status-bad-bg);
+$glass-bg: var(--glass-bg);
+$navbar-bg: var(--navbar-bg);
+$input-bg: var(--input-bg);
+$input-bg-focus: var(--input-bg-focus);
+$row-bg: var(--row-bg);
+$row-bg-hover: var(--row-bg-hover);
+$shadow-row: var(--shadow-row);
+$overlay: var(--overlay);
+$overlay-strong: var(--overlay-strong);
+$accent-wash: var(--accent-wash);
+$accent-halo: var(--accent-halo);
+$accent-glow: var(--accent-glow);
+$accent-glow-strong: var(--accent-glow-strong);
+$blue-halo: var(--blue-halo);
+$hover-wash: var(--hover-wash);
+$grid-line: var(--grid-line);
+$cancel-text: var(--cancel-text);
+$error-fill: var(--error-fill);
+$success-fill: var(--success-fill);
+$blue-fill: var(--blue-fill);
+$blue-fill-hover: var(--blue-fill-hover);
+$purple-fill: var(--purple-fill);
+$fire-fill: var(--fire-fill);
 
 // border-radius
 $radius-large: 24px;
@@ -59,7 +92,7 @@ $radius-pill: 999px;
 
 $color-stroke: $color-border;
 $color-jet: $color-gray-jet;
-$color-white: white;
+$color-white: var(--color-white);
 
 // padding
 $padding-base: 2rem;

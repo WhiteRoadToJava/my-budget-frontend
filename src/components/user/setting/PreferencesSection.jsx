@@ -10,13 +10,21 @@ import CurrencyLabel from "../../currencies/CurrencyLabel";
 import { formatAmount } from "../../../utils/currencies/amountFormat";
 import { usePreferences, useUpdatePreferences } from "../../../hooks/usePreferences";
 import SearchableDropDown from "../../elements/SearchableDropDown";
+import { THEMES, clearThemePending, toServerTheme } from "../../../configuration/theme";
+import { useTheme } from "../../../hooks/useTheme";
 
 const WEEK_DAYS = ["SATURDAY", "SUNDAY", "MONDAY"];
 const AMOUNT_DISPLAYS = ["CODE", "SYMBOL"];
 const accountLabel = (account) => `${account.name} (${account.currency})`;
 
+
+
+
+
 // One group of pill buttons. "" is the "not chosen" pill, which clears the value.
-const Choices = ({ id, title, options, value, onChoose, disabled }) => (
+export const Choices = ({ id, title, options, value, onChoose, disabled }) => (
+
+
   <div>
     <p className={styles.label} id={id}>{title}</p>
     <div className={styles.choices} role="group" aria-labelledby={id}>
@@ -41,6 +49,7 @@ const Choices = ({ id, title, options, value, onChoose, disabled }) => (
 // Every choice is saved on the server at once, so it follows the user to every device.
 const PreferencesSection = () => {
   const [language, setLanguage] = useState(i18n.language);
+  const [theme, setTheme] = useTheme();
   const { codes, allCodes } = useCurrencies();
   const { preferences, isLoading, isError } = usePreferences();
   const { mutate, isPending, isSuccess, isError: saveFailed } = useUpdatePreferences();
@@ -61,14 +70,21 @@ const PreferencesSection = () => {
     saveLanguage(code);
   };
 
+  // the look changes at once on this device, and is saved with the user for the other devices
+  const chooseTheme = (choice) => {
+    if (choice === theme) return;
+    setTheme(choice);
+    clearThemePending();
+    mutate({ theme: toServerTheme(choice) });
+  };
   const save = (field) => (value) => {
     if ((preferences[field] ?? "") !== value) mutate({ [field]: value });
   };
 
   const notChosen = { value: "", label: i18n.t("settings.preferences.notChosen") };
-    const busy = isLoading || isPending;
-    // the example amount of the "show amounts" choice: the base currency, else the first one
-    const sample = preferences.baseCurrency || codes[0] || "SEK";
+  const busy = isLoading || isPending;
+  // the example amount of the "show amounts" choice: the base currency, else the first one
+  const sample = preferences.baseCurrency || codes[0] || "SEK";
 
   // the search list holds texts, so each account is found again by its text
   const accountLabels = activeAccounts.map(accountLabel);
@@ -91,6 +107,17 @@ const PreferencesSection = () => {
         value={language}
         onChoose={chooseLanguage}
       />
+
+      <div>
+        <Choices
+          id="settings-theme"
+          title={i18n.t("theme.label")}
+          options={THEMES.map((choice) => ({ value: choice, label: i18n.t(`theme.${choice}`) }))}
+          value={theme}
+          onChoose={chooseTheme}
+        />
+        <p className={styles.label}>{i18n.t("theme.hint")}</p>
+      </div>
 
       {isError ? (
         <p className={styles.error} role="alert">{i18n.t("settings.preferences.loadError")}</p>

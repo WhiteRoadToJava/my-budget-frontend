@@ -73,7 +73,7 @@ export default function Datepicker({ onChange, value, min, max }) {
           onKeyDown={onEnterOrSpace(() => setShowCalendar((prev) => !prev))}
         />
         <span className={styles.calendarIcon}>
-          <Calendar color="#E7E7E7" />
+          <Calendar color="var(--icon-light)" />
         </span>
       </div>
 

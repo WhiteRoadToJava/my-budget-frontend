@@ -4,8 +4,8 @@
   "description": "Accounts, debts and projects in several currencies",
   "start_url": "/user",
   "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#0b1020",
+  "background_color": "#f3f5f9",
+  "theme_color": "#f3f5f9",
   "icons": [
     {
       "src": "/favicon.svg",

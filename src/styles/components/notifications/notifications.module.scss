@@ -22,7 +22,7 @@
   &:hover { background: variable.$surface-3; }
 
   &:focus-visible {
-    outline: 2px solid variable.$color-tennis;
+    outline: 2px solid variable.$accent-text;
     outline-offset: 2px;
   }
 }
@@ -35,7 +35,7 @@
   height: 1.15rem;
   padding: 0 0.25rem;
   color: variable.$color-white;
-  background: variable.$color-error;
+  background: variable.$error-fill;
   border-radius: variable.$radius-pill;
   font-size: 0.7rem;
   font-weight: 800;
@@ -115,7 +115,7 @@
   align-items: flex-start;
   border-radius: variable.$radius-xs;
 
-  &[data-read="false"] { background: rgba(214, 255, 65, 0.05); }
+  &[data-read="false"] { background: variable.$accent-wash; }
   &:hover { background: variable.$surface-3; }
 }
 
@@ -135,7 +135,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    outline: 2px solid variable.$color-tennis;
+    outline: 2px solid variable.$accent-text;
     outline-offset: -2px;
     border-radius: variable.$radius-xs;
   }
@@ -150,9 +150,9 @@
   margin-top: 0.4rem;
   border-radius: 50%;
 
-  &[data-tone="good"] { background: variable.$color-success; }
-  &[data-tone="info"] { background: variable.$color-blue; }
-  &[data-tone="alert"] { background: variable.$color-fire; }
+  &[data-tone="good"] { background: variable.$success-fill; }
+  &[data-tone="info"] { background: variable.$blue-fill; }
+  &[data-tone="alert"] { background: variable.$fire-fill; }
 }
 
 .item[data-read="true"] .dot { opacity: 0.35; }

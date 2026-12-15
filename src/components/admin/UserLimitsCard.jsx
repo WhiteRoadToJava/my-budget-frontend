@@ -76,7 +76,7 @@ const LimitsForm = ({ userId, data }) => {
       </div>
 
       {wrong.length > 0 && (
-        <p className={styles.muted} role="alert" style={{ color: "#ff6b6b" }}>
+        <p className={styles.muted} role="alert" style={{ color: "var(--color-error)" }}>
           {i18n.t("admin.limits.wrong", { max: numbers.format(MAX_LIMIT) })}
         </p>
       )}
