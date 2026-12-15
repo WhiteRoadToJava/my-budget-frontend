@@ -25,12 +25,18 @@ export const keyToBytes = (base64url) => {
 
 const registration = () => navigator.serviceWorker.ready;
 
+// the service worker that runs now, or null when none does (the dev server, a first visit
+// before it is installed). navigator.serviceWorker.ready would wait for ever then.
+const runningRegistration = async () => (await navigator.serviceWorker.getRegistration()) ?? null;
+
+// logout waits at most this long for the push service and the server
+const LOGOUT_PUSH_WAIT_MS = 3000;
 // this device's subscription, or null
 export const currentSubscription = async () => {
   if (pushSupport() === "unsupported" || pushSupport() === "install-first") return null;
-  return (await registration()).pushManager.getSubscription();
+  const reg = await runningRegistration();
+  return reg ? reg.pushManager.getSubscription() : null;
 };
-
 // asks the user, then gives this device to the server; true when it is on
 export const enablePush = async () => {
   const publicKey = await getPushPublicKey();
@@ -56,10 +62,19 @@ export const disablePush = async () => {
 };
 
 // on logout: the next person on this device must not get this user's notifications
-export const disablePushQuietly = async () => {
+// It never stops the logout: at most LOGOUT_PUSH_WAIT_MS, then the logout goes on.
+export const disablePushQuietly = async (waitMs = LOGOUT_PUSH_WAIT_MS) => {
+  let timer;
   try {
-    await disablePush();
+    await Promise.race([
+      disablePush(),
+      new Promise((resolve) => {
+        timer = setTimeout(resolve, waitMs);
+      }),
+    ]);
   } catch {
     // no internet: the server forgets the device when the push service says it is gone
+  } finally {
+    clearTimeout(timer);
   }
 };
