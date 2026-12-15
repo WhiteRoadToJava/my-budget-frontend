@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import i18n from "../../configuration/i18n";
-import { LANGUAGES, saveLanguage } from "../../configuration/languages";
+import { LANGUAGES, markLanguagePending, saveLanguage } from "../../configuration/languages";
 import { useDismiss } from "../../utils/useDismiss";
 import styles from "../../styles/elements/languageSelector.module.scss";
 
@@ -14,7 +14,9 @@ const Globe = () => (
 
 // Language names in their own language, no flags (a language is not a country).
 // compact: only the short code on the button (the navbar on small screens).
-const LanguageSelector = ({ compact = false }) => {
+// beforeLogin: on the sign-in pages; the choice is saved with the user after login,
+// where it wins over the language saved before (languageAfterLogin).
+const LanguageSelector = ({ compact = false, beforeLogin = false }) => {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
   const buttonRef = useRef(null);
@@ -26,6 +28,7 @@ const LanguageSelector = ({ compact = false }) => {
     // direction and lang follow from the languageChanged listener in configuration/i18n.js
     i18n.changeLanguage(code);
     saveLanguage(code);
+    if (beforeLogin) markLanguagePending();
     setOpen(false);
     buttonRef.current?.focus();
   };
