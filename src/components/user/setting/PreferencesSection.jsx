@@ -10,15 +10,21 @@ import CurrencyLabel from "../../currencies/CurrencyLabel";
 import { formatAmount } from "../../../utils/currencies/amountFormat";
 import { usePreferences, useUpdatePreferences } from "../../../hooks/usePreferences";
 import SearchableDropDown from "../../elements/SearchableDropDown";
-import { THEMES, toServerTheme } from "../../../configuration/theme";
+import { THEMES, clearThemePending, toServerTheme } from "../../../configuration/theme";
 import { useTheme } from "../../../hooks/useTheme";
 
 const WEEK_DAYS = ["SATURDAY", "SUNDAY", "MONDAY"];
 const AMOUNT_DISPLAYS = ["CODE", "SYMBOL"];
 const accountLabel = (account) => `${account.name} (${account.currency})`;
 
+
+
+
+
 // One group of pill buttons. "" is the "not chosen" pill, which clears the value.
 const Choices = ({ id, title, options, value, onChoose, disabled }) => (
+
+
   <div>
     <p className={styles.label} id={id}>{title}</p>
     <div className={styles.choices} role="group" aria-labelledby={id}>
@@ -68,17 +74,17 @@ const PreferencesSection = () => {
   const chooseTheme = (choice) => {
     if (choice === theme) return;
     setTheme(choice);
+    clearThemePending();
     mutate({ theme: toServerTheme(choice) });
   };
-
   const save = (field) => (value) => {
     if ((preferences[field] ?? "") !== value) mutate({ [field]: value });
   };
 
   const notChosen = { value: "", label: i18n.t("settings.preferences.notChosen") };
-    const busy = isLoading || isPending;
-    // the example amount of the "show amounts" choice: the base currency, else the first one
-    const sample = preferences.baseCurrency || codes[0] || "SEK";
+  const busy = isLoading || isPending;
+  // the example amount of the "show amounts" choice: the base currency, else the first one
+  const sample = preferences.baseCurrency || codes[0] || "SEK";
 
   // the search list holds texts, so each account is found again by its text
   const accountLabels = activeAccounts.map(accountLabel);
