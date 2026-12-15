@@ -11,12 +11,12 @@ export const MyBudgetMark = ({ size = 32, className }) => (
   </svg>
 );
 
-// The mark and the name, for the open sidebar. The name stays left to right in every language.
-const MyBudgetLogo = ({ size = 32, className = "" }) => (
-  <span className={`${styles.logo} ${className}`} dir="ltr">
+// The mark and the name (the open sidebar, the login page). The name stays left to right
+// in every language. large: a bigger name, for the login page.
+const MyBudgetLogo = ({ size = 32, className = "", large = false }) => (
+  <span className={`${styles.logo} ${large ? styles.large : ""} ${className}`} dir="ltr">
     <MyBudgetMark size={size} />
     <span className={styles.name}>MyBudget</span>
   </span>
 );
-
 export default MyBudgetLogo;

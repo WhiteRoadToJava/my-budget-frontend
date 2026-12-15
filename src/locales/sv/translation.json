@@ -370,6 +370,7 @@
   },
   "login": {
     "header": "Vänligen ange dina inloggningsuppgifter",
+    "tagline": "Dina konton, skulder och projekt, i alla valutor, på ett ställe.",
     "username": "Användarnamn",
     "email": "E-postadress",
     "password": "Lösenord",
