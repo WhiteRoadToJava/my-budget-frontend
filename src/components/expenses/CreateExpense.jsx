@@ -168,12 +168,12 @@ const CreateExpense = ({ isOpen, isClose, account: givenAccount, initialData, cu
             <div>
               <CategoryPicker type="expense" value={expenseData.category} onChange={handleCategoryChange} />
             </div>
-            <ProjectPicker value={expenseData.projectId} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "", itemId: "" }))} />
+            <ProjectPicker value={expenseData.projectId} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "", itemId: "", workerId: "", settledAmount: "" }))} />
             <PartnerPicker kind="expense" projectId={expenseData.projectId} value={expenseData.partnerId ?? ""}
               onChange={(id) => setExpenseData((prev) => ({ ...prev, partnerId: id }))} />
             <ItemPurchasePicker projectId={expenseData.projectId} value={expenseData} expenseCurrency={chosenCurrency} amount={expenseData.amount}
               onChange={(patch) => { setExpenseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
-                          <WorkerPicker projectId={expenseData.projectId} value={expenseData} expenseCurrency={chosenCurrency} amount={expenseData.amount}
+            <WorkerPicker projectId={expenseData.projectId} value={expenseData} expenseCurrency={chosenCurrency} amount={expenseData.amount}
               onChange={(patch) => { setExpenseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
             <TransactionDateField className={styles.inputContainer} value={date} onChange={setDate} />
 

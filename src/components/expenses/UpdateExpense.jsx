@@ -101,6 +101,7 @@ const UpdateExpense = ({ isOpen, isClose, expense }) => {
       ...purchaseFields(expwnseData, itemCurrency, expenseCurrency),
       ...workerPayFields(expwnseData, workerCurrency, expenseCurrency),
     });
+    isClose(false);
   };
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -134,7 +135,7 @@ const UpdateExpense = ({ isOpen, isClose, expense }) => {
                 onChange={(key) => setExpenseData((prev) => ({ ...prev, category: key }))}
               />
             </div>
-            <ProjectPicker value={expwnseData.projectId ?? ""} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "", itemId: "" }))} />
+            <ProjectPicker value={expwnseData.projectId ?? ""} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "", itemId: "", workerId: "", settledAmount: "" }))} />
             <PartnerPicker kind="expense" projectId={expwnseData.projectId} value={expwnseData.partnerId ?? ""}
               onChange={(id) => setExpenseData((prev) => ({ ...prev, partnerId: id }))} />
             <ItemPurchasePicker projectId={expwnseData.projectId} value={expwnseData}
