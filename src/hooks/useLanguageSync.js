@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import i18n from "../configuration/i18n";
-import { saveLanguage } from "../configuration/languages";
+import { clearLanguagePending, isLanguagePending, languageAfterLogin, saveLanguage } from "../configuration/languages";
 import { usePreferences, useUpdatePreferences } from "./usePreferences";
 
 // Keeps the app's language and the language saved on the server the same.
@@ -8,16 +8,20 @@ export const useLanguageSync = () => {
   const { preferences, isLoaded } = usePreferences();
   const { mutate } = useUpdatePreferences();
   const saved = preferences.language;
+  const done = useRef(false);
 
-  // after login: apply the saved language, or save the current one if none yet
+  // after login, once (UserLayout mounts again after each login): the rules are languageAfterLogin.
+  // A language chosen on the sign-in page wins over the one saved before.
   useEffect(() => {
-    if (!isLoaded) return;
-    if (saved && saved !== i18n.language) {
-      i18n.changeLanguage(saved);
-      saveLanguage(saved);
-    } else if (!saved) {
-      mutate({ language: i18n.language });
+    if (!isLoaded || done.current) return;
+    done.current = true;
+    const { apply, save } = languageAfterLogin({ pending: isLanguagePending(), current: i18n.language, saved });
+    clearLanguagePending();
+    if (apply) {
+      i18n.changeLanguage(apply);
+      saveLanguage(apply);
     }
+    if (save) mutate({ language: save });
   }, [isLoaded, saved, mutate]);
 
   // a change from the navbar or the settings page is saved on the server

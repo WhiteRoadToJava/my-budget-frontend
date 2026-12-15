@@ -8,7 +8,7 @@ import styles from "../../styles/pages/auth/login.module.scss";
 const AuthLanguageBar = () => (
   <div className={styles.languageBar}>
     <ThemeSelector />
-    <LanguageSelector />
+    <LanguageSelector beforeLogin />
   </div>
 );
 
