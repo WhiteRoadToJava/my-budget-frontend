@@ -368,7 +368,7 @@
     "backToLogin": "Tillbaka till inloggningen",
     "genericError": "Det gick inte att skicka mejlet. Försök igen senare."
   },
-    "deviceCode": {
+  "deviceCode": {
     "header": "Bekräfta inloggningen från en ny enhet",
     "intro": "Det här är en ny enhet. Vi skickade en 6-siffrig kod till",
     "label": "Inloggningskod",
@@ -1391,10 +1391,22 @@
       "weak": "Det nya lösenordet uppfyller inte reglerna nedan.",
       "same": "Det nya lösenordet är samma som det nuvarande.",
       "mismatch": "De nya lösenorden stämmer inte överens.",
-            "deviceApproval": "Inloggning från en ny enhet",
+      "deviceApproval": "Inloggning från en ny enhet",
       "deviceApprovalOn": "Be om en kod via mejl",
       "deviceApprovalOff": "Be inte om kod",
       "deviceApprovalHint": "När du loggar in från en webbläsare du inte använt förut mejlar vi en 6-siffrig kod. Då kan ingen logga in, även om de kan ditt lösenord."
+    },
+    "devices": {
+      "title": "Mina enheter",
+      "hint": "Webbläsarna du loggat in från. Känner du inte igen en, logga ut den och byt lösenord.",
+      "thisDevice": "Den här enheten",
+      "lastUsed": "Senast använd",
+      "added": "Tillagd",
+      "signOut": "Logga ut",
+      "signOutOthers": "Logga ut alla andra enheter",
+      "confirmOne": "Logga ut \"{{name}}\"? Den behöver en kod via mejl för att logga in igen.",
+      "confirmOthers": "Logga ut alla enheter utom den här? De behöver en kod via mejl för att logga in igen.",
+      "loadError": "Kunde inte hämta dina enheter."
     },
     "preferences": {
       "title": "Inställningar",

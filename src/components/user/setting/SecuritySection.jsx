@@ -8,6 +8,7 @@ import { validatePasswordChange } from "../../../utils/user/settings";
 import styles from "../../../styles/pages/setting/settingPage.module.scss";
 import policy from "../../../styles/auth/resetPassword.module.scss";
 import i18n from "../../../configuration/i18n";
+import { setAccessToken } from "../../../api/session";
 
 const EMPTY = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
@@ -27,7 +28,9 @@ const SecuritySection = () => {
 
   const save = useMutation({
     mutationFn: () => updatePassword(request),
-    onSuccess: () => {
+    // the other devices are signed out; this one keeps going with the new token
+    onSuccess: (response) => {
+      if (response?.data?.jwtToken) setAccessToken(response.data.jwtToken);
       setRequest(EMPTY);
       setSaved(true);
     },

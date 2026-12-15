@@ -8,6 +8,7 @@ import styles from "../../../styles/pages/setting/settingPage.module.scss";
 import i18n from "../../../configuration/i18n";
 import DataSection from "../../../components/user/setting/DataSection.jsx";
 import DeviceApprovalSetting from "../../../components/user/setting/DeviceApprovalSetting";
+import MyDevicesSection from "../../../components/user/setting/MyDevicesSection";
 
 const TABS = [
   { id: "profile", label: "settings.profile.title" },
@@ -63,6 +64,7 @@ const SettingPage = () => {
           <>
             <SecuritySection />
             <DeviceApprovalSetting />
+             <MyDevicesSection />
           </>
         )}
       </div>
