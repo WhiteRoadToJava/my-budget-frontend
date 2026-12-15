@@ -149,3 +149,29 @@
     border-radius: variable.$radius-large;
   }
 }
+
+
+// the 6-digit code from the email (a sign-in from a new browser)
+.codeInput {
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 0.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+// "send a new code" and "back", in the line under the button
+.linkButton {
+  padding: 0;
+  color: variable.$accent-text;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+
+  &:disabled {
+    color: variable.$color-text-muted;
+    cursor: default;
+    text-decoration: none;
+  }
+}

@@ -7,6 +7,7 @@ import { useCurrentUser } from "../../../hooks/useCurrentUser";
 import styles from "../../../styles/pages/setting/settingPage.module.scss";
 import i18n from "../../../configuration/i18n";
 import DataSection from "../../../components/user/setting/DataSection.jsx";
+import DeviceApprovalSetting from "../../../components/user/setting/DeviceApprovalSetting";
 
 const TABS = [
   { id: "profile", label: "settings.profile.title" },
@@ -56,9 +57,14 @@ const SettingPage = () => {
           ) : (
             <ProfileSection key={user.username} user={user} />
           ))}
-        {tab === "security" && <SecuritySection />}
         {tab === "preferences" && <PreferencesSection />}
         {tab === "data" && <DataSection />}
+        {tab === "security" && (
+          <>
+            <SecuritySection />
+            <DeviceApprovalSetting />
+          </>
+        )}
       </div>
 
       <nav className={styles.links} aria-label={i18n.t("settings.more")}>

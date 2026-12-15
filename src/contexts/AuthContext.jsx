@@ -72,35 +72,15 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
 
+  // A new browser: the password was right, but the server sent a 6-digit code by email
+  // first (202). The page asks for it and calls verifyDevice. Otherwise: signed in.
   const login = async (loginData) => {
     try {
-      const response = await api.post("/auth/login", loginData);
-
-      // تأكد أن السيرفر يرسل التوكن في حقل jwtToken (أو الاسم الذي اخترته في AuthResponse)
-      const token = response.data.jwtToken;
-
-      if (token && token !== "Login successful") {
-        // someone else used this device before: their data (in memory and saved for
-        // offline) must not be shown. The same user keeps it (e.g. after the token expired).
-        if (isOtherUser(cacheOwner(), response.data.username)) {
-          queryClient.clear();
-          await clearOfflineCache();
-          // nor their rows waiting to be sent
-          await keepOnlyUser(response.data.username);
-        }
-        // in memory only; the refresh cookie (HttpOnly) brings the next ones
-        setAccessToken(token);
-        localStorage.removeItem("token");
-        const profiles = await getUser();
-        localStorage.setItem("profiles", JSON.stringify(profiles));
-        rememberUser(response.data);
-        setCurrentUser(response.data);
-        return response.data;
-      } else {
-        console.error(
-          "The server sent a success message but no real JWT token!",
-        );
+      const response = await api.post("/auth/login", { ...loginData, language: i18n.language });
+      if (response.status === 202 && response.data?.code === "DEVICE_APPROVAL_REQUIRED") {
+        return { deviceApproval: { challengeId: response.data.challengeId, email: response.data.email } };
       }
+      return await finishLogin(response);
     } catch (error) {
       console.error(
         "Error during login:",
@@ -109,6 +89,43 @@ export const AuthProvider = ({ children }) => {
       throw error;
     }
   };
+
+  // the code from the email: signs in, and this browser is trusted from now on
+  const verifyDevice = async (challengeId, code) => {
+    const response = await api.post("/auth/verify-device", { challengeId, code });
+    return finishLogin(response);
+  };
+
+  const resendDeviceCode = (challengeId) => api.post("/auth/resend-device-code", { challengeId });
+
+  // the end of every sign-in (password, or password + device code)
+  const finishLogin = async (response) => {
+    // تأكد أن السيرفر يرسل التوكن في حقل jwtToken (أو الاسم الذي اخترته في AuthResponse)
+    const token = response.data.jwtToken;
+    if (!token || token === "Login successful") {
+      console.error("The server sent a success message but no real JWT token!");
+      return undefined;
+    }
+    // someone else used this device before: their data (in memory and saved for
+    // offline) must not be shown. The same user keeps it (e.g. after the token expired).
+    if (isOtherUser(cacheOwner(), response.data.username)) {
+      queryClient.clear();
+      await clearOfflineCache();
+      // nor their rows waiting to be sent
+      await keepOnlyUser(response.data.username);
+    }
+    // in memory only; the refresh cookie (HttpOnly) brings the next ones
+    setAccessToken(token);
+    localStorage.removeItem("token");
+    const profiles = await getUser();
+    localStorage.setItem("profiles", JSON.stringify(profiles));
+    rememberUser(response.data);
+    setCurrentUser(response.data);
+    return response.data;
+  };
+
+
+
 
   const register = async (registerData) => {
     try {
@@ -151,6 +168,8 @@ export const AuthProvider = ({ children }) => {
   const value = {
     currentUser,
     login,
+    verifyDevice,
+    resendDeviceCode,
     register,
     logout,
     checkAuthStatus,
