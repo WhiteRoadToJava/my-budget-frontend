@@ -40,6 +40,9 @@ import ProjectsPage from "./pages/user/projects/ProjectsPage.jsx";
 import ProjectPage from "./pages/user/projects/ProjectPage.jsx";
 import PartnersPage from "./pages/user/projects/PartnersPage.jsx";
 import NotificationsPage from "./pages/user/notifications/NotificationsPage.jsx";
+import JoinWorkerPage from "./pages/auth/JoinWorkerPage.jsx";
+import JoinWorkPage from "./pages/user/work/JoinWorkPage.jsx";
+import MyWorkPage from "./pages/user/work/MyWorkPage.jsx";
 
 import PageMeta from "./components/seo/PageMeta.jsx";
 
@@ -67,6 +70,8 @@ function App() {
                 path="/auth/forgot-password"
                 element={<ForgotPassword />}
               />
+              {/* a worker's invitation link (sent by WhatsApp), before signing in */}
+              <Route path="/join/worker/:token" element={<JoinWorkerPage />} />
 
               <Route element={<ProtectedRoute requiredRoles={["ADMIN"]} />}>
                 <Route element={<AdminLayout />}>
@@ -98,6 +103,8 @@ function App() {
                   <Route path="/user/import" element={<ImportPage />} />
                   <Route path="/user/guide" element={<GuidePage />} />
                   <Route path="/user/notifications" element={<NotificationsPage />} />
+                  <Route path="/user/work" element={<MyWorkPage />} />
+                  <Route path="/user/work/join/:token" element={<JoinWorkPage />} />
                   <Route path="/user/projects" element={<ProjectsPage />} />
                   <Route path="/user/projects/:id" element={<ProjectPage />} />
                   <Route path="/user/projects/partners" element={<PartnersPage />} />

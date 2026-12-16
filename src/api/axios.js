@@ -23,7 +23,7 @@ api.defaults.adapter = outboxAdapter(axios.getAdapter(axios.defaults.adapter));
 export const CSRF_HEADER = { 'X-Requested-With': 'MyBudget' };
 
 // requests that must never start a refresh themselves
-const AUTH_PATHS = ['/auth/login', '/auth/refresh', '/auth/logout', '/auth/verify-device', '/auth/resend-device-code'];const isAuthRequest = (config) => AUTH_PATHS.some((path) => config?.url?.includes(path));
+const AUTH_PATHS = ['/auth/login', '/auth/refresh', '/auth/logout', '/auth/verify-device', '/auth/resend-device-code']; const isAuthRequest = (config) => AUTH_PATHS.some((path) => config?.url?.includes(path));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // One refresh at a time in this tab (and, with the lock, across tabs): every request that
@@ -54,8 +54,9 @@ export const refreshAccessToken = () => {
 };
 
 const signedOutRedirect = () => {
-  const isOnLoginPage = window.location.pathname.startsWith('/auth/login')
-    || window.location.pathname.startsWith('/login');
+  // the sign-in pages and a worker's invitation link are open to signed-out visitors
+  const path = window.location.pathname;
+  const isOnLoginPage = path.startsWith('/auth/') || path.startsWith('/login') || path.startsWith('/join/');
   clearAccessToken();
   localStorage.removeItem('token');
   localStorage.removeItem('profiles');
@@ -101,7 +102,7 @@ api.interceptors.response.use(
 
     // still refused after a new token, or not allowed (403): the login ended
     if ((status === 401 || status === 403) && !isAuthRequest(config)
-        && !config?.url?.includes('/auth/check')) {
+      && !config?.url?.includes('/auth/check')) {
       signedOutRedirect();
     }
     return Promise.reject(error);

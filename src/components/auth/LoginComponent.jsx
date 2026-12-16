@@ -12,6 +12,7 @@ import Turnstile from "./Turnstile.jsx";
 import { TURNSTILE_SITE_KEY } from "../../utils/auth/turnstile.js";
 import PasswordInput from "../inputs/PasswordInput.jsx";
 import DeviceCodeForm from "./DeviceCodeForm.jsx";
+import { afterLoginPath } from "../../utils/projects/workerInvite.js";
 
 export default function LoginComponent() {
   const [user, setUser] = useState({ username: "", password: "" });
@@ -29,6 +30,7 @@ export default function LoginComponent() {
   const navigation = useNavigate();
   const { login, currentUser, loading } = useAuth();
 
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setUser((prevUser) => ({ ...prevUser, [name]: value }));
@@ -40,7 +42,9 @@ export default function LoginComponent() {
       const role = currentUser.roles?.[0];
       switch (role) {
         case "ADMIN": navigation("/admin"); break;
-        case "USER": navigation("/user"); break;
+        // a worker who opened an invitation link before signing in goes back to it
+        case "USER": navigation(afterLoginPath()); break;
+
         default: navigation("/admin/dashboard");
       }
     }
@@ -96,21 +100,6 @@ export default function LoginComponent() {
         <p>{challenge ? i18n.t("deviceCode.header") : i18n.t("login.header")}</p>
       </div>
       <div className={styles.lForm}>
-        {challenge ? (
-          <DeviceCodeForm
-            challenge={challenge}
-            onBack={(message) => {
-              setChallenge(null);
-              setErrorMessage(message);
-            }}
-          />
-        ) : (
-          <form className={styles.form} onSubmit={handleSubmit}>
-            {/* … the form as it is … */}
-          </form>
-        )}
-      </div>
-           <div className={styles.lForm}>
         {challenge ? (
           <DeviceCodeForm
             challenge={challenge}

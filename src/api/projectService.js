@@ -102,3 +102,14 @@ export const saveAttendance = async (id, day) => (await api.put(`/user/projects/
 export const deleteAttendance = async (id, attendanceId) => {
   await api.delete(`/user/projects/${id}/attendance/${attendanceId}`);
 };
+
+// ---------- worker accounts (phase 5B) ----------
+
+// a new invitation link for the worker: { token, expiresAt }; an older link stops working
+export const inviteWorker = async (id, workerId) =>
+  (await api.post(`/user/projects/${id}/workers/${workerId}/invite`)).data;
+
+// the worker no longer sees his work in the app (his days and payments stay)
+export const unlinkWorker = async (id, workerId) => {
+  await api.delete(`/user/projects/${id}/workers/${workerId}/link`);
+};

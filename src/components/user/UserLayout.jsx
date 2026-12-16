@@ -14,15 +14,18 @@ import { useThemeSync } from "../../hooks/useThemeSync.js";
 import { useCurrencies } from "../../hooks/useCurrencies.js";
 import { useAmountDisplay, useProjectsEnabled } from "../../hooks/usePreferences.js";
 import { configureAmounts } from "../../utils/currencies/amountFormat.js";
+import { useMyWork } from "../../hooks/useMyWork.js";
 
 const UserLayout = () => {
   // the menu follows the language and the projects switch of the settings
   const [language, setLanguage] = useState(i18n.language);
-  const projectsEnabled = useProjectsEnabled();
+   const projectsEnabled = useProjectsEnabled();
+  // "My work" appears once the user is a worker in someone's project
+  const { hasWork } = useMyWork();
   const menuItems = useMemo(
-    () => getUserMenuItems({ projects: projectsEnabled }),
+    () => getUserMenuItems({ projects: projectsEnabled, work: hasWork }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the labels are read again when the language changes
-    [language, projectsEnabled],
+    [language, projectsEnabled, hasWork],
   );
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   useLanguageSync();
@@ -38,6 +41,8 @@ const UserLayout = () => {
       return null;
     }
   });
+
+  
 
   useEffect(() => {
     const handleLanguageChange = (code) => setLanguage(code);
