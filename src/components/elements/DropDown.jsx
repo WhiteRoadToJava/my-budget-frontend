@@ -28,7 +28,7 @@ const DropDown = ({ label, text, list, onChange, name, value, placeholder, rende
           name={name}
           type="text"
           text={text}
-          placeholder={placeholder}
+          placeholder={placeholder ?? i18n.t("dropDown.placeholder")}
           readOnly
           style={{ cursor: 'pointer' }}
           onKeyDown={onEnterOrSpace(() => setViewList((prev) => !prev))}
