@@ -110,25 +110,36 @@ export default function LoginComponent() {
           </form>
         )}
       </div>
-      <div className={styles.lForm}>
-        <form className={styles.form} onSubmit={handleSubmit}>
-          <input className={styles.input} type="text" placeholder={i18n.t("login.username")} value={user.username} onChange={handleInputChange} name="username" autoComplete="username" required />
-          <PasswordInput className={styles.input} placeholder={i18n.t("login.password")} value={user.password} name="password" onChange={handleInputChange} autoComplete="current-password" required />          <Link to="/auth/forgot-password" className={styles.forgotPassword}>{i18n.t("login.forgotPassword")}</Link>
-          {errorMessage && <p className={styles.errorMessage} role="alert">{errorMessage}</p>}
-          {needsActivation && <ResendActivation email={user.username} />}
-          {captchaNeeded && <Turnstile onToken={setCaptchaToken} round={captchaRound} />}
-          {isLoading ? (
-            <div className={styles.spinner}><LoadingSpinner /></div>
-          ) : (
-            <div className={styles.btnGroup}>
-              <Button variant="primary" text={i18n.t("login.submit")} type="submit" paddingSize="12px 20px" fontSize="16px" />
-            </div>
-          )}
-          <p className={styles.registerLink}>
-            {i18n.t("login.noAccount")}{" "}
-            <Link to="/auth/register">{i18n.t("login.registerLink")}</Link>
-          </p>
-        </form>
+           <div className={styles.lForm}>
+        {challenge ? (
+          <DeviceCodeForm
+            challenge={challenge}
+            onBack={(message) => {
+              setChallenge(null);
+              setErrorMessage(message);
+            }}
+          />
+        ) : (
+          <form className={styles.form} onSubmit={handleSubmit}>
+            <input className={styles.input} type="text" placeholder={i18n.t("login.username")} value={user.username} onChange={handleInputChange} name="username" autoComplete="username" required />
+            <PasswordInput className={styles.input} placeholder={i18n.t("login.password")} value={user.password} name="password" onChange={handleInputChange} autoComplete="current-password" required />
+            <Link to="/auth/forgot-password" className={styles.forgotPassword}>{i18n.t("login.forgotPassword")}</Link>
+            {errorMessage && <p className={styles.errorMessage} role="alert">{errorMessage}</p>}
+            {needsActivation && <ResendActivation email={user.username} />}
+            {captchaNeeded && <Turnstile onToken={setCaptchaToken} round={captchaRound} />}
+            {isLoading ? (
+              <div className={styles.spinner}><LoadingSpinner /></div>
+            ) : (
+              <div className={styles.btnGroup}>
+                <Button variant="primary" text={i18n.t("login.submit")} type="submit" paddingSize="12px 20px" fontSize="16px" />
+              </div>
+            )}
+            <p className={styles.registerLink}>
+              {i18n.t("login.noAccount")}{" "}
+              <Link to="/auth/register">{i18n.t("login.registerLink")}</Link>
+            </p>
+          </form>
+        )}
       </div>
     </div>
   );

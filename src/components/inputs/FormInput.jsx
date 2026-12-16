@@ -4,7 +4,6 @@ import styles from "../../styles/inputs/formInput.module.scss";
 import Error from "../../components/icons/states/Error.jsx";
 import Success from "../../components/icons/states/Success.jsx";
 import PasswordInput from "./PasswordInput.jsx";
-import i18n from "../../configuration/i18n.js";
 
 export default function FormInput({
   label,
@@ -39,7 +38,7 @@ export default function FormInput({
         name={name}
         value={value}
         onChange={onChange}
-        placeholder={placeholder ?? i18n.t("dropDown.placeholder")}
+        placeholder={placeholder}
         disabled={disabled}
         type={type}
         className={`${error ? styles.inputError : ""} ${success ? styles.inputSuccess : ""
