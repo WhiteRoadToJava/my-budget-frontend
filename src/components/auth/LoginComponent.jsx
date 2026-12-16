@@ -29,7 +29,7 @@ export default function LoginComponent() {
   const [challenge, setChallenge] = useState(null);
   const navigation = useNavigate();
   const { login, currentUser, loading } = useAuth();
-  
+
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -42,9 +42,9 @@ export default function LoginComponent() {
       const role = currentUser.roles?.[0];
       switch (role) {
         case "ADMIN": navigation("/admin"); break;
-                // a worker who opened an invitation link before signing in goes back to it
+        // a worker who opened an invitation link before signing in goes back to it
         case "USER": navigation(afterLoginPath()); break;
-        
+
         default: navigation("/admin/dashboard");
       }
     }
@@ -100,21 +100,6 @@ export default function LoginComponent() {
         <p>{challenge ? i18n.t("deviceCode.header") : i18n.t("login.header")}</p>
       </div>
       <div className={styles.lForm}>
-        {challenge ? (
-          <DeviceCodeForm
-            challenge={challenge}
-            onBack={(message) => {
-              setChallenge(null);
-              setErrorMessage(message);
-            }}
-          />
-        ) : (
-          <form className={styles.form} onSubmit={handleSubmit}>
-            {/* … the form as it is … */}
-          </form>
-        )}
-      </div>
-           <div className={styles.lForm}>
         {challenge ? (
           <DeviceCodeForm
             challenge={challenge}

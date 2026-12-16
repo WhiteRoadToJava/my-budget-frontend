@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import AuthLanguageBar from "../../components/auth/AuthLanguageBar";
-import MyBudgetLogo from "../../components/icons/logos/MyBudgetLogo";
+import AuthLanguageBar from "../../components/auth/AuthLanguageBar.jsx";
+import MyBudgetLogo from "../../components/icons/logos/MyBudgetLogo.jsx";
 import { useAuth } from "../../hooks/useAuth.jsx";
 import { isInviteToken, savePendingInvite } from "../../utils/projects/workerInvite.js";
 import styles from "../../styles/auth/login.module.scss";

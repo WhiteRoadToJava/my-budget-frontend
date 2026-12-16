@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getMyWorkAttendance } from "../../api/workService";
-import { useWeekStart } from "../../hooks/usePreferences";
-import { monthGrid, shiftMonth } from "../../utils/projects/workers";
+import { getMyWorkAttendance } from "../../api/workService.js";
+import { useWeekStart } from "../../hooks/usePreferences.js";
+import { monthGrid, shiftMonth } from "../../utils/projects/workers.js";
 import { todayString } from "../../utils/transactions/transactionDate.js";
 import styles from "../../styles/pages/projects/projects.module.scss";
 import formStyles from "../../styles/components/debts/debtForm.module.scss";
-import i18n from "../../configuration/i18n";
+import i18n from "../../configuration/i18n.js";
 
 const weekdayName = (index) =>
   new Date(Date.UTC(2024, 0, 7 + index)).toLocaleDateString(i18n.language, { weekday: "short", timeZone: "UTC" });
