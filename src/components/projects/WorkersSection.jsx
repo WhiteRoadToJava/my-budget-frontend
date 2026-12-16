@@ -10,7 +10,9 @@ import { balanceState, balancesById, workerStatementText } from "../../utils/pro
 import overview from "../../styles/components/overview/overview.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
 import i18n from "../../configuration/i18n";
-
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { inviteWorker, unlinkWorker } from "../../api/projectService";
+import { inviteLink, inviteText, myFirstName, whatsappTo } from "../../utils/projects/workerInvite";
 const stateClass = { owed: overview.negative, advance: overview.out, settled: overview.in };
 
 // The workers of a project: what each earned (due), got (paid) and the balance, with his days,
@@ -23,6 +25,40 @@ const WorkersSection = ({ project, accounts, closed }) => {
   const workers = project.workers ?? [];
   const balances = balancesById(project);
   const t = (key, values) => i18n.t(key, values);
+  const queryClient = useQueryClient();
+  const [linkError, setLinkError] = useState("");
+
+  // a new link for the worker, sent by WhatsApp (to his phone, or the chooser without one).
+  // The window opens before the request so the browser does not block it as a popup.
+  const invite = useMutation({
+    mutationFn: ({ worker }) => inviteWorker(project.id, worker.id),
+    onSuccess: ({ token }, { worker, win }) => {
+      const text = inviteText({
+        t, ownerName: myFirstName(), projectName: project.name,
+        link: inviteLink(window.location.origin, token)
+      });
+      const url = whatsappTo(worker.phone, text);
+      if (win) win.location.href = url;
+      else window.open(url, "_blank", "noopener");
+    },
+    onError: (_err, { win }) => {
+      win?.close();
+      setLinkError(t("work.inviteError"));
+    },
+  });
+  const unlink = useMutation({
+    mutationFn: (worker) => unlinkWorker(project.id, worker.id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["projects"] }),
+    onError: () => setLinkError(t("work.unlinkError")),
+  });
+  const startInvite = (worker) => {
+    setLinkError("");
+    invite.mutate({ worker, win: window.open("", "_blank") });
+  };
+  const confirmUnlink = (worker) => {
+    setLinkError("");
+    if (window.confirm(t("work.unlinkConfirm", { name: worker.name }))) unlink.mutate(worker);
+  };
 
   const rate = (w) =>
     w.payType === "FIXED"
@@ -69,6 +105,7 @@ const WorkersSection = ({ project, accounts, closed }) => {
                         {t(`workers.payTypes.${w.payType}`)} · {rate(w)}
                         {w.endDate ? ` · ${t("workers.ended")}` : ""}
                       </span>
+                      {w.linked && <span className={`${styles.small} ${styles.smallBlock}`}>{t("work.inApp")}</span>}
                       {b.monthSoFar != null && (
                         <span className={`${styles.small} ${styles.smallBlock}`}>{t("workers.monthSoFar")}: {formatAmount(b.monthSoFar, w.currency)}</span>
                       )}
@@ -89,6 +126,17 @@ const WorkersSection = ({ project, accounts, closed }) => {
                       <button type="button" className={styles.linkButton} onClick={() => share(w)}>
                         {t("workers.statement")}
                       </button>
+                      {w.linked ? (
+                        <button type="button" className={styles.linkButton} disabled={unlink.isPending}
+                          onClick={() => confirmUnlink(w)}>
+                          {t("work.unlink")}
+                        </button>
+                      ) : (
+                        <button type="button" className={styles.linkButton} disabled={closed || invite.isPending}
+                          onClick={() => startInvite(w)}>
+                          {t("work.invite")}
+                        </button>
+                      )}
                     </td>
                   </tr>
                 );
@@ -97,6 +145,7 @@ const WorkersSection = ({ project, accounts, closed }) => {
           </table>
         </div>
       )}
+      {linkError && <p className={overview.negative} role="alert">{linkError}</p>}
       <p className={overview.muted}>{t("workers.rules")}</p>
 
       {editing && <WorkersFormModal project={project} onClose={() => setEditing(false)} />}

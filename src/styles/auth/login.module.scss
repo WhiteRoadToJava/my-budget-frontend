@@ -175,3 +175,42 @@
     text-decoration: none;
   }
 }
+
+
+
+// the invitation of a worker (/join/worker/...): sign in or create an account
+.joinHint {
+  margin: 0;
+  color: variable.$color-text-muted;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.joinActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.joinPrimary,
+.joinSecondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  border-radius: variable.$radius-md;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.joinPrimary {
+  color: variable.$on-accent;
+  background: variable.$color-tennis;
+}
+
+.joinSecondary {
+  color: variable.$accent-text;
+  border: 1px solid variable.$color-border;
+}

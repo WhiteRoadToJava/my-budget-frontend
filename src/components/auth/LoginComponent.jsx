@@ -12,6 +12,7 @@ import Turnstile from "./Turnstile.jsx";
 import { TURNSTILE_SITE_KEY } from "../../utils/auth/turnstile.js";
 import PasswordInput from "../inputs/PasswordInput.jsx";
 import DeviceCodeForm from "./DeviceCodeForm.jsx";
+import { afterLoginPath } from "../../utils/projects/workerInvite.js";
 
 export default function LoginComponent() {
   const [user, setUser] = useState({ username: "", password: "" });
@@ -28,6 +29,7 @@ export default function LoginComponent() {
   const [challenge, setChallenge] = useState(null);
   const navigation = useNavigate();
   const { login, currentUser, loading } = useAuth();
+  
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -40,7 +42,9 @@ export default function LoginComponent() {
       const role = currentUser.roles?.[0];
       switch (role) {
         case "ADMIN": navigation("/admin"); break;
-        case "USER": navigation("/user"); break;
+                // a worker who opened an invitation link before signing in goes back to it
+        case "USER": navigation(afterLoginPath()); break;
+        
         default: navigation("/admin/dashboard");
       }
     }
