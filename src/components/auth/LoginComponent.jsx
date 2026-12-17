@@ -73,6 +73,9 @@ export default function LoginComponent() {
         setErrorMessage(i18n.t("captcha.needed"));
       } else if (wait !== null) {
         setErrorMessage(i18n.t("login.tooManyAttempts", { count: wait }));
+      } else if (status === 403 && code === "ACCOUNT_DISABLED") {
+        // turned off by the admin: activation or a new password will not help
+        setErrorMessage(i18n.t("login.accountDisabled"));
       } else if (status === 403 && code === "ACCOUNT_NOT_ACTIVATED") {
         setNeedsActivation(true);
         setErrorMessage(i18n.t("activation.notActivated"));

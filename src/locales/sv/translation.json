@@ -529,6 +529,7 @@
     "registerLink": "Registrera dig",
     "invalidCredentials": "Fel användarnamn eller lösenord",
     "genericError": "Något gick fel. Försök igen.",
+    "accountDisabled": "Det här kontot är avstängt. Kontakta supporten.",
     "tooManyAttempts": "För många försök. Försök igen om {{count}} min."
   },
   "register": {

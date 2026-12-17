@@ -540,6 +540,7 @@
     "registerLink": "إنشاء حساب",
     "invalidCredentials": "اسم المستخدم أو كلمة السر غير صحيحة",
     "genericError": "حصل خطأ. حاول مرة تانية.",
+    "accountDisabled": "هذا الحساب موقوف. تواصل مع الدعم.",
     "tooManyAttempts": "محاولات كثيرة. حاول مرة أخرى بعد {{count}} دقيقة."
   },
   "register": {

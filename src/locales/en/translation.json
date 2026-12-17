@@ -205,7 +205,7 @@
     "work": "My work",
     "guide": "How it works"
   },
-    "work": {
+  "work": {
     "title": "My work",
     "hint": "The projects where you work: your days, your wage, what you were paid and what you are owed. The project owner records them.",
     "none": "You are not a worker in any project yet. Open the invitation link the project owner sent you.",
@@ -214,7 +214,11 @@
     "owner": "Owner: {{name}}",
     "earned": "Earned",
     "received": "Received",
-    "state": { "owed": "Owed to you", "settled": "Settled", "advance": "Paid in advance" },
+    "state": {
+      "owed": "Owed to you",
+      "settled": "Settled",
+      "advance": "Paid in advance"
+    },
     "myDays": "My days",
     "months": "My months",
     "payments": "My payments ({{count}})",
@@ -522,6 +526,7 @@
     "registerLink": "Sign up",
     "invalidCredentials": "Incorrect username or password",
     "genericError": "Something went wrong. Please try again.",
+    "accountDisabled": "This account has been disabled. Please contact support.",
     "tooManyAttempts": "Too many tries. Try again in {{count}} min."
   },
   "register": {
