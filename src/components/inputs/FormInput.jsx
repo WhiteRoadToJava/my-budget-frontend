@@ -19,13 +19,12 @@ export default function FormInput({
   success,
   ...restProps
 }) {
-    // a password field gets the eye button
+  // a password field gets the eye button
   const Field = type === "password" ? PasswordInput : "input";
   return (
     <div
-      className={`${styles.formInput} ${error ? styles.hasError : ""} ${
-        success ? styles.success : ""
-      }`}
+      className={`${styles.formInput} ${error ? styles.hasError : ""} ${success ? styles.success : ""
+        }`}
     >
       {label && (
         <label htmlFor={name} className={styles.label}>
@@ -42,9 +41,8 @@ export default function FormInput({
         placeholder={placeholder}
         disabled={disabled}
         type={type}
-        className={`${error ? styles.inputError : ""} ${
-          success ? styles.inputSuccess : ""
-        }`}
+        className={`${error ? styles.inputError : ""} ${success ? styles.inputSuccess : ""
+          }`}
         required={required}
         {...restProps}
       />

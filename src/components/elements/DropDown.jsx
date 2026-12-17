@@ -5,19 +5,19 @@ import i18n from '../../configuration/i18n';
 import { onEnterOrSpace } from '../../utils/accessibility';
 
 // renderItem(item): how an item of the list is shown (the item itself by default)
-const DropDown = ({ label, text, list, onChange, name, value, placeholder = "Select an option", renderItem }) => {
+const DropDown = ({ label, text, list, onChange, name, value, placeholder, renderItem }) => {
   const [viewList, setViewList] = useState(false);
 
-const handleSelect = (item) => {
-  setViewList(false);
-  // تأكد أن 'item' هنا هو الاسم (String) كما ترسله من الأب
-  onChange({
-    target: {
-      name: name,
-      value: item
-    }
-  });
-};
+  const handleSelect = (item) => {
+    setViewList(false);
+    // تأكد أن 'item' هنا هو الاسم (String) كما ترسله من الأب
+    onChange({
+      target: {
+        name: name,
+        value: item
+      }
+    });
+  };
 
   return (
     <div className={styles.dropDownContainer}>
@@ -28,7 +28,7 @@ const handleSelect = (item) => {
           name={name}
           type="text"
           text={text}
-          placeholder={placeholder}
+          placeholder={placeholder ?? i18n.t("dropDown.placeholder")}
           readOnly
           style={{ cursor: 'pointer' }}
           onKeyDown={onEnterOrSpace(() => setViewList((prev) => !prev))}
@@ -36,11 +36,11 @@ const handleSelect = (item) => {
       </div>
 
       {viewList && (
-        <div className={styles.dropDownList}>      
+        <div className={styles.dropDownList}>
           {list.length > 0 ? (
             list.map((item, index) => (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className={styles.dropDownItem}
                 onClick={() => handleSelect(item)}
                 role="button"

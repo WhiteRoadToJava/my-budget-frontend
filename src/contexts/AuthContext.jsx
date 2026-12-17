@@ -117,8 +117,12 @@ export const AuthProvider = ({ children }) => {
     // in memory only; the refresh cookie (HttpOnly) brings the next ones
     setAccessToken(token);
     localStorage.removeItem("token");
-    const profiles = await getUser();
-    localStorage.setItem("profiles", JSON.stringify(profiles));
+    // the user area's profile (name for the navbar). /user/** is for USER only: an admin
+    // asking for it gets 403, and a 403 signs the browser out, so he never got in.
+    if (response.data.roles?.includes("USER")) {
+      const profiles = await getUser();
+      localStorage.setItem("profiles", JSON.stringify(profiles));
+    }
     rememberUser(response.data);
     setCurrentUser(response.data);
     return response.data;

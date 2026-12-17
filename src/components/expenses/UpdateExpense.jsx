@@ -17,6 +17,8 @@ import PartnerPicker from "../projects/PartnerPicker";
 import ItemPurchasePicker from "../projects/ItemPurchasePicker";
 import { useProjects } from "../../hooks/useProjects";
 import { purchaseFields, validatePurchase } from "../../utils/projects/sales";
+import WorkerPicker from "../projects/WorkerPicker";
+import { validateWorkerPay, workerPayFields } from "../../utils/projects/workers";
 
 const UpdateExpense = ({ isOpen, isClose, expense }) => {
   const [expwnseData, setExpenseData] = useState({
@@ -86,12 +88,19 @@ const UpdateExpense = ({ isOpen, isClose, expense }) => {
     const expenseCurrency = expwnseData.currency || firstCurrency(recordAccount);
     const itemCurrency = projects.find((p) => p.id === expwnseData.projectId)?.items
       ?.find((i) => i.id === expwnseData.itemId)?.currency;
-    const purchaseProblem = validatePurchase(expwnseData, itemCurrency, expenseCurrency);
+    const workerCurrency = projects.find((p) => p.id === expwnseData.projectId)?.workers
+      ?.find((w) => w.id === expwnseData.workerId)?.currency;
+    const purchaseProblem = validatePurchase(expwnseData, itemCurrency, expenseCurrency)
+      || validateWorkerPay(expwnseData, workerCurrency, expenseCurrency);
     if (purchaseProblem) {
       setError({ hasError: true, message: i18n.t(purchaseProblem) });
       return;
     }
-    nutation.mutate({ ...expwnseData, ...purchaseFields(expwnseData, itemCurrency, expenseCurrency) });
+    nutation.mutate({
+      ...expwnseData,
+      ...purchaseFields(expwnseData, itemCurrency, expenseCurrency),
+      ...workerPayFields(expwnseData, workerCurrency, expenseCurrency),
+    });
     isClose(false);
   };
   const handleInputChange = (e) => {
@@ -126,10 +135,13 @@ const UpdateExpense = ({ isOpen, isClose, expense }) => {
                 onChange={(key) => setExpenseData((prev) => ({ ...prev, category: key }))}
               />
             </div>
-            <ProjectPicker value={expwnseData.projectId ?? ""} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "", itemId: "" }))} />
+            <ProjectPicker value={expwnseData.projectId ?? ""} onChange={(id) => setExpenseData((prev) => ({ ...prev, projectId: id, partnerId: "", itemId: "", workerId: "", settledAmount: "" }))} />
             <PartnerPicker kind="expense" projectId={expwnseData.projectId} value={expwnseData.partnerId ?? ""}
               onChange={(id) => setExpenseData((prev) => ({ ...prev, partnerId: id }))} />
             <ItemPurchasePicker projectId={expwnseData.projectId} value={expwnseData}
+              expenseCurrency={expwnseData.currency || firstCurrency(recordAccount)} amount={expwnseData.amount}
+              onChange={(patch) => { setExpenseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
+            <WorkerPicker projectId={expwnseData.projectId} value={expwnseData}
               expenseCurrency={expwnseData.currency || firstCurrency(recordAccount)} amount={expwnseData.amount}
               onChange={(patch) => { setExpenseData((prev) => ({ ...prev, ...patch })); setError({ hasError: false, message: "" }); }} />
             <div className={styles.inputContainer}>

@@ -8,7 +8,7 @@ import i18n from "../../configuration/i18n";
 // Click (or Enter / Space / arrow down) opens the list and puts the cursor in the search;
 // arrows move, Enter chooses, Escape or a click outside closes.
 const SearchableDropDown = ({
-  label, text, list = [], onChange, name, value, placeholder = "Select an option", searchPlaceholder,
+  label, text, list = [], onChange, name, value, placeholder, searchPlaceholder,
 }) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -84,7 +84,7 @@ const SearchableDropDown = ({
           name={name}
           type="text"
           text={text}
-          placeholder={placeholder}
+          placeholder={placeholder ?? i18n.t("dropDown.placeholder")}
           readOnly
           style={{ cursor: "pointer" }}
           onKeyDown={onFieldKey}
