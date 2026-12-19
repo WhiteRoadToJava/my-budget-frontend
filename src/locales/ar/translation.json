@@ -143,8 +143,31 @@
       "accountLocked": "قُفل الدخول إلى حسابك {{minutes}} دقيقة بعد كلمات سر خاطئة. إن لم تكن أنت، غيّر كلمة السر.",
       "unknown": "إشعار جديد",
       "clientPaymentDue": "غداً موعد دفعة {{name}} ({{project}}): {{money}}. هل ترسل له تذكيراً؟",
-      "clientPaymentLate": "لم يدفع {{name}} ({{project}}) في موعده: باقٍ عليه {{money}}."
+      "clientPaymentLate": "لم يدفع {{name}} ({{project}}) في موعده: باقٍ عليه {{money}}.",
+            "workerMessage": "كتب لك {{name}} بخصوص مشروع «{{project}}».",
+      "workerObjection": "اعترض {{name}} على يوم أو دفعة في مشروع «{{project}}».",
+      "projectReply": "ردّ مشروع «{{project}}» على رسالتك.",
+      "objectionResolved": "تمت معالجة اعتراضك في مشروع «{{project}}»."
     }
+  },
+    "workMessages": {
+    "title": "الرسائل", "write": "اكتب رسالة", "placeholder": "اكتب رسالة…",
+    "objectionPlaceholder": "اكتب ما الخطأ وما الصحيح…", "send": "إرسال", "sendObjection": "إرسال الاعتراض",
+    "emptyWorker": "لا رسائل بعد. اكتب لصاحب المشروع، أو اضغط على يوم أو دفعة لتعترض عليها.",
+    "emptyOwner": "لا رسائل بعد.", "loadError": "تعذّر تحميل الرسائل. حاول مرة أخرى.",
+    "sendError": "تعذّر الإرسال. حاول مرة أخرى.", "tooMany": "أرسلت رسائل كثيرة اليوم. حاول غداً.",
+    "open": "مفتوح", "resolved": "تمت معالجته", "resolve": "تمت المعالجة",
+    "resolveHint": "لتردّ على الاعتراض وأنت تعالجه، اكتب الرد في المربع أولاً ثم اضغط «تمت المعالجة».",
+    "aboutDay": "اعتراض على يوم {{date}}", "aboutPayment": "اعتراض على دفعة {{date}}", "aboutAPayment": "اعتراض على دفعة",
+    "objectingDay": "اعتراض على يوم {{date}}", "objectingPayment": "اعتراض على دفعة {{date}}",
+    "objectDay": "اعترض على هذا اليوم", "objectDayHint": "في يوم خطأ؟ اضغط عليه لتعترض.", "objectPayment": "اعتراض",
+    "with": "الرسائل مع {{name}}", "notInApp": "هذا العامل لا يستعمل التطبيق بعد: سيرى رسائلك عندما ينضم.",
+    "unread_zero": "لا رسائل جديدة", "unread_one": "رسالة جديدة", "unread_two": "رسالتان جديدتان",
+    "unread_few": "{{count}} رسائل جديدة", "unread_many": "{{count}} رسالة جديدة", "unread_other": "{{count}} رسالة جديدة",
+    "openObjections_zero": "لا اعتراضات مفتوحة", "openObjections_one": "اعتراض مفتوح", "openObjections_two": "اعتراضان مفتوحان",
+    "openObjections_few": "{{count}} اعتراضات مفتوحة", "openObjections_many": "{{count}} اعتراضاً مفتوحاً",
+    "openObjections_other": "{{count}} اعتراض مفتوح",
+    "validation": { "empty": "اكتب شيئاً أولاً.", "long": "الرسالة طويلة جداً (1000 حرف على الأكثر)." }
   },
   "seo": {
     "title": "MyBudget – حساباتك وديونك ومشاريعك بكل العملات",

@@ -125,8 +125,28 @@
       "accountLocked": "Logging in was locked for {{minutes}} min after wrong passwords. If it was not you, change your password.",
       "unknown": "New notification",
       "clientPaymentDue": "Tomorrow {{name}} ({{project}}) should pay: {{money}}. Send a reminder?",
-      "clientPaymentLate": "{{name}} ({{project}}) did not pay on time: {{money}} still due."
+      "clientPaymentLate": "{{name}} ({{project}}) did not pay on time: {{money}} still due.",
+            "workerMessage": "{{name}} wrote to you about the project “{{project}}”.",
+      "workerObjection": "{{name}} objected to a day or a payment in the project “{{project}}”.",
+      "projectReply": "The project “{{project}}” answered your message.",
+      "objectionResolved": "Your objection in the project “{{project}}” was resolved."
     }
+  },
+    "workMessages": {
+    "title": "Messages", "write": "Write a message", "placeholder": "Write a message…",
+    "objectionPlaceholder": "Write what is wrong and what it should be…", "send": "Send", "sendObjection": "Send the objection",
+    "emptyWorker": "No messages yet. Write to the project owner, or tap a day or a payment to object to it.",
+    "emptyOwner": "No messages yet.", "loadError": "Could not load the messages. Try again.",
+    "sendError": "Could not send. Try again.", "tooMany": "You sent many messages today. Try again tomorrow.",
+    "open": "open", "resolved": "resolved", "resolve": "Mark as resolved",
+    "resolveHint": "To answer an objection while resolving it, write the answer in the box first, then press \"Mark as resolved\".",
+    "aboutDay": "Objection to the day {{date}}", "aboutPayment": "Objection to the payment of {{date}}", "aboutAPayment": "Objection to a payment",
+    "objectingDay": "Objection to the day {{date}}", "objectingPayment": "Objection to the payment of {{date}}",
+    "objectDay": "Object to this day", "objectDayHint": "Something wrong with a day? Tap it to object.", "objectPayment": "Object",
+    "with": "Messages with {{name}}", "notInApp": "This worker does not use the app yet: he will see your messages when he joins.",
+    "unread_one": "{{count}} new message", "unread_other": "{{count}} new messages",
+    "openObjections_one": "{{count}} open objection", "openObjections_other": "{{count}} open objections",
+    "validation": { "empty": "Write something first.", "long": "The message is too long (1000 characters at most)." }
   },
   "seo": {
     "title": "MyBudget – your accounts, debts and projects in every currency",

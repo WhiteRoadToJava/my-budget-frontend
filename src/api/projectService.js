@@ -113,3 +113,19 @@ export const inviteWorker = async (id, workerId) =>
 export const unlinkWorker = async (id, workerId) => {
   await api.delete(`/user/projects/${id}/workers/${workerId}/link`);
 };
+
+// ---------- worker messages (phase 5B part B) ----------
+
+// the thread with one worker (his messages become read)
+export const getWorkerMessages = async (id, workerId) =>
+  (await api.get(`/user/projects/${id}/workers/${workerId}/messages`)).data;
+
+export const sendWorkerMessage = async (id, workerId, text) =>
+  (await api.post(`/user/projects/${id}/workers/${workerId}/messages`, { text })).data;
+
+// an objection is resolved, with an optional answer; returns the thread
+export const resolveObjection = async (id, workerId, messageId, text) =>
+  (await api.put(`/user/projects/${id}/workers/${workerId}/messages/${messageId}/resolve`, { text: text || null })).data;
+
+// [{ workerId, unread, openObjections }] for the workers that have something new
+export const getMessagesInbox = async (id) => (await api.get(`/user/projects/${id}/messages/inbox`)).data;
