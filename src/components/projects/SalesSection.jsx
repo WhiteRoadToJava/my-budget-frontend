@@ -30,7 +30,8 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
   const showSales = part !== "items";
   const showItems = part !== "sales";
   const queryClient = useQueryClient();
-  const [editing, setEditing] = useState(null); // "clients" | "items"
+  // { kind: "clients" | "items", id }: the client or item being added (id null) or edited
+  const [editing, setEditing] = useState(null);
   const [sale, setSale] = useState(null);
   const [client, setClient] = useState(null);
   const [error, setError] = useState("");
@@ -91,8 +92,14 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
       <div className={overview.cardHeader}>
         <h3 id={`project-${part}`} className={overview.cardTitle}>{i18n.t(part === "items" ? "sales.items" : "sales.title")}</h3>
         <div className={styles.actions}>
-          {showSales && <Button variant="edit-outlined" text={i18n.t("sales.clients")} onClick={() => setEditing("clients")} />}
-          {showItems && <Button variant="edit-outlined" text={i18n.t("sales.items")} onClick={() => setEditing("items")} />}
+          {showSales && (
+            <Button variant="secondary" disabled={closed} text={i18n.t("rowForm.addClient")}
+              onClick={() => setEditing({ kind: "clients", id: null })} />
+          )}
+          {showItems && (
+            <Button variant="secondary" disabled={closed} text={i18n.t("rowForm.addItem")}
+              onClick={() => setEditing({ kind: "items", id: null })} />
+          )}
         </div>
       </div>
       {error && <p className={overview.negative} role="alert">{error}</p>}
@@ -158,6 +165,12 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
                     {i === 0 && (
                       <th scope="row" rowSpan={amounts.length}>
                         <button type="button" className={styles.linkButton} onClick={() => setClient(c)}>{c.name}</button>
+                        {!closed && (
+                          <button type="button" className={`${styles.linkButton} ${styles.smallBlock}`}
+                            onClick={() => setEditing({ kind: "clients", id: c.id })}>
+                            {i18n.t("buttons.edit")}
+                          </button>
+                        )}
                         {onMovements && (
                           <button type="button" className={`${styles.linkButton} ${styles.smallBlock}`}
                             onClick={() => onMovements("client", c.id)}>
@@ -254,9 +267,21 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
           <h4 className={styles.statementTitle}>{i18n.t("sales.itemsList")}</h4>
           <LongListSearch state={itemList} label={i18n.t("longList.searchItems")} />
           {itemList.shown.length > 0 && (
-            <p className={overview.muted}>
-              {itemList.shown.map((it) => `${it.name} (${it.price != null ? formatAmount(it.price, it.currency) : it.currency} / ${unitName(it, t)})`).join(" · ")}
-            </p>
+            <ul className={styles.statement}>
+              {itemList.shown.map((it) => (
+                <li key={it.id} className={`${styles.statementRow} ${styles.itemRow}`}>
+                  <span>{it.name}</span>
+                  <span className={overview.muted}>
+                    {it.price != null ? formatAmount(it.price, it.currency) : it.currency} / {unitName(it, t)}
+                  </span>
+                  {!closed && (
+                    <button type="button" className={styles.linkButton} onClick={() => setEditing({ kind: "items", id: it.id })}>
+                      {i18n.t("buttons.edit")}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
           )}
           <LongListMore state={itemList} />
         </>
@@ -305,8 +330,12 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
         </>
       )}
 
-      {editing === "clients" && <ClientsFormModal project={project} onClose={() => setEditing(null)} />}
-      {editing === "items" && <ItemsFormModal project={project} onClose={() => setEditing(null)} />}
+      {editing?.kind === "clients" && (
+        <ClientsFormModal project={project} editId={editing.id} onClose={() => setEditing(null)} />
+      )}
+      {editing?.kind === "items" && (
+        <ItemsFormModal project={project} editId={editing.id} onClose={() => setEditing(null)} />
+      )}
       {(adding || sale) && (
         <SaleFormModal project={project} sale={sale} accounts={accounts}
           onClose={() => { setSale(null); onAddingDone?.(); }} />

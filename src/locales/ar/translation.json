@@ -2218,5 +2218,15 @@
     "showAll": "عرض الكل ({{count}})",
     "showLess": "عرض أقل",
     "noMatch": "لا شيء يطابق هذا البحث."
+  },
+  "rowForm": {
+    "newWorker": "عامل جديد",
+    "newClient": "زبون جديد",
+    "newItem": "صنف جديد",
+    "edit": "تعديل: {{name}}",
+    "more": "تفاصيل أخرى",
+    "deleteConfirm": "حذف «{{name}}»؟",
+    "addClient": "+ زبون",
+    "addItem": "+ صنف"
   }
 }

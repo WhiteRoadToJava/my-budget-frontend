@@ -2160,5 +2160,15 @@
     "showAll": "Visa alla ({{count}})",
     "showLess": "Visa färre",
     "noMatch": "Inget matchar sökningen."
+  },
+  "rowForm": {
+    "newWorker": "Ny arbetare",
+    "newClient": "Ny kund",
+    "newItem": "Ny vara",
+    "edit": "Redigera: {{name}}",
+    "more": "Fler uppgifter",
+    "deleteConfirm": "Ta bort ”{{name}}”?",
+    "addClient": "+ Kund",
+    "addItem": "+ Vara"
   }
 }
