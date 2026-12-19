@@ -20,7 +20,10 @@ const day = (date) =>
 // Sales of a project: the numbers (sales, paid, owed, profit counting what is owed), the
 // clients and what each owes, what the project sells, and the sale lines.
 // adding: the "+ Sale" form is open (the button is on the project page); onAddingDone closes it.
-const SalesSection = ({ project, accounts, transactions, closed, adding, onAddingDone, onMovements }) => {
+// part: "sales" (totals, clients, sale lines) or "items" (what is sold and the stock); both by default
+const SalesSection = ({ project, accounts, transactions, closed, adding, onAddingDone, onMovements, part = "all" }) => {
+  const showSales = part !== "items";
+  const showItems = part !== "sales";
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(null); // "clients" | "items"
   const [sale, setSale] = useState(null);
@@ -70,17 +73,17 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
   const DUE_CLASS = { late: overview.negative, today: overview.out, soon: overview.out };
 
   return (
-    <section className={overview.card} aria-labelledby="project-sales">
+    <section className={overview.card} aria-labelledby={`project-${part}`}>
       <div className={overview.cardHeader}>
-        <h3 id="project-sales" className={overview.cardTitle}>{i18n.t("sales.title")}</h3>
+        <h3 id={`project-${part}`} className={overview.cardTitle}>{i18n.t(part === "items" ? "sales.items" : "sales.title")}</h3>
         <div className={styles.actions}>
-          <Button variant="edit-outlined" text={i18n.t("sales.clients")} onClick={() => setEditing("clients")} />
-          <Button variant="edit-outlined" text={i18n.t("sales.items")} onClick={() => setEditing("items")} />
+          {showSales && <Button variant="edit-outlined" text={i18n.t("sales.clients")} onClick={() => setEditing("clients")} />}
+          {showItems && <Button variant="edit-outlined" text={i18n.t("sales.items")} onClick={() => setEditing("items")} />}
         </div>
       </div>
       {error && <p className={overview.negative} role="alert">{error}</p>}
 
-      {totals.length > 0 && (
+      {showSales && totals.length > 0 && (
         <div className={styles.totals}>
           {totals.map((s) => (
             <div key={s.currency} className={overview.month}>
@@ -117,7 +120,7 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
         </div>
       )}
 
-      {clients.length === 0 ? (
+      {showSales && (clients.length === 0 ? (
         <p className={overview.muted}>{i18n.t("sales.noClients")}</p>
       ) : (
         <div className={styles.tableWrap}>
@@ -183,9 +186,9 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
             </tbody>
           </table>
         </div>
-      )}
+      ))}
 
-      {stock.length > 0 && (
+      {showItems && stock.length > 0 && (
         <>
           <h4 className={styles.statementTitle}>{i18n.t("sales.stock")}</h4>
           <div className={styles.tableWrap}>
@@ -224,15 +227,17 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
         </>
       )}
 
-      {items.length > 0 && (
+      {showItems && items.length === 0 && <p className={overview.muted}>{i18n.t("projectTabs.noItems")}</p>}
+
+      {showItems && items.length > 0 && (
         <p className={overview.muted}>
           {i18n.t("sales.itemsList")}:{" "}
           {items.map((it) => `${it.name} (${it.price != null ? formatAmount(it.price, it.currency) : it.currency} / ${unitName(it, t)})`).join(" · ")}
         </p>
       )}
 
-      <h4 className={styles.statementTitle}>{i18n.t("sales.saleLines")}</h4>
-      {salesQuery.isLoading ? (
+      {showSales && <h4 className={styles.statementTitle}>{i18n.t("sales.saleLines")}</h4>}
+      {!showSales ? null : salesQuery.isLoading ? (
         <p className={overview.empty}>{i18n.t("messages.loading")}</p>
       ) : sales.length === 0 ? (
         <p className={overview.muted}>{i18n.t(closed ? "sales.noSales" : "sales.noSalesHint")}</p>
@@ -274,7 +279,7 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
       {editing === "items" && <ItemsFormModal project={project} onClose={() => setEditing(null)} />}
       {(adding || sale) && (
         <SaleFormModal project={project} sale={sale} accounts={accounts}
-          onClose={() => { setSale(null); onAddingDone(); }} />
+          onClose={() => { setSale(null); onAddingDone?.(); }} />
       )}
       {client && (
         <ClientStatement client={clients.find((c) => c.id === client.id) ?? client} project={project} sales={sales}

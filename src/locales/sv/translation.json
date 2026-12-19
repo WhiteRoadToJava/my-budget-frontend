@@ -154,7 +154,9 @@
     "search": "Sök i det här projektet",
     "noMatch": "Inga transaktioner matchar filtret.",
     "showMore": "Visa fler ({{count}} kvar)",
-    "movements": "Rörelser"
+    "movements": "Rörelser",
+    "pick": {"partner": "Delägare", "worker": "Arbetare", "client": "Kund"},
+    "searchName": "Sök på namn"
   },
   "workMessages": {
     "title": "Meddelanden",
@@ -2135,5 +2137,18 @@
     "dark": "Mörkt",
     "auto": "Auto",
     "hint": "Auto följer din enhet. Ditt val sparas med ditt konto och syns på alla dina enheter."
+  },
+  "projectTabs": {
+    "label": "Projektets delar",
+    "transactions": "Transaktioner",
+    "sales": "Försäljning och kunder",
+    "items": "Varor och lager",
+    "partners": "Delägare",
+    "workers": "Arbetare",
+    "about": "Om projektet",
+    "badge_one": "{{count}} ny",
+    "badge_other": "{{count}} nya",
+    "noItems": "Inget att sälja än. Lägg till det projektet säljer (bilar, timmar, lådor…) med knappen ovan.",
+    "noAbout": "Inga datum, ingen budget och inga anteckningar än. Lägg till dem med Redigera."
   }
 }

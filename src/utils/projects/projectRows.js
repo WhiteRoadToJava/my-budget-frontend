@@ -14,6 +14,9 @@ const PEOPLE = {
   client: (project) => project?.clients,
 };
 
+// up to this many people are shown as chips; more become a list with a search box
+export const MAX_PERSON_CHIPS = 5;
+
 export const isPersonKind = (kind) => Boolean(PERSON_FIELD[kind]);
 
 export const peopleOf = (project, kind) => PEOPLE[kind]?.(project) ?? [];
@@ -37,4 +40,14 @@ export const filterProjectRows = (rows = [], { kind = "all", person = "", query 
     list = list.filter((t) => (person ? t[field] === person : Boolean(t[field])));
   }
   return filterTransactions(list, { query, categoryName });
+};
+// one label per person for the searchable list; two people with the same name get "(2)", "(3)"
+export const personLabels = (people = []) => {
+  const seen = new Map();
+  return people.map((p) => {
+    const name = String(p.name ?? "").trim() || "?";
+    const n = (seen.get(name) ?? 0) + 1;
+    seen.set(name, n);
+    return { id: p.id, label: n === 1 ? name : `${name} (${n})` };
+  });
 };

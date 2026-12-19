@@ -36,6 +36,7 @@ const WorkersSection = ({ project, accounts, closed, transactions = [], onMoveme
     setMessagesOf(null);
     if (params.has("messages")) {
       params.delete("messages");
+      params.set("tab", "workers"); // the tab was open because of ?messages: keep it
       setParams(params, { replace: true });
     }
   };

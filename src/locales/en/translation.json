@@ -146,7 +146,9 @@
     "search": "Search in this project",
     "noMatch": "No transactions match this filter.",
     "showMore": "Show more ({{count}} left)",
-    "movements": "Movements"
+    "movements": "Movements",
+    "pick": {"partner": "Partner", "worker": "Worker", "client": "Client"},
+    "searchName": "Search by name"
   },
   "workMessages": {
     "title": "Messages",
@@ -2144,5 +2146,18 @@
     "dark": "Dark",
     "auto": "Auto",
     "hint": "Auto follows your device. Your choice is saved with your account, so it shows on all your devices."
+  },
+  "projectTabs": {
+    "label": "Parts of the project",
+    "transactions": "Transactions",
+    "sales": "Sales and clients",
+    "items": "Items and stock",
+    "partners": "Partners",
+    "workers": "Workers",
+    "about": "About",
+    "badge_one": "{{count}} new",
+    "badge_other": "{{count}} new",
+    "noItems": "Nothing to sell yet. Add what the project sells (cars, hours, boxes…) with the button above.",
+    "noAbout": "No dates, budget or notes yet. Add them with Edit."
   }
 }

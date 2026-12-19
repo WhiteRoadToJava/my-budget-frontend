@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterProjectRows, normalizeRowsFilter, rowKinds } from "../projects/projectRows";
+import { filterProjectRows, normalizeRowsFilter, personLabels, rowKinds } from "../projects/projectRows";
 
 const project = {
   partners: [{ id: "p1", name: "Ali" }, { id: "p2", name: "Omar" }],
@@ -40,5 +40,10 @@ describe("project rows filter", () => {
     expect(normalizeRowsFilter(project, { kind: "partner", person: "gone" })).toEqual({ kind: "partner", person: "" });
     expect(normalizeRowsFilter(project, { kind: "worker", person: "w1" })).toEqual({ kind: "worker", person: "w1" });
     expect(normalizeRowsFilter(project, { kind: "nonsense" })).toEqual({ kind: "all", person: "" });
+  });
+
+  it("gives two people with the same name different labels", () => {
+    expect(personLabels([{ id: "a", name: "Ali" }, { id: "b", name: "Omar" }, { id: "c", name: "Ali" }]))
+      .toEqual([{ id: "a", label: "Ali" }, { id: "b", label: "Omar" }, { id: "c", label: "Ali (2)" }]);
   });
 });
