@@ -677,3 +677,20 @@
   flex-direction: column;
   gap: 1rem;
 }
+
+// a long list in a project tab: the search box above it and "show all" under it
+.listSearch {
+  max-width: 320px;
+  margin-bottom: 0.5rem;
+
+  @media (max-width: 640px) {
+    max-width: none;
+  }
+}
+
+.listMore {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0 0;
+  color: variable.$color-text-gray;
+}

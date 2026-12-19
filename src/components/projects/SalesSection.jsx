@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Button from "../btns/Button";
 import ClientsFormModal from "./ClientsFormModal";
 import ItemsFormModal from "./ItemsFormModal";
 import SaleFormModal from "./SaleFormModal";
 import ClientStatement from "./ClientStatement";
+import { LongListMore, LongListSearch } from "../elements/LongList";
+import { useLongList } from "../../hooks/useLongList";
 import { deleteSale, getSales, markClientReminded } from "../../api/projectService";
 import { formatAmount } from "../../utils/currencies/amountFormat";
 import { clientStatementRows, hasStock, round2, saleStatuses, saleTitle, unitName } from "../../utils/projects/sales";
@@ -20,7 +22,10 @@ const day = (date) =>
 // Sales of a project: the numbers (sales, paid, owed, profit counting what is owed), the
 // clients and what each owes, what the project sells, and the sale lines.
 // adding: the "+ Sale" form is open (the button is on the project page); onAddingDone closes it.
-// part: "sales" (totals, clients, sale lines) or "items" (what is sold and the stock); both by default
+// part: "sales" (totals, clients, sale lines) or "items" (what is sold and the stock); both by default.
+// Lists longer than 5 (clients, stock, items, sale lines) get a search box, the first 5 and "show all".
+const byName = (x) => x.name;
+
 const SalesSection = ({ project, accounts, transactions, closed, adding, onAddingDone, onMovements, part = "all" }) => {
   const showSales = part !== "items";
   const showItems = part !== "sales";
@@ -53,6 +58,15 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
     if (window.confirm(i18n.t("sales.deleteConfirm"))) removal.mutate(line.id);
   };
   const clientName = (id) => clients.find((c) => c.id === id)?.name ?? "—";
+  const clientList = useLongList(clients, byName);
+  const stockList = useLongList(stock, byName);
+  const itemList = useLongList(items, byName);
+  const saleText = useCallback(
+    (line) => `${(project.clients ?? []).find((c) => c.id === line.clientId)?.name ?? ""} ${
+      saleTitle(line, project.items ?? [], (k, v) => i18n.t(k, v))}`,
+    [project.clients, project.items],
+  );
+  const saleList = useLongList(sales, saleText);
 
   // WhatsApp opens with a short reminder; the server remembers the day it was sent
   const reminded = useMutation({
@@ -123,6 +137,8 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
       {showSales && (clients.length === 0 ? (
         <p className={overview.muted}>{i18n.t("sales.noClients")}</p>
       ) : (
+        <>
+        <LongListSearch state={clientList} label={i18n.t("longList.searchClients")} />
         <div className={styles.tableWrap}>
           <table className={styles.partnersTable}>
             <thead>
@@ -135,7 +151,7 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
               </tr>
             </thead>
             <tbody>
-              {clients.flatMap((c) => {
+              {clientList.shown.flatMap((c) => {
                 const amounts = c.amounts?.length ? c.amounts : [null];
                 return amounts.map((a, i) => (
                   <tr key={`${c.id}-${a?.currency ?? "none"}`}>
@@ -186,11 +202,14 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
             </tbody>
           </table>
         </div>
+        <LongListMore state={clientList} />
+        </>
       ))}
 
       {showItems && stock.length > 0 && (
         <>
           <h4 className={styles.statementTitle}>{i18n.t("sales.stock")}</h4>
+          <LongListSearch state={stockList} label={i18n.t("longList.searchItems")} />
           <div className={styles.tableWrap}>
             <table className={styles.partnersTable}>
               <thead>
@@ -205,7 +224,7 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
                 </tr>
               </thead>
               <tbody>
-                {stock.map((s) => {
+                {stockList.shown.map((s) => {
                   const unit = unitName(items.find((i) => i.id === s.id), t);
                   return (
                     <tr key={s.id}>
@@ -222,6 +241,7 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
               </tbody>
             </table>
           </div>
+          <LongListMore state={stockList} />
           {stock.some((s) => s.left < 0) && <p className={overview.muted}>{i18n.t("sales.negativeStock")}</p>}
           {stock.every((s) => s.bought === 0) && <p className={overview.muted}>{i18n.t("sales.stockHint")}</p>}
         </>
@@ -230,10 +250,16 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
       {showItems && items.length === 0 && <p className={overview.muted}>{i18n.t("projectTabs.noItems")}</p>}
 
       {showItems && items.length > 0 && (
-        <p className={overview.muted}>
-          {i18n.t("sales.itemsList")}:{" "}
-          {items.map((it) => `${it.name} (${it.price != null ? formatAmount(it.price, it.currency) : it.currency} / ${unitName(it, t)})`).join(" · ")}
-        </p>
+        <>
+          <h4 className={styles.statementTitle}>{i18n.t("sales.itemsList")}</h4>
+          <LongListSearch state={itemList} label={i18n.t("longList.searchItems")} />
+          {itemList.shown.length > 0 && (
+            <p className={overview.muted}>
+              {itemList.shown.map((it) => `${it.name} (${it.price != null ? formatAmount(it.price, it.currency) : it.currency} / ${unitName(it, t)})`).join(" · ")}
+            </p>
+          )}
+          <LongListMore state={itemList} />
+        </>
       )}
 
       {showSales && <h4 className={styles.statementTitle}>{i18n.t("sales.saleLines")}</h4>}
@@ -242,8 +268,10 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
       ) : sales.length === 0 ? (
         <p className={overview.muted}>{i18n.t(closed ? "sales.noSales" : "sales.noSalesHint")}</p>
       ) : (
+        <>
+        <LongListSearch state={saleList} label={i18n.t("longList.searchSales")} />
         <ul className={styles.statement}>
-          {sales.map((line) => (
+          {saleList.shown.map((line) => (
             <li key={line.id} className={`${styles.statementRow} ${styles.saleRow}`}>
               <span className={overview.muted}>{day(line.date)}</span>
               <span>
@@ -273,6 +301,8 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
             </li>
           ))}
         </ul>
+        <LongListMore state={saleList} />
+        </>
       )}
 
       {editing === "clients" && <ClientsFormModal project={project} onClose={() => setEditing(null)} />}

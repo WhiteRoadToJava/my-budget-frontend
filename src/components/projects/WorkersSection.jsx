@@ -17,14 +17,19 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { inboxByWorker, workerPayments } from "../../utils/projects/messages";
 import WorkerMessagesModal from "./WorkerMessagesModal";
+import { LongListMore, LongListSearch } from "../elements/LongList";
+import { useLongList } from "../../hooks/useLongList";
 // The workers of a project: what each earned (due), got (paid) and the balance, with his days,
 // a payment (an expense of the project paid to him) and a statement for WhatsApp.
 // Wages owed are shown here and next to the profit; they are not taken from the profit.
+const byName = (w) => w.name;
+
 const WorkersSection = ({ project, accounts, closed, transactions = [], onMovements }) => {
   const [editing, setEditing] = useState(false);
   const [daysOf, setDaysOf] = useState(null);
   const [paying, setPaying] = useState(null);
   const workers = project.workers ?? [];
+  const list = useLongList(workers, byName);
   const balances = balancesById(project);
   const t = (key, values) => i18n.t(key, values);
   const queryClient = useQueryClient();
@@ -102,6 +107,8 @@ const WorkersSection = ({ project, accounts, closed, transactions = [], onMoveme
       {workers.length === 0 ? (
         <p className={overview.muted}>{t("workers.none")}</p>
       ) : (
+        <>
+        <LongListSearch state={list} label={t("longList.searchWorkers")} />
         <div className={styles.tableWrap}>
           <table className={styles.partnersTable}>
             <thead>
@@ -114,7 +121,7 @@ const WorkersSection = ({ project, accounts, closed, transactions = [], onMoveme
               </tr>
             </thead>
             <tbody>
-              {workers.map((w) => {
+              {list.shown.map((w) => {
                 const b = balances[w.id] ?? { due: 0, paid: 0, balance: 0 };
                 const state = balanceState(b.balance);
                 return (
@@ -182,6 +189,8 @@ const WorkersSection = ({ project, accounts, closed, transactions = [], onMoveme
             </tbody>
           </table>
         </div>
+        <LongListMore state={list} />
+        </>
       )}
       {linkError && <p className={overview.negative} role="alert">{linkError}</p>}
       <p className={overview.muted}>{t("workers.rules")}</p>

@@ -2150,5 +2150,15 @@
     "badge_other": "{{count}} nya",
     "noItems": "Inget att sälja än. Lägg till det projektet säljer (bilar, timmar, lådor…) med knappen ovan.",
     "noAbout": "Inga datum, ingen budget och inga anteckningar än. Lägg till dem med Redigera."
+  },
+  "longList": {
+    "searchPartners": "Sök delägare",
+    "searchWorkers": "Sök arbetare",
+    "searchClients": "Sök kunder",
+    "searchItems": "Sök varor",
+    "searchSales": "Sök försäljningsrader (kund eller vara)",
+    "showAll": "Visa alla ({{count}})",
+    "showLess": "Visa färre",
+    "noMatch": "Inget matchar sökningen."
   }
 }

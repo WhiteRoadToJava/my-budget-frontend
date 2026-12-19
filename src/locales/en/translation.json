@@ -2159,5 +2159,15 @@
     "badge_other": "{{count}} new",
     "noItems": "Nothing to sell yet. Add what the project sells (cars, hours, boxes…) with the button above.",
     "noAbout": "No dates, budget or notes yet. Add them with Edit."
+  },
+  "longList": {
+    "searchPartners": "Search partners",
+    "searchWorkers": "Search workers",
+    "searchClients": "Search clients",
+    "searchItems": "Search items",
+    "searchSales": "Search sale lines (client or item)",
+    "showAll": "Show all ({{count}})",
+    "showLess": "Show less",
+    "noMatch": "Nothing matches this search."
   }
 }
