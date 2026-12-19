@@ -25,7 +25,7 @@ import { useLongList } from "../../hooks/useLongList";
 const byName = (w) => w.name;
 
 const WorkersSection = ({ project, accounts, closed, transactions = [], onMovements }) => {
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(null); // "new" or the id of the worker being edited
   const [daysOf, setDaysOf] = useState(null);
   const [paying, setPaying] = useState(null);
   const workers = project.workers ?? [];
@@ -100,8 +100,8 @@ const WorkersSection = ({ project, accounts, closed, transactions = [], onMoveme
     <section className={overview.card} aria-labelledby="project-workers">
       <div className={overview.cardHeader}>
         <h3 id="project-workers" className={overview.cardTitle}>{t("workers.title")}</h3>
-        <Button variant="edit-outlined" disabled={closed}
-          text={t(workers.length ? "workers.edit" : "workers.addFirst")} onClick={() => setEditing(true)} />
+        <Button variant="secondary" disabled={closed}
+          text={t(workers.length ? "workers.add" : "workers.addFirst")} onClick={() => setEditing("new")} />
       </div>
 
       {workers.length === 0 ? (
@@ -163,6 +163,9 @@ const WorkersSection = ({ project, accounts, closed, transactions = [], onMoveme
                       <button type="button" className={styles.linkButton} disabled={closed} onClick={() => setPaying(w)}>
                         {t("workers.pay")}
                       </button>
+                      <button type="button" className={styles.linkButton} disabled={closed} onClick={() => setEditing(w.id)}>
+                        {t("buttons.edit")}
+                      </button>
                       {onMovements && (
                         <button type="button" className={styles.linkButton} onClick={() => onMovements("worker", w.id)}>
                           {t("projectRows.movements")}
@@ -198,13 +201,15 @@ const WorkersSection = ({ project, accounts, closed, transactions = [], onMoveme
         <WorkerMessagesModal project={project} worker={workers.find((w) => w.id === messagesOf)}
           payments={workerPayments(transactions, project.id, messagesOf)} onClose={closeMessages} />
       )}
-      {editing && <WorkersFormModal project={project} onClose={() => setEditing(false)} />}
+      {editing && (
+        <WorkersFormModal project={project} editId={editing === "new" ? null : editing} onClose={() => setEditing(null)} />
+      )}
       {daysOf && daysOf.payType !== "FIXED" && (
         <AttendanceModal project={project} worker={workers.find((w) => w.id === daysOf.id) ?? daysOf}
           balance={balances[daysOf.id]} closed={closed} onClose={() => setDaysOf(null)} />
       )}
       {daysOf && daysOf.payType === "FIXED" && (
-        <WorkersFormModal project={project} onClose={() => setDaysOf(null)} />
+        <WorkersFormModal project={project} editId={daysOf.id} onClose={() => setDaysOf(null)} />
       )}
       {paying && (
         <CreateExpense isOpen isClose={() => setPaying(null)} accounts={accounts.filter((a) => !isArchived(a))}

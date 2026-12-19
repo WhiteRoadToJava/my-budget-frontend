@@ -2169,5 +2169,15 @@
     "showAll": "Show all ({{count}})",
     "showLess": "Show less",
     "noMatch": "Nothing matches this search."
+  },
+  "rowForm": {
+    "newWorker": "New worker",
+    "newClient": "New client",
+    "newItem": "New item",
+    "edit": "Edit: {{name}}",
+    "more": "More details",
+    "deleteConfirm": "Delete “{{name}}”?",
+    "addClient": "+ Client",
+    "addItem": "+ Item"
   }
 }
