@@ -11,9 +11,11 @@ export const useProjectRowsFilter = () => {
   const kind = params.get("rows") ?? "all";
   const person = params.get("person") ?? "";
 
-  const setFilter = useCallback(({ kind: nextKind = "all", person: nextPerson = "" }) => {
+  // openTransactions: also go to the transactions tab (no "tab" in the address bar)
+  const setFilter = useCallback(({ kind: nextKind = "all", person: nextPerson = "" }, openTransactions = false) => {
     setParams((prev) => {
       const next = new URLSearchParams(prev);
+      if (openTransactions) next.delete("tab");
       if (nextKind === "all") next.delete("rows");
       else next.set("rows", nextKind);
       if (nextPerson) next.set("person", nextPerson);
@@ -23,7 +25,7 @@ export const useProjectRowsFilter = () => {
   }, [setParams]);
 
   const showMovements = useCallback((nextKind, nextPerson) => {
-    setFilter({ kind: nextKind, person: nextPerson });
+    setFilter({ kind: nextKind, person: nextPerson }, true);
     setTimeout(() => document.getElementById(PROJECT_ROWS_ID)?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 0);
   }, [setFilter]);
 
