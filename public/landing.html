@@ -183,6 +183,14 @@
       header .wrap { justify-content: space-between; }
       .hero { padding-top: 44px; }
     }
+
+    /* download the app */
+    #install { scroll-margin-top: 80px; }
+    #install .card { max-width: 640px; border-color: rgba(214, 255, 65, 0.35); }
+    #install ol { margin: 10px 0 0; padding-inline-start: 22px; color: var(--muted); }
+    #install ol li { padding: 3px 0; }
+    #install .small { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+    #install [hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -202,6 +210,7 @@
         <a href="#examples">أمثلة</a>
         <a href="#price">السعر</a>
         <a href="#questions">أسئلة</a>
+        <a href="#install">التطبيق</a>
         <a href="/help/">الدليل</a>
       </nav>
       <span class="langs"><a href="/" lang="ar"><span class="long">العربية</span><span class="short">ع</span></a> · <a href="/sv/" lang="sv"><span class="long">Svenska</span><span class="short">SV</span></a> · <a href="/en/" lang="en"><span class="long">English</span><span class="short">EN</span></a></span>
@@ -220,6 +229,7 @@
         <div class="actions">
           <a class="btn btn-main" href="/auth/register">ابدأ مجاناً 30 يوماً</a>
           <a class="btn btn-line" href="/auth/login">عندي حساب</a>
+          <a class="btn btn-line" href="#install">نزّل التطبيق</a>
           <span class="note">بدون بطاقة بنكية · يعمل على الموبايل والكمبيوتر</span>
         </div>
         <div class="chips" aria-label="باختصار">
@@ -336,6 +346,40 @@
       </div>
     </section>
 
+    <section id="install">
+      <div class="wrap">
+        <h2>نزّل التطبيق على هاتفك</h2>
+        <p class="lead">مجاني، بلا متجر تطبيقات، حجمه صغير، ويفتح كتطبيق حتى بلا إنترنت.</p>
+        <div class="card">
+          <div data-state="prompt" hidden>
+            <button type="button" class="btn btn-main" data-install>تنزيل التطبيق</button>
+            <p class="small">بعد الضغط اختر «تثبيت»، فتظهر أيقونة MyBudget على شاشتك.</p>
+          </div>
+          <div data-state="ios" hidden>
+            <h3>على الآيفون، من Safari:</h3>
+            <ol>
+              <li>اضغط زر «مشاركة» <span aria-hidden="true">⬆️</span> أسفل الشاشة.</li>
+              <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+              <li>اضغط «إضافة»، فتظهر أيقونة MyBudget على شاشتك.</li>
+            </ol>
+          </div>
+          <div data-state="inapp" hidden>
+            <h3>افتح هذه الصفحة في Chrome أو Safari</h3>
+            <p>أنت داخل متصفح فيسبوك أو إنستغرام، وهو لا يثبّت التطبيقات. اضغط ⋯ في الأعلى ثم «فتح في المتصفح»، أو انسخ الرابط والصقه في Chrome أو Safari.</p>
+            <p class="small"><button type="button" class="btn btn-line" data-copy data-copied="نُسخ الرابط ✓">انسخ الرابط</button></p>
+          </div>
+          <div data-state="manual">
+            <h3>من قائمة المتصفح</h3>
+            <p>اضغط ⋮ أو ⋯ في المتصفح، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». على الآيفون افتح الصفحة في Safari.</p>
+          </div>
+          <div data-state="installed" hidden>
+            <h3>MyBudget مثبّت على هذا الجهاز ✓</h3>
+            <p class="small"><a class="btn btn-main" href="/auth/login">افتح التطبيق</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="price">
       <div class="wrap">
         <h2 style="text-align: center">السعر</h2>
@@ -425,5 +469,6 @@
       });
     }
   </script>
+  <script src="/install.js" defer></script>
 </body>
 </html>
