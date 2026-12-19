@@ -38,6 +38,10 @@ const TEXTS = {
     t("notifications.text.clientPaymentDue", { name: p.name, project: p.project, money: money(p, t) }),
   CLIENT_PAYMENT_LATE: (p, t) =>
     t("notifications.text.clientPaymentLate", { name: p.name, project: p.project, money: money(p, t) }),
+  WORKER_MESSAGE: (p, t) => t("notifications.text.workerMessage", { name: p.name, project: p.project }),
+  WORKER_OBJECTION: (p, t) => t("notifications.text.workerObjection", { name: p.name, project: p.project }),
+  PROJECT_REPLY: (p, t) => t("notifications.text.projectReply", { project: p.project }),
+  OBJECTION_RESOLVED: (p, t) => t("notifications.text.objectionResolved", { project: p.project }),
 };
 
 export const notificationText = (notification, t, language) => {
@@ -49,7 +53,8 @@ export const notificationText = (notification, t, language) => {
 export const notificationTone = (type) => {
   if (type === "SCHEDULE_DONE" || type === "DEBT_FINISHED") return "good";
   if (type === "SCHEDULE_TOMORROW" || type === "SUBSCRIPTION_ENDING" || type === "PASSWORD_CHANGED"
-    || type === "CLIENT_PAYMENT_DUE") return "info";
+    || type === "CLIENT_PAYMENT_DUE" || type === "WORKER_MESSAGE" || type === "PROJECT_REPLY") return "info";
+  if (type === "OBJECTION_RESOLVED") return "good";
   return "alert";
 };
 

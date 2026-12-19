@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import WorkCalendar from "../../../components/work/WorkCalendar";
 import LoadingSpinner from "../../../components/displays/LoadingSpinner.jsx";
 import { useMyWork } from "../../../hooks/useMyWork.js";
@@ -8,6 +8,7 @@ import admin from "../../../styles/components/admin/admin.module.scss";
 import overview from "../../../styles/components/overview/overview.module.scss";
 import styles from "../../../styles/pages/projects/projects.module.scss";
 import i18n from "../../../configuration/i18n";
+import WorkMessages from "../../../components/work/WorkMessages";
 
 const stateClass = { owed: overview.in, advance: overview.negative, settled: overview.out };
 
@@ -22,6 +23,19 @@ const terms = (w) => {
 const WorkCard = ({ item }) => {
   const { worker, balance } = item;
   const state = balanceState(balance?.balance ?? 0);
+  // the messages part is open, and what the worker is objecting to (a day or a payment)
+  const [messagesOpen, setMessagesOpen] = useState(false);
+  const [objection, setObjection] = useState(null);
+  const messagesRef = useRef(null);
+  const object = (next) => {
+    setObjection(next);
+    setMessagesOpen(true);
+    setTimeout(() => messagesRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 0);
+  };
+  const objectDay = (date) =>
+    object({ aboutType: "DAY", aboutDate: date, label: { key: "workMessages.objectingDay", values: { date } } });
+  const objectPayment = (p) =>
+    object({ aboutType: "PAYMENT", aboutPaymentId: p.id, label: { key: "workMessages.objectingPayment", values: { date: p.date ?? "" } } });
   return (
     <section className={overview.card} aria-labelledby={`work-${item.projectId}-${worker.id}`}>
       <div className={overview.cardHeader}>
@@ -56,7 +70,7 @@ const WorkCard = ({ item }) => {
       {worker.payType !== "FIXED" && (
         <details className={styles.workDetails}>
           <summary>{i18n.t("work.myDays")}</summary>
-          <WorkCalendar projectId={item.projectId} workerId={worker.id} />
+          <WorkCalendar projectId={item.projectId} workerId={worker.id} onObjectDay={objectDay} />
         </details>
       )}
 
@@ -110,8 +124,13 @@ const WorkCard = ({ item }) => {
         ) : (
           <ul className={styles.workList}>
             {item.payments.map((p, i) => (
-              <li key={`${p.date}-${i}`} className={styles.workRow}>
-                <span dir="ltr">{p.date}</span>
+              <li key={p.id ?? `${p.date}-${i}`} className={styles.workRow}>
+                <span>
+                  <span dir="ltr">{p.date}</span>
+                  <button type="button" className={`${styles.linkButton} ${styles.smallBlock}`} onClick={() => objectPayment(p)}>
+                    {i18n.t("workMessages.objectPayment")}
+                  </button>
+                </span>
                 <span>
                   {formatAmount(p.amount, p.currency)}
                   {p.currency !== p.settledCurrency && (
@@ -123,6 +142,21 @@ const WorkCard = ({ item }) => {
               </li>
             ))}
           </ul>
+        )}
+      </details>
+      <details ref={messagesRef} className={styles.workDetails} open={messagesOpen}
+        onToggle={(e) => setMessagesOpen(e.currentTarget.open)}>
+        <summary>
+          {i18n.t("workMessages.title")}
+          {item.unreadMessages > 0 && (
+            <span className={styles.countBadge} aria-label={i18n.t("workMessages.unread", { count: item.unreadMessages })}>
+              {item.unreadMessages}
+            </span>
+          )}
+        </summary>
+        {messagesOpen && (
+          <WorkMessages projectId={item.projectId} workerId={worker.id} payments={item.payments}
+            objection={objection} onCancelObjection={() => setObjection(null)} />
         )}
       </details>
     </section>

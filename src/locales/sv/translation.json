@@ -133,7 +133,64 @@
       "accountLocked": "Inloggningen låstes i {{minutes}} min efter fel lösenord. Om det inte var du, byt lösenord.",
       "unknown": "Ny avisering",
       "clientPaymentDue": "I morgon ska {{name}} ({{project}}) betala: {{money}}. Skicka en påminnelse?",
-      "clientPaymentLate": "{{name}} ({{project}}) betalade inte i tid: {{money}} kvar att betala."
+      "clientPaymentLate": "{{name}} ({{project}}) betalade inte i tid: {{money}} kvar att betala.",
+      "workerMessage": "{{name}} skrev till dig om projektet ”{{project}}”.",
+      "workerObjection": "{{name}} invände mot en dag eller en betalning i projektet ”{{project}}”.",
+      "projectReply": "Projektet ”{{project}}” svarade på ditt meddelande.",
+      "objectionResolved": "Din invändning i projektet ”{{project}}” har lösts."
+    }
+  },
+  "projectRows": {
+    "label": "Visa transaktioner för",
+    "kinds": {
+      "all": "Alla",
+      "partner": "Delägare",
+      "worker": "Arbetare",
+      "client": "Kunder",
+      "expense": "Utgifter",
+      "income": "Inkomster"
+    },
+    "everyone": "Alla",
+    "search": "Sök i det här projektet",
+    "noMatch": "Inga transaktioner matchar filtret.",
+    "showMore": "Visa fler ({{count}} kvar)",
+    "movements": "Rörelser",
+    "pick": {"partner": "Delägare", "worker": "Arbetare", "client": "Kund"},
+    "searchName": "Sök på namn"
+  },
+  "workMessages": {
+    "title": "Meddelanden",
+    "write": "Skriv ett meddelande",
+    "placeholder": "Skriv ett meddelande…",
+    "objectionPlaceholder": "Skriv vad som är fel och vad det borde vara…",
+    "send": "Skicka",
+    "sendObjection": "Skicka invändningen",
+    "emptyWorker": "Inga meddelanden än. Skriv till projektägaren, eller tryck på en dag eller en betalning för att invända.",
+    "emptyOwner": "Inga meddelanden än.",
+    "loadError": "Kunde inte ladda meddelandena. Försök igen.",
+    "sendError": "Kunde inte skicka. Försök igen.",
+    "tooMany": "Du har skickat många meddelanden i dag. Försök igen i morgon.",
+    "open": "öppen",
+    "resolved": "löst",
+    "resolve": "Markera som löst",
+    "resolveHint": "För att svara på en invändning när du löser den, skriv svaret i rutan först och tryck sedan \"Markera som löst\".",
+    "aboutDay": "Invändning mot dagen {{date}}",
+    "aboutPayment": "Invändning mot betalningen {{date}}",
+    "aboutAPayment": "Invändning mot en betalning",
+    "objectingDay": "Invändning mot dagen {{date}}",
+    "objectingPayment": "Invändning mot betalningen {{date}}",
+    "objectDay": "Invänd mot den här dagen",
+    "objectDayHint": "Är något fel med en dag? Tryck på den för att invända.",
+    "objectPayment": "Invänd",
+    "with": "Meddelanden med {{name}}",
+    "notInApp": "Arbetaren använder inte appen än: han ser dina meddelanden när han ansluter.",
+    "unread_one": "{{count}} nytt meddelande",
+    "unread_other": "{{count}} nya meddelanden",
+    "openObjections_one": "{{count}} öppen invändning",
+    "openObjections_other": "{{count}} öppna invändningar",
+    "validation": {
+      "empty": "Skriv något först.",
+      "long": "Meddelandet är för långt (högst 1000 tecken)."
     }
   },
   "seo": {
@@ -213,7 +270,7 @@
     "work": "Mitt arbete",
     "guide": "Så fungerar det"
   },
-    "work": {
+  "work": {
     "title": "Mitt arbete",
     "hint": "Projekten där du arbetar: dina dagar, din lön, vad du har fått och vad du har kvar att få. Projektägaren registrerar dem.",
     "none": "Du är inte arbetare i något projekt än. Öppna inbjudningslänken som projektägaren skickade.",
@@ -222,7 +279,11 @@
     "owner": "Ägare: {{name}}",
     "earned": "Intjänat",
     "received": "Fått",
-    "state": { "owed": "Kvar att få", "settled": "Reglerat", "advance": "Förskott" },
+    "state": {
+      "owed": "Kvar att få",
+      "settled": "Reglerat",
+      "advance": "Förskott"
+    },
     "myDays": "Mina dagar",
     "months": "Mina månader",
     "payments": "Mina betalningar ({{count}})",
@@ -2076,5 +2137,39 @@
     "dark": "Mörkt",
     "auto": "Auto",
     "hint": "Auto följer din enhet. Ditt val sparas med ditt konto och syns på alla dina enheter."
+  },
+  "projectTabs": {
+    "label": "Projektets delar",
+    "transactions": "Transaktioner",
+    "sales": "Försäljning och kunder",
+    "items": "Varor och lager",
+    "partners": "Delägare",
+    "workers": "Arbetare",
+    "about": "Om projektet",
+    "badge_one": "{{count}} ny",
+    "badge_other": "{{count}} nya",
+    "noItems": "Inget att sälja än. Lägg till det projektet säljer (bilar, timmar, lådor…) med knappen ovan.",
+    "noAbout": "Inga datum, ingen budget och inga anteckningar än. Lägg till dem med Redigera."
+  },
+  "longList": {
+    "searchPartners": "Sök delägare",
+    "searchWorkers": "Sök arbetare",
+    "searchClients": "Sök kunder",
+    "searchItems": "Sök varor",
+    "searchSales": "Sök försäljningsrader (kund eller vara)",
+    "showAll": "Visa alla ({{count}})",
+    "showLess": "Visa färre",
+    "noMatch": "Inget matchar sökningen."
+  },
+  "rowForm": {
+    "newWorker": "Ny arbetare",
+    "newClient": "Ny kund",
+    "newItem": "Ny vara",
+    "edit": "Redigera: {{name}}",
+    "more": "Fler uppgifter",
+    "deleteConfirm": "Ta bort ”{{name}}”?",
+    "addClient": "+ Kund",
+    "addItem": "+ Vara",
+    "duplicate": "Namnet ”{{name}}” finns redan i projektet. Skriv ett annat namn (till exempel med efternamn)."
   }
 }

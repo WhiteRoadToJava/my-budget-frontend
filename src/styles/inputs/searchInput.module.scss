@@ -28,7 +28,7 @@
 }
 .iconInside {
     position: absolute;
-    left: 12px; 
+    inset-inline-start: 180px;
     pointer-events: none; 
     display: flex;
     align-items: center;

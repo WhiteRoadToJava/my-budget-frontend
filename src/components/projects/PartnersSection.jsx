@@ -3,6 +3,8 @@ import Button from "../btns/Button";
 import PartnersFormModal from "./PartnersFormModal";
 import PartnerStatement from "./PartnerStatement";
 import SettlementsBlock from "./SettlementsBlock";
+import { LongListMore, LongListSearch } from "../elements/LongList";
+import { useLongList } from "../../hooks/useLongList";
 import { formatAmount } from "../../utils/currencies/amountFormat";
 import { expectedShares } from "../../utils/projects/sales";
 import overview from "../../styles/components/overview/overview.module.scss";
@@ -11,10 +13,14 @@ import i18n from "../../configuration/i18n";
 
 // The partners of a project: each one's share, capital, part of the profit, what he got and
 // what is still due to him, per currency. Pressing a partner opens his statement.
-const PartnersSection = ({ project, accounts, transactions }) => {
+// More than 5 partners: a search box, the first 5 and "show all".
+const byName = (p) => p.name;
+
+const PartnersSection = ({ project, accounts, transactions, onMovements }) => {
   const [editing, setEditing] = useState(false);
   const [open, setOpen] = useState(null);
   const partners = project.partners ?? [];
+  const list = useLongList(partners, byName);
 
   return (
     <section className={overview.card} aria-labelledby="project-partners">
@@ -28,6 +34,7 @@ const PartnersSection = ({ project, accounts, transactions }) => {
         <p className={overview.muted}>{i18n.t("partners.none")}</p>
       ) : (
         <>
+          <LongListSearch state={list} label={i18n.t("longList.searchPartners")} />
           <div className={styles.tableWrap}>
             <table className={styles.partnersTable}>
               <thead>
@@ -40,7 +47,7 @@ const PartnersSection = ({ project, accounts, transactions }) => {
                 </tr>
               </thead>
               <tbody>
-                {partners.flatMap((p) => {
+                {list.shown.flatMap((p) => {
                   const amounts = p.amounts.length ? p.amounts : [null];
                   return amounts.map((a, i) => (
                     <tr key={`${p.id}-${a?.currency ?? "none"}`}>
@@ -50,6 +57,12 @@ const PartnersSection = ({ project, accounts, transactions }) => {
                             {p.name}
                           </button>
                           <span className={overview.muted}> {p.share}%</span>
+                          {onMovements && (
+                            <button type="button" className={`${styles.linkButton} ${styles.smallBlock}`}
+                              onClick={() => onMovements("partner", p.id)}>
+                              {i18n.t("projectRows.movements")}
+                            </button>
+                          )}
                         </th>
                       )}
                       {a ? (
@@ -68,6 +81,7 @@ const PartnersSection = ({ project, accounts, transactions }) => {
               </tbody>
             </table>
           </div>
+          <LongListMore state={list} />
           {(project.sales ?? []).length > 0 && (
             <p className={overview.muted}>
               {i18n.t("partners.expectedTitle")}{" "}

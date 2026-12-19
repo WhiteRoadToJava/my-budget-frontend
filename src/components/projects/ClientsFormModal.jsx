@@ -2,82 +2,79 @@ import React, { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Modal from "../modals/Modal";
 import FormInput from "../inputs/FormInput";
-import Button from "../btns/Button";
+import RowFormButtons from "./RowFormButtons";
 import { updateClients } from "../../api/projectService";
+import { useOneRow } from "../../hooks/useOneRow";
+import { duplicateFromServer, sameNameAs } from "../../utils/lists/names";
 import { clientRowsOf, emptyClient, toClientRequests, validateClients } from "../../utils/projects/sales";
 import formStyles from "../../styles/components/debts/debtForm.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
 import i18n from "../../configuration/i18n";
 
-// The clients of a project (its own list), saved as one list.
+// One client of a project: add (editId null) or edit. The server saves the clients as one list,
+// so the whole list is sent with this client changed.
 // A client with sales or payments cannot be removed: the server answers 409.
-const ClientsFormModal = ({ project, onClose }) => {
+const ClientsFormModal = ({ project, editId = null, onClose }) => {
   const queryClient = useQueryClient();
-  const [rows, setRows] = useState(() => {
-    const start = clientRowsOf(project);
-    return start.length ? start : [emptyClient()];
-  });
+  const { rows, row, index, isNew, change: setField, without } = useOneRow(clientRowsOf(project), editId, emptyClient);
   const [error, setError] = useState("");
+  const [nameError, setNameError] = useState("");
 
-  const change = (index, field, value) => {
-    setRows((prev) => prev.map((r, i) => (i === index ? { ...r, [field]: value } : r)));
+  const change = (field, value) => {
+    setField(field, value);
     setError("");
+    if (field === "name") setNameError("");
   };
 
   const mutation = useMutation({
-    mutationFn: () => updateClients(project.id, toClientRequests(rows)),
+    mutationFn: (list) => updateClients(project.id, toClientRequests(list)),
     onSuccess: (saved) => {
       queryClient.setQueryData(["projects", project.id], saved);
       queryClient.invalidateQueries({ queryKey: ["projects"] });
       onClose();
     },
-    onError: (err) => setError(i18n.t(err?.response?.status === 409 ? "sales.clientInUse" : "sales.errorSave")),
+    onError: (err) => {
+      const repeated = duplicateFromServer(err);
+      if (repeated !== null) return setError(i18n.t("rowForm.duplicate", { name: repeated }));
+      setError(i18n.t(err?.response?.status === 409 ? "sales.clientInUse" : "sales.errorSave"));
+    },
   });
 
   const save = (e) => {
     e.preventDefault();
     const problem = validateClients(rows);
     if (problem) return setError(i18n.t(problem));
-    mutation.mutate();
+    if (sameNameAs(rows, index)) return setNameError(i18n.t("rowForm.duplicate", { name: row.name.trim() }));
+    mutation.mutate(rows);
+  };
+  const remove = () => {
+    if (window.confirm(i18n.t("rowForm.deleteConfirm", { name: row.name }))) mutation.mutate(without());
   };
 
   return (
     <Modal isOpen onClose={onClose}>
       <div className={formStyles.formContainer}>
-        <h2 className={formStyles.title}>{i18n.t("sales.editClients")}</h2>
-        <p className={formStyles.hint}>{i18n.t("sales.clientsHint")}</p>
+        <h2 className={formStyles.title}>
+          {isNew ? i18n.t("rowForm.newClient") : i18n.t("rowForm.edit", { name: row.name })}
+        </h2>
         <form onSubmit={save} noValidate>
-          {rows.map((row, index) => (
-            <fieldset key={row.id || `new-${index}`} className={styles.partnerRow}>
-              <legend className={styles.partnerLegend}>{i18n.t("sales.client", { n: index + 1 })}</legend>
-              <div className={styles.pair}>
-                <FormInput label={i18n.t("sales.clientName")} name={`name-${index}`} value={row.name} maxLength={100}
-                  onChange={(e) => change(index, "name", e.target.value)} />
-                <FormInput label={i18n.t("sales.phone")} name={`phone-${index}`} type="tel" value={row.phone}
-                  maxLength={30} onChange={(e) => change(index, "phone", e.target.value)} />
-              </div>
-              <FormInput label={i18n.t("sales.notes")} name={`notes-${index}`} value={row.notes} maxLength={500}
-                onChange={(e) => change(index, "notes", e.target.value)} />
-              <FormInput label={i18n.t("sales.dueDate")} name={`due-${index}`} type="date" value={row.dueDate ?? ""}
-                onChange={(e) => change(index, "dueDate", e.target.value)} />
-              <p className={formStyles.hint}>{i18n.t("sales.dueDateHint")}</p>
-              <button type="button" className={styles.linkButton}
-                onClick={() => setRows((prev) => prev.filter((_, i) => i !== index))}>
-                {i18n.t("sales.remove")}
-              </button>
-            </fieldset>
-          ))}
-          <div className={styles.actions}>
-            <Button type="button" variant="secondary" text={i18n.t("sales.addClient")}
-              onClick={() => setRows((prev) => [...prev, emptyClient()])} />
+          <div className={styles.pair}>
+            <FormInput label={i18n.t("sales.clientName")} name="name" error={nameError} value={row.name} maxLength={100} autoFocus={isNew}
+              onChange={(e) => change("name", e.target.value)} />
+            <FormInput label={i18n.t("sales.phone")} name="phone" type="tel" value={row.phone}
+              maxLength={30} onChange={(e) => change("phone", e.target.value)} />
           </div>
+          <details className={styles.moreDetails} open={Boolean(row.dueDate || row.notes)}>
+            <summary>{i18n.t("rowForm.more")}</summary>
+            <FormInput label={i18n.t("sales.dueDate")} name="due" type="date" value={row.dueDate ?? ""}
+              onChange={(e) => change("dueDate", e.target.value)} />
+            <p className={formStyles.hint}>{i18n.t("sales.dueDateHint")}</p>
+            <FormInput label={i18n.t("sales.notes")} name="notes" value={row.notes} maxLength={500}
+              onChange={(e) => change("notes", e.target.value)} />
+          </details>
 
           {error && <p className={formStyles.errorMessage} role="alert">{error}</p>}
-          <div className={formStyles.buttonContainer}>
-            <Button variant="cancel" type="button" text={i18n.t("buttons.cancel")} onClick={onClose} />
-            <Button type="submit" disabled={mutation.isPending}
-              text={mutation.isPending ? i18n.t("buttons.loading") : i18n.t("buttons.save")} />
-          </div>
+          <RowFormButtons isNew={isNew} busy={mutation.isPending} onCancel={onClose} onDelete={remove} />
         </form>
       </div>
     </Modal>

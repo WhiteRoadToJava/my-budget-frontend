@@ -14,8 +14,8 @@ const weekdayName = (index) =>
 const monthTitle = (key) =>
   new Date(`${key}-15T12:00:00`).toLocaleDateString(i18n.language, { month: "long", year: "numeric" });
 
-// The worker's own days in one project, a month at a time; read only (the owner records them).
-const WorkCalendar = ({ projectId, workerId }) => {
+// onObjectDay(date): the worker taps a past day to object to it (the message box opens).
+const WorkCalendar = ({ projectId, workerId, onObjectDay }) => {
   const weekStartsOn = useWeekStart();
   const today = todayString();
   const [month, setMonth] = useState(today.slice(0, 7));
@@ -50,10 +50,19 @@ const WorkCalendar = ({ projectId, workerId }) => {
                   : i18n.t("work.noRecord");
                 return (
                   <td key={d}>
-                    <span title={label} aria-label={`${date}: ${label}`}
-                      className={`${styles.day} ${styles.dayStatic} ${row ? styles[`day${row.status}`] : ""} ${row && !row.paid ? styles.dayUnpaid : ""}`}>
-                      {Number(date.slice(8))}
-                    </span>
+                    {onObjectDay && date <= today ? (
+                      <button type="button" title={label}
+                        aria-label={`${date}: ${label}. ${i18n.t("workMessages.objectDay")}`}
+                        className={`${styles.day} ${row ? styles[`day${row.status}`] : ""} ${row && !row.paid ? styles.dayUnpaid : ""}`}
+                        onClick={() => onObjectDay(date)}>
+                        {Number(date.slice(8))}
+                      </button>
+                    ) : (
+                      <span title={label} aria-label={`${date}: ${label}`}
+                        className={`${styles.day} ${styles.dayStatic} ${row ? styles[`day${row.status}`] : ""} ${row && !row.paid ? styles.dayUnpaid : ""}`}>
+                        {Number(date.slice(8))}
+                      </span>
+                    )}
                   </td>
                 );
               })}
@@ -65,6 +74,7 @@ const WorkCalendar = ({ projectId, workerId }) => {
         {i18n.t("work.monthCounts", { present: counts.PRESENT ?? 0, absent: counts.ABSENT ?? 0, leave: counts.LEAVE ?? 0 })}
       </p>
       <p className={formStyles.hint}>{i18n.t("workers.legend")}</p>
+      {onObjectDay && <p className={formStyles.hint}>{i18n.t("workMessages.objectDayHint")}</p>}
     </div>
   );
 };
