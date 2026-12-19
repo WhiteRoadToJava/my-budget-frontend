@@ -10,6 +10,7 @@ export const useOneRow = (allRows, editId, makeEmpty) => {
   return {
     rows,
     row: rows[index],
+    index,
     isNew: !editId,
     change: (field, value) => setRows((prev) => changeRow(prev, index, field, value)),
     // the list without this row, to delete it

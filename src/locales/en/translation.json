@@ -2178,6 +2178,7 @@
     "more": "More details",
     "deleteConfirm": "Delete “{{name}}”?",
     "addClient": "+ Client",
-    "addItem": "+ Item"
+    "addItem": "+ Item",
+    "duplicate": "The name “{{name}}” is already used in this project. Write a different name (for example, add the family name)."
   }
 }

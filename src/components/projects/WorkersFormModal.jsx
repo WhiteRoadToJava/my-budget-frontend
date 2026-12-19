@@ -9,6 +9,7 @@ import { updateWorkers } from "../../api/projectService";
 import { useCurrencies } from "../../hooks/useCurrencies";
 import { useBaseCurrency } from "../../hooks/usePreferences";
 import { useOneRow } from "../../hooks/useOneRow";
+import { duplicateFromServer, sameNameAs } from "../../utils/lists/names";
 import { PAY_TYPES, emptyJob, emptyWorker, toWorkerRequests, validateWorkers, workerRowsOf } from "../../utils/projects/workers";
 import formStyles from "../../styles/components/debts/debtForm.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
@@ -21,13 +22,15 @@ const WorkersFormModal = ({ project, editId = null, onClose }) => {
   const queryClient = useQueryClient();
   const { codes } = useCurrencies();
   const baseCurrency = useBaseCurrency() || "";
-  const { rows, row, isNew, change: setField, without } = useOneRow(workerRowsOf(project), editId,
+  const { rows, row, index, isNew, change: setField, without } = useOneRow(workerRowsOf(project), editId,
     () => emptyWorker(baseCurrency));
   const [error, setError] = useState("");
+  const [nameError, setNameError] = useState("");
 
   const change = (field, value) => {
     setField(field, value);
     setError("");
+    if (field === "name") setNameError("");
   };
   const changeJob = (jobIndex, field, value) =>
     change("jobs", row.jobs.map((j, k) => (k === jobIndex ? { ...j, [field]: value } : j)));
@@ -39,13 +42,18 @@ const WorkersFormModal = ({ project, editId = null, onClose }) => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });
       onClose();
     },
-    onError: (err) => setError(i18n.t(err?.response?.status === 409 ? "workers.inUse" : "workers.errorSave")),
+    onError: (err) => {
+      const repeated = duplicateFromServer(err);
+      if (repeated !== null) return setError(i18n.t("rowForm.duplicate", { name: repeated }));
+      setError(i18n.t(err?.response?.status === 409 ? "workers.inUse" : "workers.errorSave"));
+    },
   });
 
   const save = (e) => {
     e.preventDefault();
     const problem = validateWorkers([row]);
     if (problem) return setError(i18n.t(problem));
+    if (sameNameAs(rows, index)) return setNameError(i18n.t("rowForm.duplicate", { name: row.name.trim() }));
     mutation.mutate(rows);
   };
   const remove = () => {
@@ -60,7 +68,7 @@ const WorkersFormModal = ({ project, editId = null, onClose }) => {
         </h2>
         <form onSubmit={save} noValidate>
           <div className={styles.pair}>
-            <FormInput label={i18n.t("workers.name")} name="name" value={row.name} maxLength={100} autoFocus={isNew}
+            <FormInput label={i18n.t("workers.name")} name="name" error={nameError} value={row.name} maxLength={100} autoFocus={isNew}
               onChange={(e) => change("name", e.target.value)} />
             <FormInput label={i18n.t("workers.phone")} name="phone" type="tel" value={row.phone}
               maxLength={30} onChange={(e) => change("phone", e.target.value)} />

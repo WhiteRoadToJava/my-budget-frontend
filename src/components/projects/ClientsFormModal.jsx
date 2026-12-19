@@ -5,6 +5,7 @@ import FormInput from "../inputs/FormInput";
 import RowFormButtons from "./RowFormButtons";
 import { updateClients } from "../../api/projectService";
 import { useOneRow } from "../../hooks/useOneRow";
+import { duplicateFromServer, sameNameAs } from "../../utils/lists/names";
 import { clientRowsOf, emptyClient, toClientRequests, validateClients } from "../../utils/projects/sales";
 import formStyles from "../../styles/components/debts/debtForm.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
@@ -15,12 +16,14 @@ import i18n from "../../configuration/i18n";
 // A client with sales or payments cannot be removed: the server answers 409.
 const ClientsFormModal = ({ project, editId = null, onClose }) => {
   const queryClient = useQueryClient();
-  const { rows, row, isNew, change: setField, without } = useOneRow(clientRowsOf(project), editId, emptyClient);
+  const { rows, row, index, isNew, change: setField, without } = useOneRow(clientRowsOf(project), editId, emptyClient);
   const [error, setError] = useState("");
+  const [nameError, setNameError] = useState("");
 
   const change = (field, value) => {
     setField(field, value);
     setError("");
+    if (field === "name") setNameError("");
   };
 
   const mutation = useMutation({
@@ -30,13 +33,18 @@ const ClientsFormModal = ({ project, editId = null, onClose }) => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });
       onClose();
     },
-    onError: (err) => setError(i18n.t(err?.response?.status === 409 ? "sales.clientInUse" : "sales.errorSave")),
+    onError: (err) => {
+      const repeated = duplicateFromServer(err);
+      if (repeated !== null) return setError(i18n.t("rowForm.duplicate", { name: repeated }));
+      setError(i18n.t(err?.response?.status === 409 ? "sales.clientInUse" : "sales.errorSave"));
+    },
   });
 
   const save = (e) => {
     e.preventDefault();
     const problem = validateClients(rows);
     if (problem) return setError(i18n.t(problem));
+    if (sameNameAs(rows, index)) return setNameError(i18n.t("rowForm.duplicate", { name: row.name.trim() }));
     mutation.mutate(rows);
   };
   const remove = () => {
@@ -51,7 +59,7 @@ const ClientsFormModal = ({ project, editId = null, onClose }) => {
         </h2>
         <form onSubmit={save} noValidate>
           <div className={styles.pair}>
-            <FormInput label={i18n.t("sales.clientName")} name="name" value={row.name} maxLength={100} autoFocus={isNew}
+            <FormInput label={i18n.t("sales.clientName")} name="name" error={nameError} value={row.name} maxLength={100} autoFocus={isNew}
               onChange={(e) => change("name", e.target.value)} />
             <FormInput label={i18n.t("sales.phone")} name="phone" type="tel" value={row.phone}
               maxLength={30} onChange={(e) => change("phone", e.target.value)} />

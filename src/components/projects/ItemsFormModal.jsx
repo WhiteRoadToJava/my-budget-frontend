@@ -9,6 +9,7 @@ import { updateItems } from "../../api/projectService";
 import { useCurrencies } from "../../hooks/useCurrencies";
 import { useBaseCurrency } from "../../hooks/usePreferences";
 import { useOneRow } from "../../hooks/useOneRow";
+import { duplicateFromServer, sameNameAs } from "../../utils/lists/names";
 import { UNITS, emptyItem, itemRowsOf, toItemRequests, validateItems } from "../../utils/projects/sales";
 import formStyles from "../../styles/components/debts/debtForm.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
@@ -21,13 +22,15 @@ const ItemsFormModal = ({ project, editId = null, onClose }) => {
   const queryClient = useQueryClient();
   const { codes } = useCurrencies();
   const baseCurrency = useBaseCurrency() || "";
-  const { rows, row, isNew, change: setField, without } = useOneRow(itemRowsOf(project), editId,
+  const { rows, row, index, isNew, change: setField, without } = useOneRow(itemRowsOf(project), editId,
     () => emptyItem(baseCurrency));
   const [error, setError] = useState("");
+  const [nameError, setNameError] = useState("");
 
   const change = (field, value) => {
     setField(field, value);
     setError("");
+    if (field === "name") setNameError("");
   };
 
   const mutation = useMutation({
@@ -37,13 +40,18 @@ const ItemsFormModal = ({ project, editId = null, onClose }) => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });
       onClose();
     },
-    onError: (err) => setError(i18n.t(err?.response?.status === 409 ? "sales.itemInUse" : "sales.errorSave")),
+    onError: (err) => {
+      const repeated = duplicateFromServer(err);
+      if (repeated !== null) return setError(i18n.t("rowForm.duplicate", { name: repeated }));
+      setError(i18n.t(err?.response?.status === 409 ? "sales.itemInUse" : "sales.errorSave"));
+    },
   });
 
   const save = (e) => {
     e.preventDefault();
     const problem = validateItems(rows);
     if (problem) return setError(i18n.t(problem));
+    if (sameNameAs(rows, index)) return setNameError(i18n.t("rowForm.duplicate", { name: row.name.trim() }));
     mutation.mutate(rows);
   };
   const remove = () => {
@@ -58,7 +66,7 @@ const ItemsFormModal = ({ project, editId = null, onClose }) => {
         </h2>
         {isNew && <p className={formStyles.hint}>{i18n.t("sales.itemsHint")}</p>}
         <form onSubmit={save} noValidate>
-          <FormInput label={i18n.t("sales.itemName")} name="name" value={row.name} maxLength={100} autoFocus={isNew}
+          <FormInput label={i18n.t("sales.itemName")} name="name" error={nameError} value={row.name} maxLength={100} autoFocus={isNew}
             onChange={(e) => change("name", e.target.value)} />
           <div className={styles.pair}>
             <FormInput label={i18n.t("sales.price")} name="price" type="number" min="0" step="0.01"

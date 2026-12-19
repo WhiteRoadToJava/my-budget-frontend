@@ -2169,6 +2169,7 @@
     "more": "Fler uppgifter",
     "deleteConfirm": "Ta bort ”{{name}}”?",
     "addClient": "+ Kund",
-    "addItem": "+ Vara"
+    "addItem": "+ Vara",
+    "duplicate": "Namnet ”{{name}}” finns redan i projektet. Skriv ett annat namn (till exempel med efternamn)."
   }
 }
