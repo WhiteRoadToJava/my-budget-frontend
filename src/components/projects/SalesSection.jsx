@@ -20,7 +20,7 @@ const day = (date) =>
 // Sales of a project: the numbers (sales, paid, owed, profit counting what is owed), the
 // clients and what each owes, what the project sells, and the sale lines.
 // adding: the "+ Sale" form is open (the button is on the project page); onAddingDone closes it.
-const SalesSection = ({ project, accounts, transactions, closed, adding, onAddingDone }) => {
+const SalesSection = ({ project, accounts, transactions, closed, adding, onAddingDone, onMovements }) => {
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(null); // "clients" | "items"
   const [sale, setSale] = useState(null);
@@ -139,6 +139,12 @@ const SalesSection = ({ project, accounts, transactions, closed, adding, onAddin
                     {i === 0 && (
                       <th scope="row" rowSpan={amounts.length}>
                         <button type="button" className={styles.linkButton} onClick={() => setClient(c)}>{c.name}</button>
+                        {onMovements && (
+                          <button type="button" className={`${styles.linkButton} ${styles.smallBlock}`}
+                            onClick={() => onMovements("client", c.id)}>
+                            {i18n.t("projectRows.movements")}
+                          </button>
+                        )}
                       </th>
                     )}
                     {a ? (

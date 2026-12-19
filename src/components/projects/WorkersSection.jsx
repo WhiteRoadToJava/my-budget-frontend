@@ -20,7 +20,7 @@ import WorkerMessagesModal from "./WorkerMessagesModal";
 // The workers of a project: what each earned (due), got (paid) and the balance, with his days,
 // a payment (an expense of the project paid to him) and a statement for WhatsApp.
 // Wages owed are shown here and next to the profit; they are not taken from the profit.
-const WorkersSection = ({ project, accounts, closed, transactions = [] }) => {
+const WorkersSection = ({ project, accounts, closed, transactions = [], onMovements }) => {
   const [editing, setEditing] = useState(false);
   const [daysOf, setDaysOf] = useState(null);
   const [paying, setPaying] = useState(null);
@@ -155,6 +155,11 @@ const WorkersSection = ({ project, accounts, closed, transactions = [] }) => {
                       <button type="button" className={styles.linkButton} disabled={closed} onClick={() => setPaying(w)}>
                         {t("workers.pay")}
                       </button>
+                      {onMovements && (
+                        <button type="button" className={styles.linkButton} onClick={() => onMovements("worker", w.id)}>
+                          {t("projectRows.movements")}
+                        </button>
+                      )}
                       <button type="button" className={styles.linkButton} onClick={() => share(w)}>
                         {t("workers.statement")}
                       </button>
