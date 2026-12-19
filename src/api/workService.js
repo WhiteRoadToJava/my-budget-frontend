@@ -17,3 +17,11 @@ export const getWorkerInvite = async (token) =>
 
 export const acceptWorkerInvite = async (token) =>
   (await api.post(`/user/work/invites/${encodeURIComponent(token)}/accept`)).data;
+
+// his thread with the project (the owner's messages become read)
+export const getMyMessages = async (projectId, workerId) =>
+  (await api.get(`/user/work/${projectId}/${workerId}/messages`)).data;
+
+// { text, kind: MESSAGE | OBJECTION, aboutType: DAY | PAYMENT, aboutDate, aboutPaymentId }
+export const sendMyMessage = async (projectId, workerId, message) =>
+  (await api.post(`/user/work/${projectId}/${workerId}/messages`, message)).data;

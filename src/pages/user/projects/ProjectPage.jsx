@@ -136,8 +136,7 @@ const ProjectPage = () => {
         closed={closed} adding={adding === "sale"} onAddingDone={() => setAdding(null)} />
 
       <PartnersSection project={project} accounts={accountsData?.accounts ?? []} transactions={transactions} />
-      <WorkersSection project={project} accounts={accountsData?.accounts ?? []} closed={closed} />
-
+      <WorkersSection project={project} accounts={accountsData?.accounts ?? []} closed={closed} transactions={transactions} />
       {(budget || project.notes || project.startDate || project.endDate) && (
         <section className={overview.card} aria-labelledby="project-about">
           <h3 id="project-about" className={overview.cardTitle}>{i18n.t("projects.about")}</h3>
