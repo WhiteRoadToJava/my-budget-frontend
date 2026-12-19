@@ -59,3 +59,16 @@ export const installBannerFor = ({ canPrompt, ios, standalone, dismissed }) => {
   if (ios) return "ios";
   return null;
 };
+
+// Facebook's, Instagram's and Messenger's own browsers cannot install a web app
+export const isInAppBrowser = (userAgent = "") => /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(userAgent);
+
+// what the "Download the app" box shows (guide and landing pages):
+// "installed", "inapp" (open in Chrome/Safari), "prompt" (a button), "ios" (Share steps), or "manual" (browser menu)
+export const installState = ({ canPrompt, ios, standalone, inApp }) => {
+  if (standalone) return "installed";
+  if (inApp) return "inapp";
+  if (canPrompt) return "prompt";
+  if (ios) return "ios";
+  return "manual";
+};

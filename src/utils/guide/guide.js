@@ -1,6 +1,7 @@
 // The in-app guide ("How it works"): one section per part of the app.
 // The texts are in the translations under guide.sections.<id> (title, intro, steps[], tip?).
-// link: the page the section is about; help: the longer public page (public/help, Arabic).
+// link: the page the section is about; help: the longer public page (public/help, Arabic);
+// install: the section shows the "Download the app" box (it has no page of its own).
 export const GUIDE_SECTIONS = [
   { id: "start", link: "/user/accounts" },
   { id: "accounts", link: "/user/accounts" },
@@ -13,7 +14,7 @@ export const GUIDE_SECTIONS = [
   { id: "reports", link: "/user/accounts/search", help: "/help/pdf-statements/" },
   { id: "exchangeRates", link: "/user/exchange-rates", help: "/help/multi-currency/" },
   { id: "projects", link: "/user/projects", help: "/help/project-profit-partners/" },
-  { id: "offline", link: "/user/notifications" },
+  { id: "offline", install: true },
   { id: "notifications", link: "/user/notifications" },
   { id: "settings", link: "/user/settings" },
   { id: "import", link: "/user/import" },

@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import InstallApp from "../pwa/InstallApp";
 import admin from "../../styles/components/admin/admin.module.scss";
 import styles from "../../styles/pages/guide/guide.module.scss";
 import i18n from "../../configuration/i18n";
@@ -7,7 +8,7 @@ import i18n from "../../configuration/i18n";
 // The words of one guide section: intro, numbered steps, tip, and its links.
 // Used by the guide page and by the "?" in the top bar.
 const GuideSection = ({ section, onNavigate, extraLinks = null }) => {
-  const { id, link, help } = section;
+  const { id, link, help, install } = section;
   const steps = i18n.t(`guide.sections.${id}.steps`, { returnObjects: true });
   const tip = i18n.t(`guide.sections.${id}.tip`, { defaultValue: "" });
   return (
@@ -19,6 +20,7 @@ const GuideSection = ({ section, onNavigate, extraLinks = null }) => {
         </ol>
       )}
       {tip && <p className={styles.tip}>{tip}</p>}
+      {install && <InstallApp />}
       <div className={styles.links}>
         {link && <Link className={admin.quick} to={link} onClick={onNavigate}>{i18n.t("guide.openPage")}</Link>}
         {/* the longer public page (public/help), outside the app */}

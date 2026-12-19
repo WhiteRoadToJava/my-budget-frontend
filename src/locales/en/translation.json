@@ -524,7 +524,7 @@
       "account": "Create an account",
       "baseCurrency": "Choose the currency",
       "firstTransaction": "Record now",
-      "install": "How do I install it?",
+      "install": "Get it now",
       "guide": "Open the guide"
     }
   },
@@ -1999,6 +1999,19 @@
     "install": "Install MyBudget on this device: it opens like an app, even without internet.",
     "installIos": "Install MyBudget on your iPhone: tap Share, then «Add to Home Screen».",
     "installButton": "Install",
+    "app": {
+      "title": "Get the app on this device",
+      "download": "Download the app",
+      "promptHint": "Then choose “Install”, and the MyBudget icon appears on your screen.",
+      "ios1": "In Safari, tap the Share button ⬆️ at the bottom.",
+      "ios2": "Choose “Add to Home Screen”.",
+      "ios3": "Tap “Add”, and the MyBudget icon appears on your screen.",
+      "inApp": "You are in Facebook’s or Instagram’s browser, which cannot install apps. Open MyBudget in Chrome or Safari: tap ⋯ and “Open in browser”, or copy the link.",
+      "copy": "Copy the link",
+      "copied": "Link copied ✓",
+      "manual": "Tap ⋮ or ⋯ in your browser and choose “Install app” or “Add to Home Screen”.",
+      "installed": "MyBudget is installed on this device ✓"
+    },
     "offlineSaved": "You are offline: this is the data saved on this device (last updated {{when}}). Saving needs the internet.",
     "today": "today {{time}}",
     "yesterday": "yesterday {{time}}",

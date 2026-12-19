@@ -52,3 +52,21 @@ describe("the install banner", () => {
     expect(installBannerFor({ canPrompt: false, ios: false, standalone: false, dismissed: false })).toBeNull();
   });
 });
+
+describe("download the app", () => {
+  it("knows Facebook's and Instagram's own browsers", async () => {
+    const { isInAppBrowser } = await import("../pwa/install");
+    expect(isInAppBrowser("Mozilla/5.0 (Linux; Android 14) [FB_IAB/FB4A;FBAV/440.0.0]")).toBe(true);
+    expect(isInAppBrowser("Mozilla/5.0 (iPhone) Instagram 300.0")).toBe(true);
+    expect(isInAppBrowser("Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile Safari/537.36")).toBe(false);
+  });
+
+  it("picks what the box shows", async () => {
+    const { installState } = await import("../pwa/install");
+    expect(installState({ standalone: true, inApp: true, canPrompt: true, ios: true })).toBe("installed");
+    expect(installState({ inApp: true, canPrompt: true })).toBe("inapp");
+    expect(installState({ canPrompt: true, ios: true })).toBe("prompt");
+    expect(installState({ ios: true })).toBe("ios");
+    expect(installState({})).toBe("manual");
+  });
+});
