@@ -55,7 +55,7 @@ export const notificationTone = (type) => {
   if (type === "SCHEDULE_TOMORROW" || type === "SUBSCRIPTION_ENDING" || type === "PASSWORD_CHANGED"
     || type === "CLIENT_PAYMENT_DUE" || type === "WORKER_MESSAGE" || type === "PROJECT_REPLY") return "info";
   if (type === "OBJECTION_RESOLVED") return "good";
-   return "info";
+  return "alert";
 };
 
 // today: "14:05"; yesterday: "Yesterday"; before: "3 Dec"

@@ -70,7 +70,7 @@ const WorkCard = ({ item }) => {
       {worker.payType !== "FIXED" && (
         <details className={styles.workDetails}>
           <summary>{i18n.t("work.myDays")}</summary>
-          <WorkCalendar projectId={item.projectId} workerId={worker.id} />
+          <WorkCalendar projectId={item.projectId} workerId={worker.id} onObjectDay={objectDay} />
         </details>
       )}
 
@@ -124,8 +124,13 @@ const WorkCard = ({ item }) => {
         ) : (
           <ul className={styles.workList}>
             {item.payments.map((p, i) => (
-              <li key={`${p.date}-${i}`} className={styles.workRow}>
-                <span dir="ltr">{p.date}</span>
+              <li key={p.id ?? `${p.date}-${i}`} className={styles.workRow}>
+                <span>
+                  <span dir="ltr">{p.date}</span>
+                  <button type="button" className={`${styles.linkButton} ${styles.smallBlock}`} onClick={() => objectPayment(p)}>
+                    {i18n.t("workMessages.objectPayment")}
+                  </button>
+                </span>
                 <span>
                   {formatAmount(p.amount, p.currency)}
                   {p.currency !== p.settledCurrency && (
