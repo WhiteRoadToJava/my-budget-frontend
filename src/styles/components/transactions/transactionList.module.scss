@@ -54,3 +54,10 @@
 .empty {
   color: variable.$color-text-muted;
 }
+
+
+.showMore {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+}

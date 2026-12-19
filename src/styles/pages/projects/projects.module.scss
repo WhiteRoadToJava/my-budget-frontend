@@ -613,3 +613,13 @@
   line-height: 1.3rem;
   text-align: center;
 }
+
+
+
+// the filter above the project's transactions: kind chips and search, then one chip per person
+.rowsFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}

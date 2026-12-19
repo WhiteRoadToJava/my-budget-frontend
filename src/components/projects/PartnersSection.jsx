@@ -11,7 +11,7 @@ import i18n from "../../configuration/i18n";
 
 // The partners of a project: each one's share, capital, part of the profit, what he got and
 // what is still due to him, per currency. Pressing a partner opens his statement.
-const PartnersSection = ({ project, accounts, transactions }) => {
+const PartnersSection = ({ project, accounts, transactions, onMovements }) => {
   const [editing, setEditing] = useState(false);
   const [open, setOpen] = useState(null);
   const partners = project.partners ?? [];
@@ -50,6 +50,12 @@ const PartnersSection = ({ project, accounts, transactions }) => {
                             {p.name}
                           </button>
                           <span className={overview.muted}> {p.share}%</span>
+                          {onMovements && (
+                            <button type="button" className={`${styles.linkButton} ${styles.smallBlock}`}
+                              onClick={() => onMovements("partner", p.id)}>
+                              {i18n.t("projectRows.movements")}
+                            </button>
+                          )}
                         </th>
                       )}
                       {a ? (

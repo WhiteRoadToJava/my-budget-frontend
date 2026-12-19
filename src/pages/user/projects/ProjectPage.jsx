@@ -20,6 +20,11 @@ import styles from "../../../styles/pages/projects/projects.module.scss";
 import i18n from "../../../configuration/i18n";
 import WorkersSection from "../../../components/projects/WorkersSection";
 import OwedWages from "../../../components/projects/OwedWages";
+import ProjectRowsFilter from "../../../components/projects/ProjectRowsFilter";
+import { PROJECT_ROWS_ID, useProjectRowsFilter } from "../../../hooks/useProjectRowsFilter";
+import { PAGE_SIZE, filterProjectRows, normalizeRowsFilter } from "../../../utils/projects/projectRows";
+import { categoryName } from "../../../utils/transactionTypes";
+import { useCategories } from "../../../hooks/useCategories";
 
 // One project: its money per currency, the budget, and the transactions linked to it.
 // The transactions come from the shared "transactions" query, so they are always up to date.
@@ -38,6 +43,11 @@ const ProjectPage = () => {
   const { data: accountsData } = useQuery({ queryKey: ["accounts"], queryFn: getAccounts });
   const transactions = useMemo(() => transactionsQuery.data ?? [], [transactionsQuery.data]);
   const rows = useMemo(() => projectRows(transactions, id), [transactions, id]);
+  const { find } = useCategories();
+  const rowsFilter = useProjectRowsFilter();
+  const [query, setQuery] = useState("");
+  // how many rows are shown; back to the first page when the filter changes
+  const [paging, setPaging] = useState({ key: "", limit: PAGE_SIZE });
   // a transaction added, changed or cancelled (here or elsewhere) changes the project's numbers
   // (the first load is skipped: the project was just fetched with them)
   const transactionsUpdatedAt = transactionsQuery.dataUpdatedAt;
@@ -72,6 +82,16 @@ const ProjectPage = () => {
   });
 
   const project = projectQuery.data;
+  const filter = normalizeRowsFilter(project, rowsFilter);
+  const filterKey = `${filter.kind}|${filter.person}|${query.trim()}`;
+  const limit = paging.key === filterKey ? paging.limit : PAGE_SIZE;
+  const visibleRows = useMemo(
+    () => filterProjectRows(rows, {
+      kind: filter.kind, person: filter.person, query,
+      categoryName: (t) => categoryName(find(t.category, t.type)),
+    }),
+    [rows, filter.kind, filter.person, query, find],
+  );
   const report = usePdf(() => downloadProjectReportPdf(id, i18n.language, withReceipts),
     pdfFileName(project?.name, i18n.t("projects.reportFile")));
   if (projectQuery.isLoading) return <div className={overview.page}>{i18n.t("messages.loading")}</div>;
@@ -132,11 +152,11 @@ const ProjectPage = () => {
         <p className={overview.muted}>{i18n.t("projects.moneyRules")}</p>
       </section>
 
-      <SalesSection project={project} accounts={accountsData?.accounts ?? []} transactions={transactions}
+      <SalesSection onMovements={rowsFilter.showMovements} project={project} accounts={accountsData?.accounts ?? []} transactions={transactions}
         closed={closed} adding={adding === "sale"} onAddingDone={() => setAdding(null)} />
 
-      <PartnersSection project={project} accounts={accountsData?.accounts ?? []} transactions={transactions} />
-      <WorkersSection project={project} accounts={accountsData?.accounts ?? []} closed={closed} transactions={transactions} />
+      <PartnersSection onMovements={rowsFilter.showMovements} project={project} accounts={accountsData?.accounts ?? []} transactions={transactions} />
+      <WorkersSection onMovements={rowsFilter.showMovements} project={project} accounts={accountsData?.accounts ?? []} closed={closed} transactions={transactions} />
       {(budget || project.notes || project.startDate || project.endDate) && (
         <section className={overview.card} aria-labelledby="project-about">
           <h3 id="project-about" className={overview.cardTitle}>{i18n.t("projects.about")}</h3>
@@ -164,9 +184,9 @@ const ProjectPage = () => {
         </section>
       )}
 
-      <section className={overview.card} aria-labelledby="project-rows">
+      <section className={overview.card} aria-labelledby={PROJECT_ROWS_ID}>
         <div className={overview.cardHeader}>
-          <h3 id="project-rows" className={overview.cardTitle}>{i18n.t("projects.transactions")}</h3>
+          <h3 id={PROJECT_ROWS_ID} className={overview.cardTitle}>{i18n.t("projects.transactions")}</h3>
           {!closed && (
             <div className={styles.actions}>
               <Button variant="secondary" text={i18n.t("projects.addExpense")} onClick={() => setAdding("expense")} />
@@ -175,11 +195,18 @@ const ProjectPage = () => {
             </div>
           )}
         </div>
+        {rows.length > 0 && (
+          <ProjectRowsFilter project={project} kind={filter.kind} person={filter.person}
+            onChange={rowsFilter.setFilter} query={query} onQueryChange={setQuery} />
+        )}
         {transactionsQuery.isLoading ? (
           <p className={overview.empty}>{i18n.t("messages.loading")}</p>
         ) : (
-          <TransactionList transactions={rows} onSelect={setSelected} showAccount showReceipt
-            emptyText={i18n.t(closed ? "projects.noTransactions" : "projects.noTransactionsHint")} />
+          <TransactionList transactions={visibleRows} onSelect={setSelected} showAccount showReceipt
+            limit={limit} onShowMore={() => setPaging({ key: filterKey, limit: limit + PAGE_SIZE })}
+            emptyText={rows.length > 0
+              ? i18n.t("projectRows.noMatch")
+              : i18n.t(closed ? "projects.noTransactions" : "projects.noTransactionsHint")} />
         )}
       </section>
 

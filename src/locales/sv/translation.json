@@ -134,27 +134,62 @@
       "unknown": "Ny avisering",
       "clientPaymentDue": "I morgon ska {{name}} ({{project}}) betala: {{money}}. Skicka en påminnelse?",
       "clientPaymentLate": "{{name}} ({{project}}) betalade inte i tid: {{money}} kvar att betala.",
-            "workerMessage": "{{name}} skrev till dig om projektet ”{{project}}”.",
+      "workerMessage": "{{name}} skrev till dig om projektet ”{{project}}”.",
       "workerObjection": "{{name}} invände mot en dag eller en betalning i projektet ”{{project}}”.",
       "projectReply": "Projektet ”{{project}}” svarade på ditt meddelande.",
       "objectionResolved": "Din invändning i projektet ”{{project}}” har lösts."
     }
   },
-    "workMessages": {
-    "title": "Meddelanden", "write": "Skriv ett meddelande", "placeholder": "Skriv ett meddelande…",
-    "objectionPlaceholder": "Skriv vad som är fel och vad det borde vara…", "send": "Skicka", "sendObjection": "Skicka invändningen",
+  "projectRows": {
+    "label": "Visa transaktioner för",
+    "kinds": {
+      "all": "Alla",
+      "partner": "Delägare",
+      "worker": "Arbetare",
+      "client": "Kunder",
+      "expense": "Utgifter",
+      "income": "Inkomster"
+    },
+    "everyone": "Alla",
+    "search": "Sök i det här projektet",
+    "noMatch": "Inga transaktioner matchar filtret.",
+    "showMore": "Visa fler ({{count}} kvar)",
+    "movements": "Rörelser"
+  },
+  "workMessages": {
+    "title": "Meddelanden",
+    "write": "Skriv ett meddelande",
+    "placeholder": "Skriv ett meddelande…",
+    "objectionPlaceholder": "Skriv vad som är fel och vad det borde vara…",
+    "send": "Skicka",
+    "sendObjection": "Skicka invändningen",
     "emptyWorker": "Inga meddelanden än. Skriv till projektägaren, eller tryck på en dag eller en betalning för att invända.",
-    "emptyOwner": "Inga meddelanden än.", "loadError": "Kunde inte ladda meddelandena. Försök igen.",
-    "sendError": "Kunde inte skicka. Försök igen.", "tooMany": "Du har skickat många meddelanden i dag. Försök igen i morgon.",
-    "open": "öppen", "resolved": "löst", "resolve": "Markera som löst",
+    "emptyOwner": "Inga meddelanden än.",
+    "loadError": "Kunde inte ladda meddelandena. Försök igen.",
+    "sendError": "Kunde inte skicka. Försök igen.",
+    "tooMany": "Du har skickat många meddelanden i dag. Försök igen i morgon.",
+    "open": "öppen",
+    "resolved": "löst",
+    "resolve": "Markera som löst",
     "resolveHint": "För att svara på en invändning när du löser den, skriv svaret i rutan först och tryck sedan \"Markera som löst\".",
-    "aboutDay": "Invändning mot dagen {{date}}", "aboutPayment": "Invändning mot betalningen {{date}}", "aboutAPayment": "Invändning mot en betalning",
-    "objectingDay": "Invändning mot dagen {{date}}", "objectingPayment": "Invändning mot betalningen {{date}}",
-    "objectDay": "Invänd mot den här dagen", "objectDayHint": "Är något fel med en dag? Tryck på den för att invända.", "objectPayment": "Invänd",
-    "with": "Meddelanden med {{name}}", "notInApp": "Arbetaren använder inte appen än: han ser dina meddelanden när han ansluter.",
-    "unread_one": "{{count}} nytt meddelande", "unread_other": "{{count}} nya meddelanden",
-    "openObjections_one": "{{count}} öppen invändning", "openObjections_other": "{{count}} öppna invändningar",
-    "validation": { "empty": "Skriv något först.", "long": "Meddelandet är för långt (högst 1000 tecken)." }
+    "aboutDay": "Invändning mot dagen {{date}}",
+    "aboutPayment": "Invändning mot betalningen {{date}}",
+    "aboutAPayment": "Invändning mot en betalning",
+    "objectingDay": "Invändning mot dagen {{date}}",
+    "objectingPayment": "Invändning mot betalningen {{date}}",
+    "objectDay": "Invänd mot den här dagen",
+    "objectDayHint": "Är något fel med en dag? Tryck på den för att invända.",
+    "objectPayment": "Invänd",
+    "with": "Meddelanden med {{name}}",
+    "notInApp": "Arbetaren använder inte appen än: han ser dina meddelanden när han ansluter.",
+    "unread_one": "{{count}} nytt meddelande",
+    "unread_other": "{{count}} nya meddelanden",
+    "openObjections_one": "{{count}} öppen invändning",
+    "openObjections_other": "{{count}} öppna invändningar",
+    "validation": {
+      "empty": "Skriv något först.",
+      "long": "Meddelandet är för långt (högst 1000 tecken)."
+    }
   },
   "seo": {
     "title": "MyBudget – dina konton, skulder och projekt i alla valutor",
@@ -233,7 +268,7 @@
     "work": "Mitt arbete",
     "guide": "Så fungerar det"
   },
-    "work": {
+  "work": {
     "title": "Mitt arbete",
     "hint": "Projekten där du arbetar: dina dagar, din lön, vad du har fått och vad du har kvar att få. Projektägaren registrerar dem.",
     "none": "Du är inte arbetare i något projekt än. Öppna inbjudningslänken som projektägaren skickade.",
@@ -242,7 +277,11 @@
     "owner": "Ägare: {{name}}",
     "earned": "Intjänat",
     "received": "Fått",
-    "state": { "owed": "Kvar att få", "settled": "Reglerat", "advance": "Förskott" },
+    "state": {
+      "owed": "Kvar att få",
+      "settled": "Reglerat",
+      "advance": "Förskott"
+    },
     "myDays": "Mina dagar",
     "months": "Mina månader",
     "payments": "Mina betalningar ({{count}})",
