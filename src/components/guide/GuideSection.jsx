@@ -21,7 +21,7 @@ const GuideSection = ({ section, onNavigate, extraLinks = null }) => {
         </ol>
       )}
       {tip && <p className={styles.tip}>{tip}</p>}
-      {install && <InstallApp />}
+      {install && !isAndroidApp() && <InstallApp />}
       <div className={styles.links}>
         {link && <Link className={admin.quick} to={link} onClick={onNavigate}>{i18n.t("guide.openPage")}</Link>}
         {/* the longer public page (public/help), outside the app */}

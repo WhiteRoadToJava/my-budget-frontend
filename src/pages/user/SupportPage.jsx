@@ -9,6 +9,7 @@ import styles from "../../styles/components/admin/admin.module.scss";
 import sheet from "../../styles/components/forms/formSheet.module.scss";
 import i18n from "../../configuration/i18n";
 import { isAndroidApp } from "../../utils/pwa/androidApp";
+
 // Support: the user picks a topic and writes; WhatsApp opens with the message, the email
 // of the account and the language, and the answer comes in WhatsApp. Nothing is saved here.
 const SupportPage = () => {
