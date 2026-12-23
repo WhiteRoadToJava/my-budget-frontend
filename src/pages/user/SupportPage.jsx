@@ -8,7 +8,7 @@ import {
 import styles from "../../styles/components/admin/admin.module.scss";
 import sheet from "../../styles/components/forms/formSheet.module.scss";
 import i18n from "../../configuration/i18n";
-
+import { isAndroidApp } from "../../utils/pwa/androidApp";
 // Support: the user picks a topic and writes; WhatsApp opens with the message, the email
 // of the account and the language, and the answer comes in WhatsApp. Nothing is saved here.
 const SupportPage = () => {
@@ -37,13 +37,16 @@ const SupportPage = () => {
     <div className={styles.page}>
       <h2 className={styles.title}>{i18n.t("support.title")}</h2>
 
-            <section className={styles.card} aria-labelledby="support-guide">
+      <section className={styles.card} aria-labelledby="support-guide">
         <h3 id="support-guide" className={styles.cardTitle}>{i18n.t("support.guideTitle")}</h3>
         <p className={styles.muted} style={{ margin: 0 }}>{i18n.t("support.guideHint")}</p>
         <div className={styles.actions}>
           <Link className={styles.quick} to="/user/guide">{i18n.t("support.guideInApp")}</Link>
-          {/* the public guide pages (public/help), a plain page outside the app */}
-          <a className={styles.quick} href="/help/" target="_blank" rel="noopener">{i18n.t("support.guideLink")}</a>
+          {/* the public guide pages (public/help), a plain page outside the app; not in the Android
+              app: they link to the landing page, which has the price and the ways to pay */}
+          {!isAndroidApp() && (
+            <a className={styles.quick} href="/help/" target="_blank" rel="noopener">{i18n.t("support.guideLink")}</a>
+          )}
         </div>
       </section>
 

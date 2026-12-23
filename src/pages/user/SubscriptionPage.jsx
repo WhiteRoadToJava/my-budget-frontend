@@ -83,79 +83,85 @@ const SubscriptionPage = () => {
           </div>
         )}
       </section>
-
-      <section className={styles.card} aria-labelledby="sub-paid">
-        <h3 id="sub-paid" className={styles.cardTitle}>{i18n.t("subscription.iPaid")}</h3>
-        {hasPending ? (
-          <p className={styles.muted}>{i18n.t("subscription.alreadyPending")}</p>
-        ) : (
-          <form onSubmit={submit} noValidate style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
-            <div className={sheet.field}>
-              <span className={sheet.label}>{i18n.t("subscription.paidFor")}</span>
-              <div className={styles.actions}>
-                {[1, 3, 6, 12].map((m) => (
-                  <button key={m} type="button" className={styles.quick} aria-pressed={form.months === m}
-                    onClick={() => set({ months: m })}>
-                    {i18n.t("admin.months", { count: m })}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className={styles.formGrid}>
-              <div className={sheet.field}>
-                <label className={sheet.label} htmlFor="pay-method">{i18n.t("admin.method")}</label>
-                <select id="pay-method" className={styles.select} value={form.method}
-                  onChange={(e) => set({ method: e.target.value })}>
-                  <option value="">{i18n.t("admin.chooseMethod")}</option>
-                  {USER_PAYMENT_METHODS.map((m) => <option key={m} value={m}>{i18n.t(`admin.methods.${m}`)}</option>)}
-                </select>
-              </div>
-              <FormInput label={i18n.t("admin.reference")} name="reference" type="text"
-                value={form.reference} onChange={(e) => set({ reference: e.target.value })} />
-              <FormInput label={i18n.t("admin.amount")} name="amount" type="number" min="0" step="any"
-                value={form.amount} onChange={(e) => set({ amount: e.target.value })} />
-              <div className={sheet.field}>
-                <label className={sheet.label} htmlFor="pay-currency">{i18n.t("share.currency")}</label>
-                <select id="pay-currency" className={styles.select} value={paid.currency}
-                  onChange={(e) => set({ currency: e.target.value })}>
-                  {paymentCodes.map((c) => <option key={c} value={c}>{currencyLabel(c, i18n.language)}</option>)}
-                </select>
-              </div>
-            </div>
-            <FormInput label={i18n.t("admin.note")} name="note" type="text"
-              value={form.note} onChange={(e) => set({ note: e.target.value })} />
-            {error && <p className={sheet.error} role="alert">{error}</p>}
-            {sent && <p className={styles.muted} role="status">{i18n.t("subscription.sent")}</p>}
-            <div className={styles.actions}>
-              <Button variant="primary" type="submit" disabled={mutation.isPending}
-                text={mutation.isPending ? i18n.t("buttons.processing") : i18n.t("subscription.send")} />
-            </div>
-          </form>
-        )}
-      </section>
-
-      {requests.length > 0 && (
-        <section className={styles.card} aria-labelledby="sub-requests">
-          <h3 id="sub-requests" className={styles.cardTitle}>{i18n.t("subscription.myRequests")}</h3>
-          <ul className={styles.list}>
-            {requests.map((r) => (
-              <li key={r.id} className={styles.card} style={{ padding: "0.7rem 0.9rem" }}>
-                <div className={styles.cardHeader}>
-                  <span>
-                    {format(new Date(r.createdAt), "d MMM yyyy", { locale })} · {i18n.t("admin.months", { count: r.months })}
-                    {r.amount != null && ` · ${formatAmount(r.amount, r.currency)}`}
-                  </span>
-                  <span className={styles.badge} data-status={r.status === "APPROVED" ? "ACTIVE" : r.status === "REJECTED" ? "EXPIRED" : "TRIAL"}>
-                    {i18n.t(`subscription.requestStatus.${r.status}`)}
-                  </span>
-                </div>
-                <span className={styles.muted}>{i18n.t(`admin.methods.${r.method}`)} · {r.reference}</span>
-                {r.adminNote && <span className={styles.muted}>{r.adminNote}</span>}
-              </li>
-            ))}
-          </ul>
+      {/* Google Play: the Android app shows the state only, with no way to pay and no link to one */}
+      {isAndroidApp() ? (
+        <section className={styles.card}>
+          <p className={styles.muted} style={{ margin: 0 }}>{i18n.t("subscription.androidRenew")}</p>
         </section>
-      )}
+      ) : (<>
+        <section className={styles.card} aria-labelledby="sub-paid">
+          <h3 id="sub-paid" className={styles.cardTitle}>{i18n.t("subscription.iPaid")}</h3>
+          {hasPending ? (
+            <p className={styles.muted}>{i18n.t("subscription.alreadyPending")}</p>
+          ) : (
+            <form onSubmit={submit} noValidate style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
+              <div className={sheet.field}>
+                <span className={sheet.label}>{i18n.t("subscription.paidFor")}</span>
+                <div className={styles.actions}>
+                  {[1, 3, 6, 12].map((m) => (
+                    <button key={m} type="button" className={styles.quick} aria-pressed={form.months === m}
+                      onClick={() => set({ months: m })}>
+                      {i18n.t("admin.months", { count: m })}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.formGrid}>
+                <div className={sheet.field}>
+                  <label className={sheet.label} htmlFor="pay-method">{i18n.t("admin.method")}</label>
+                  <select id="pay-method" className={styles.select} value={form.method}
+                    onChange={(e) => set({ method: e.target.value })}>
+                    <option value="">{i18n.t("admin.chooseMethod")}</option>
+                    {USER_PAYMENT_METHODS.map((m) => <option key={m} value={m}>{i18n.t(`admin.methods.${m}`)}</option>)}
+                  </select>
+                </div>
+                <FormInput label={i18n.t("admin.reference")} name="reference" type="text"
+                  value={form.reference} onChange={(e) => set({ reference: e.target.value })} />
+                <FormInput label={i18n.t("admin.amount")} name="amount" type="number" min="0" step="any"
+                  value={form.amount} onChange={(e) => set({ amount: e.target.value })} />
+                <div className={sheet.field}>
+                  <label className={sheet.label} htmlFor="pay-currency">{i18n.t("share.currency")}</label>
+                  <select id="pay-currency" className={styles.select} value={paid.currency}
+                    onChange={(e) => set({ currency: e.target.value })}>
+                    {paymentCodes.map((c) => <option key={c} value={c}>{currencyLabel(c, i18n.language)}</option>)}
+                  </select>
+                </div>
+              </div>
+              <FormInput label={i18n.t("admin.note")} name="note" type="text"
+                value={form.note} onChange={(e) => set({ note: e.target.value })} />
+              {error && <p className={sheet.error} role="alert">{error}</p>}
+              {sent && <p className={styles.muted} role="status">{i18n.t("subscription.sent")}</p>}
+              <div className={styles.actions}>
+                <Button variant="primary" type="submit" disabled={mutation.isPending}
+                  text={mutation.isPending ? i18n.t("buttons.processing") : i18n.t("subscription.send")} />
+              </div>
+            </form>
+          )}
+        </section>
+
+        {requests.length > 0 && (
+          <section className={styles.card} aria-labelledby="sub-requests">
+            <h3 id="sub-requests" className={styles.cardTitle}>{i18n.t("subscription.myRequests")}</h3>
+            <ul className={styles.list}>
+              {requests.map((r) => (
+                <li key={r.id} className={styles.card} style={{ padding: "0.7rem 0.9rem" }}>
+                  <div className={styles.cardHeader}>
+                    <span>
+                      {format(new Date(r.createdAt), "d MMM yyyy", { locale })} · {i18n.t("admin.months", { count: r.months })}
+                      {r.amount != null && ` · ${formatAmount(r.amount, r.currency)}`}
+                    </span>
+                    <span className={styles.badge} data-status={r.status === "APPROVED" ? "ACTIVE" : r.status === "REJECTED" ? "EXPIRED" : "TRIAL"}>
+                      {i18n.t(`subscription.requestStatus.${r.status}`)}
+                    </span>
+                  </div>
+                  <span className={styles.muted}>{i18n.t(`admin.methods.${r.method}`)} · {r.reference}</span>
+                  {r.adminNote && <span className={styles.muted}>{r.adminNote}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+         </>)}
+     
     </div>
   );
 };

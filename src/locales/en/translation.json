@@ -147,7 +147,7 @@
     "noMatch": "No transactions match this filter.",
     "showMore": "Show more ({{count}} left)",
     "movements": "Movements",
-    "pick": {"partner": "Partner", "worker": "Worker", "client": "Client"},
+    "pick": { "partner": "Partner", "worker": "Worker", "client": "Client" },
     "searchName": "Search by name"
   },
   "workMessages": {
@@ -1226,6 +1226,7 @@
     "state": "Status",
     "noEndDate": "No end date",
     "lastDay": "Last day with full access",
+    "androidRenew": "You can renew your subscription on our website, mybudget.win.",
     "howToPay": "How to pay",
     "howToPayText": "Pay with Sham Cash, Syriatel Cash, MTN Cash, a bank transfer or in cash.\nThen send the transaction number below, or write to us on WhatsApp.",
     "iPaid": "I have paid",

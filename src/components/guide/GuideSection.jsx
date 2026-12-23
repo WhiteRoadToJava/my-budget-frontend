@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import admin from "../../styles/components/admin/admin.module.scss";
 import styles from "../../styles/pages/guide/guide.module.scss";
 import i18n from "../../configuration/i18n";
+import { isAndroidApp } from "../../utils/pwa/androidApp";
 
 // The words of one guide section: intro, numbered steps, tip, and its links.
 // Used by the guide page and by the "?" in the top bar.
@@ -22,7 +23,7 @@ const GuideSection = ({ section, onNavigate, extraLinks = null }) => {
       <div className={styles.links}>
         {link && <Link className={admin.quick} to={link} onClick={onNavigate}>{i18n.t("guide.openPage")}</Link>}
         {/* the longer public page (public/help), outside the app */}
-        {help && (
+        {help && !isAndroidApp() && (
           <a className={admin.quick} href={help} target="_blank" rel="noopener">{i18n.t("guide.readMore")}</a>
         )}
         {extraLinks}
