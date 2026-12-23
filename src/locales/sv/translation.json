@@ -532,7 +532,7 @@
       "account": "Skapa ett konto",
       "baseCurrency": "Välj valuta",
       "firstTransaction": "Registrera nu",
-      "install": "Hur installerar jag den?",
+      "install": "Hämta den nu",
       "guide": "Öppna guiden"
     }
   },
@@ -1991,6 +1991,19 @@
     "install": "Installera MyBudget på enheten: den öppnas som en app, även utan internet.",
     "installIos": "Installera MyBudget på din iPhone: tryck Dela och sedan «Lägg till på hemskärmen».",
     "installButton": "Installera",
+    "app": {
+      "title": "Hämta appen till den här enheten",
+      "download": "Ladda ner appen",
+      "promptHint": "Välj sedan ”Installera”, så visas MyBudget-ikonen på skärmen.",
+      "ios1": "I Safari, tryck på Dela-knappen ⬆️ längst ner.",
+      "ios2": "Välj ”Lägg till på hemskärmen”.",
+      "ios3": "Tryck på ”Lägg till”, så visas MyBudget-ikonen på skärmen.",
+      "inApp": "Du är i Facebooks eller Instagrams webbläsare, som inte kan installera appar. Öppna MyBudget i Chrome eller Safari: tryck på ⋯ och ”Öppna i webbläsare”, eller kopiera länken.",
+      "copy": "Kopiera länken",
+      "copied": "Länken kopierad ✓",
+      "manual": "Tryck på ⋮ eller ⋯ i webbläsaren och välj ”Installera app” eller ”Lägg till på hemskärmen”.",
+      "installed": "MyBudget är installerad på den här enheten ✓"
+    },
     "offlineSaved": "Du är offline: det här är data sparade på enheten (senast uppdaterad {{when}}). Att spara kräver internet.",
     "today": "i dag {{time}}",
     "yesterday": "i går {{time}}",
@@ -2161,5 +2174,16 @@
     "showAll": "Visa alla ({{count}})",
     "showLess": "Visa färre",
     "noMatch": "Inget matchar sökningen."
+  },
+  "rowForm": {
+    "newWorker": "Ny arbetare",
+    "newClient": "Ny kund",
+    "newItem": "Ny vara",
+    "edit": "Redigera: {{name}}",
+    "more": "Fler uppgifter",
+    "deleteConfirm": "Ta bort ”{{name}}”?",
+    "addClient": "+ Kund",
+    "addItem": "+ Vara",
+    "duplicate": "Namnet ”{{name}}” finns redan i projektet. Skriv ett annat namn (till exempel med efternamn)."
   }
 }

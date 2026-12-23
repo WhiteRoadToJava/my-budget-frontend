@@ -694,3 +694,29 @@
   margin: 0.5rem 0 0;
   color: variable.$color-text-gray;
 }
+
+// one thing the project sells: name, price / unit, edit
+.itemRow {
+  grid-template-columns: 1fr auto auto;
+}
+
+// the less used fields of a one-row form, folded
+.moreDetails {
+  margin: 0.5rem 0;
+
+  summary {
+    cursor: pointer;
+    color: variable.$accent-text;
+    font-size: variable.$font-sm;
+    padding: 0.35rem 0;
+  }
+}
+
+// save / cancel / delete stay in sight while the form scrolls (the form box is the scroller)
+.rowFormButtons {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding-top: 0.75rem;
+  background: variable.$color-gray-medium;
+}

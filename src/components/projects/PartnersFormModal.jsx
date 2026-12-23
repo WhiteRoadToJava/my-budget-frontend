@@ -10,6 +10,7 @@ import {
 } from "../../utils/projects/partners";
 import formStyles from "../../styles/components/debts/debtForm.module.scss";
 import styles from "../../styles/pages/projects/projects.module.scss";
+import { duplicateFromServer, repeatedName } from "../../utils/lists/names";
 import i18n from "../../configuration/i18n";
 
 // The partners of a project and their shares (adding up to 100), saved as one list.
@@ -41,14 +42,19 @@ const PartnersFormModal = ({ project, accounts = [], onClose }) => {
       queryClient.invalidateQueries({ queryKey: ["projects"] });
       onClose();
     },
-    onError: (err) =>
-      setError(i18n.t(err?.response?.status === 409 ? "partners.inUse" : "partners.errorSave")),
+    onError: (err) => {
+      const repeated = duplicateFromServer(err);
+      if (repeated !== null) return setError(i18n.t("rowForm.duplicate", { name: repeated }));
+      setError(i18n.t(err?.response?.status === 409 ? "partners.inUse" : "partners.errorSave"));
+    },
   });
 
   const save = (e) => {
     e.preventDefault();
     const problem = validatePartners(rows);
     if (problem) return setError(i18n.t(problem));
+    const repeated = repeatedName(rows);
+    if (repeated) return setError(i18n.t("rowForm.duplicate", { name: repeated }));
     mutation.mutate();
   };
 

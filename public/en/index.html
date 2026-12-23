@@ -230,6 +230,14 @@
       header .wrap { justify-content: space-between; }
       .hero { padding-top: 44px; }
     }
+
+    /* download the app */
+    #install { scroll-margin-top: 80px; }
+    #install .card { max-width: 640px; border-color: rgba(214, 255, 65, 0.35); }
+    #install ol { margin: 10px 0 0; padding-inline-start: 22px; color: var(--muted); }
+    #install ol li { padding: 3px 0; }
+    #install .small { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+    #install [hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -249,6 +257,7 @@
         <a href="#examples">Examples</a>
         <a href="#price">Price</a>
         <a href="#questions">Questions</a>
+        <a href="#install">App</a>
       </nav>
       <span class="langs"><a href="/" lang="ar"><span class="long">العربية</span><span class="short">ع</span></a> · <a href="/sv/" lang="sv"><span class="long">Svenska</span><span class="short">SV</span></a> · <a href="/en/" lang="en"><span class="long">English</span><span class="short">EN</span></a></span>
       <a class="btn btn-line" href="/auth/login">Log in</a>
@@ -263,6 +272,7 @@
         <div class="actions">
           <a class="btn btn-main" href="/auth/register">Start free for 30 days</a>
           <a class="btn btn-line" href="/auth/login">I have an account</a>
+          <a class="btn btn-line" href="#install">Get the app</a>
           <span class="note">No card needed · Works on phone and computer</span>
         </div>
         <div class="chips" aria-label="In short">
@@ -379,6 +389,40 @@
       </div>
     </section>
 
+    <section id="install">
+      <div class="wrap">
+        <h2>Get the app on your phone</h2>
+        <p class="lead">Free, no app store, small, and it opens like an app even without internet.</p>
+        <div class="card">
+          <div data-state="prompt" hidden>
+            <button type="button" class="btn btn-main" data-install>Download the app</button>
+            <p class="small">Then choose “Install”, and the MyBudget icon appears on your screen.</p>
+          </div>
+          <div data-state="ios" hidden>
+            <h3>On iPhone, in Safari:</h3>
+            <ol>
+              <li>Tap the Share button <span aria-hidden="true">⬆️</span> at the bottom.</li>
+              <li>Choose “Add to Home Screen”.</li>
+              <li>Tap “Add”, and the MyBudget icon appears on your screen.</li>
+            </ol>
+          </div>
+          <div data-state="inapp" hidden>
+            <h3>Open this page in Chrome or Safari</h3>
+            <p>You are in Facebook’s or Instagram’s browser, which cannot install apps. Tap ⋯ at the top and “Open in browser”, or copy the link and paste it in Chrome or Safari.</p>
+            <p class="small"><button type="button" class="btn btn-line" data-copy data-copied="Link copied ✓">Copy the link</button></p>
+          </div>
+          <div data-state="manual">
+            <h3>From the browser menu</h3>
+            <p>Tap ⋮ or ⋯ in your browser and choose “Install app” or “Add to Home Screen”. On iPhone, open the page in Safari.</p>
+          </div>
+          <div data-state="installed" hidden>
+            <h3>MyBudget is installed on this device ✓</h3>
+            <p class="small"><a class="btn btn-main" href="/auth/login">Open the app</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="price">
       <div class="wrap">
         <h2 style="text-align: center">Price</h2>
@@ -467,5 +511,6 @@
       });
     }
   </script>
+  <script src="/install.js" defer></script>
 </body>
 </html>

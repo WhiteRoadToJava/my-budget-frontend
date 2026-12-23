@@ -62,7 +62,7 @@ const GuidePage = () => {
         {sections.length === 0 && (
           <p className={admin.muted} role="status">{i18n.t("guide.noMatch", { query: query.trim() })}</p>
         )}
-        {sections.map(({ id, link, help }) => {
+        {sections.map(({ id, link, help, install }) => {
           return (
             <details
               key={id}
@@ -73,7 +73,7 @@ const GuidePage = () => {
               onToggle={(e) => !searching && toggle(id, e.currentTarget.open)}
             >
               <summary className={styles.summary}>{i18n.t(`guide.sections.${id}.title`)}</summary>
-              <GuideSection section={{ id, link, help }} />
+              <GuideSection section={{ id, link, help, install }} />
             </details>
           );
         })}

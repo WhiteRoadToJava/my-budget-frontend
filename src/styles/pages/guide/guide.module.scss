@@ -211,3 +211,25 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+// "Download the app" in the guide section about the phone
+.install {
+  margin: 0.75rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid variable.$color-border;
+  border-radius: 0.75rem;
+  background: variable.$surface-2;
+
+  p {
+    margin: 0.35rem 0;
+  }
+}
+
+.installTitle {
+  font-weight: 700;
+}
+
+.installHint {
+  color: variable.$color-text-gray;
+  font-size: variable.$font-sm;
+}
