@@ -487,7 +487,7 @@
           "Security: change your password.",
           "Preferences: language, base currency, first day of the week, default account, and turning projects on.",
           "Data: download all your transactions as a CSV file that opens in Excel, or import transactions from a file.",
-          "Subscription: you start with a trial, then renew on WhatsApp. After it ends you still see your data but cannot add anything until you renew."
+          "Subscription: you start with a trial, then renew from the My subscription page. After it ends you still see your data but cannot add anything until you renew."
         ]
       },
       "import": {

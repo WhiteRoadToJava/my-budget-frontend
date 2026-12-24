@@ -1,0 +1,2 @@
+# the public pages are read by tests and by people who paste into them: keep them as written
+public/**/*.html

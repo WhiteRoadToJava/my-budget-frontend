@@ -4,6 +4,27 @@ import { readFileSync } from "node:fs";
 // the privacy policy and the account deletion page, given to Google Play
 const read = (path) => readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
 
+it("the sitemap is one list: every address is inside <urlset>", () => {
+  const sitemap = read("public/sitemap.xml");
+  const list = sitemap.slice(sitemap.indexOf("<urlset"), sitemap.indexOf("</urlset>"));
+  expect(list.match(/<loc>/g)).toHaveLength(sitemap.match(/<loc>/g).length);
+});
+
+it("every landing page links to the privacy policy and knows a signed-in user", () => {
+  ["public/landing.html", "public/en/index.html", "public/sv/index.html"].forEach((page) => {
+    expect(read(page)).toContain('href="/privacy/');
+    expect(read(page)).toContain('localStorage.getItem("authUser")');
+  });
+});
+
+// the Android app shows the guide: Google allows no other way of paying there
+it("the guide does not send anyone to WhatsApp to renew", () => {
+  ["ar", "en", "sv"].forEach((lang) => {
+    const { steps } = JSON.parse(read(`src/locales/${lang}/translation.json`)).guide.sections.settings;
+    expect(steps.join(" ")).not.toMatch(/whatsapp|واتساب/i);
+  });
+});
+
 describe.each(["privacy", "delete-account"])("/%s/", (name) => {
     const html = read(`public/${name}/index.html`);
 

@@ -495,7 +495,7 @@
           "Säkerhet: byt lösenord.",
           "Preferenser: språk, basvaluta, veckans första dag, standardkonto och att slå på projekt.",
           "Data: ladda ner alla dina transaktioner som en CSV-fil som öppnas i Excel, eller importera transaktioner från en fil.",
-          "Prenumeration: du börjar med en provperiod och förnyar sedan via WhatsApp. När den har gått ut ser du dina uppgifter men kan inte lägga till något förrän du förnyar."
+          "Prenumeration: du börjar med en provperiod och förnyar sedan från sidan Mitt abonnemang. När den har gått ut ser du dina uppgifter men kan inte lägga till något förrän du förnyar."
         ]
       },
       "import": {

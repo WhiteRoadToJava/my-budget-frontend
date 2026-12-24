@@ -20,7 +20,8 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // every app page opens index.html offline; not the API, the public pages or "/"
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//, /^\/help\//, /^\/sv\//, /^\/en\//, /^\/privacy\//, /^\/delete-account\//, /^\/$/, /\.[a-z0-9]+$/i],        cleanupOutdatedCaches: true,
+        navigateFallbackDenylist: [/^\/api\//, /^\/help\//, /^\/sv\//, /^\/en\//, /^\/privacy\//, /^\/delete-account\//, /^\/$/, /\.[a-z0-9]+$/i],
+        cleanupOutdatedCaches: true,
         // notifications on the phone (phase 4): public/push-sw.js
         importScripts: ['/push-sw.js'],
       },
