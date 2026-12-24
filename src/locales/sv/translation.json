@@ -155,7 +155,7 @@
     "noMatch": "Inga transaktioner matchar filtret.",
     "showMore": "Visa fler ({{count}} kvar)",
     "movements": "Rörelser",
-    "pick": {"partner": "Delägare", "worker": "Arbetare", "client": "Kund"},
+    "pick": { "partner": "Delägare", "worker": "Arbetare", "client": "Kund" },
     "searchName": "Sök på namn"
   },
   "workMessages": {
@@ -1217,6 +1217,7 @@
     "state": "Status",
     "noEndDate": "Inget slutdatum",
     "lastDay": "Sista dagen med full åtkomst",
+    "androidRenew": "Du kan förnya ditt abonnemang på vår webbplats, mybudget.win.",
     "howToPay": "Så betalar du",
     "howToPayText": "Betala med Sham Cash, Syriatel Cash, MTN Cash, banköverföring eller kontant.\nSkicka sedan transaktionsnumret nedan, eller skriv till oss på WhatsApp.",
     "iPaid": "Jag har betalat",

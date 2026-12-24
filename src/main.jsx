@@ -14,6 +14,8 @@ import { I18nextProvider } from "react-i18next";
 // (Arabic on a first visit). Do not call init() again here: a second init
 // would reset the language on every page load.
 import i18next from "./configuration/i18n.js";
+// must also read the first address before React starts
+import "./utils/pwa/androidApp.js";
 
 // the data stays in memory (and on the device) long enough to be shown offline
 const queryClient = new QueryClient({

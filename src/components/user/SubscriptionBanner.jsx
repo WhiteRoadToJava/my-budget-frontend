@@ -7,6 +7,7 @@ import { SUPPORT_WHATSAPP, bannerFor, whatsappLink } from "../../utils/subscript
 import { dateFnsLocale, toCalendarDay } from "../../utils/dates";
 import styles from "../../styles/components/admin/subscriptionBanner.module.scss";
 import i18n from "../../configuration/i18n";
+import { isAndroidApp } from "../../utils/pwa/androidApp";
 
 // Top of every user page: shown in the last week, during the grace days and when
 // the app is read only. The link opens WhatsApp with a message ready to send.
@@ -38,14 +39,15 @@ const SubscriptionBanner = () => {
   return (
     <div className={styles.banner} data-tone={banner.tone} role={banner.tone === "error" ? "alert" : "status"}>
       <p className={styles.text}>{i18n.t(banner.key, values)}</p>
-      <span style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+      {/* Google Play: no way to pay inside the Android app */}
+      {!isAndroidApp() && <span style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
         <Link className={styles.action} to="/user/subscription">{i18n.t("subscription.iPaid")}</Link>
         {link && (
           <a className={styles.action} href={link} target="_blank" rel="noopener noreferrer">
             {i18n.t("subscription.renew")}
           </a>
         )}
-      </span>
+      </span>}
     </div>
   );
 };
