@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "win.mybudget.app",
+      "sha256_cert_fingerprints": [
+        "76:32:67:11:74:31:DA:BD:09:ED:6A:17:E1:A1:6D:BB:E5:F5:E3:2F:44:8D:93:CF:0B:DD:81:80:3C:D4:0F:95"
+      ]
+    }
+  }
+]
