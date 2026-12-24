@@ -16,12 +16,11 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         // the big images of the landing pages are not needed offline
-        globIgnores: ['og-image.png', 'help/**', 'sv/**', 'en/**', 'landing.html'],
+        globIgnores: ['og-image.png', 'help/**', 'sv/**', 'en/**', 'landing.html', 'privacy/**', 'delete-account/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // every app page opens index.html offline; not the API, the public pages or "/"
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//, /^\/help\//, /^\/sv\//, /^\/en\//, /^\/$/, /\.[a-z0-9]+$/i],
-        cleanupOutdatedCaches: true,
+        navigateFallbackDenylist: [/^\/api\//, /^\/help\//, /^\/sv\//, /^\/en\//, /^\/privacy\//, /^\/delete-account\//, /^\/$/, /\.[a-z0-9]+$/i],        cleanupOutdatedCaches: true,
         // notifications on the phone (phase 4): public/push-sw.js
         importScripts: ['/push-sw.js'],
       },

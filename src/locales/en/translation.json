@@ -1647,6 +1647,7 @@
       "download": "Download my transactions (CSV)",
       "done": "The file was downloaded.",
       "loadError": "The transactions could not be loaded.",
+      "privacy": "Privacy policy",
       "delete": {
         "title": "Delete account",
         "hint": "Deletes your account and all your data for good. Download your transactions first if you want to keep them.",

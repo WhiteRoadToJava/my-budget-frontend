@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The public pages: the landing page in Arabic (/), Swedish (/sv/) and English (/en/), and the guide (/help/). -->
+
+
+  <url>
+    <loc>https://mybudget.win/privacy/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://mybudget.win/delete-account/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mybudget.win/</loc>

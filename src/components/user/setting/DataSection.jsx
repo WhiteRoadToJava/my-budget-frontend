@@ -57,6 +57,8 @@ const DataSection = () => {
       </div>
 
       <DeleteAccountSection />
+      {/* the public page (public/privacy), outside the app; same tab, so the Android app keeps its mode */}
+      <p className={styles.label}><a href={`/privacy/#${i18n.language}`}>{i18n.t("settings.data.privacy")}</a></p>
     </section>
   );
 };

@@ -106,7 +106,7 @@ export default function LoginComponent() {
       <div className={styles.header}>
         <p>{challenge ? i18n.t("deviceCode.header") : i18n.t("login.header")}</p>
       </div>
-            {accountDeleted && <p role="status" style={{ textAlign: "center" }}>{i18n.t("settings.data.delete.done")}</p>}
+      {accountDeleted && <p role="status" style={{ textAlign: "center" }}>{i18n.t("settings.data.delete.done")}</p>}
       <div className={styles.lForm}>
         {challenge ? (
           <DeviceCodeForm
@@ -135,6 +135,8 @@ export default function LoginComponent() {
               {i18n.t("login.noAccount")}{" "}
               <Link to="/auth/register">{i18n.t("login.registerLink")}</Link>
             </p>
+            {/* the public page (public/privacy), outside the app; same tab, so the Android app keeps its mode */}
+            <p className={styles.registerLink}><a href={`/privacy/#${i18n.language}`}>{i18n.t("settings.data.privacy")}</a></p>
           </form>
         )}
       </div>

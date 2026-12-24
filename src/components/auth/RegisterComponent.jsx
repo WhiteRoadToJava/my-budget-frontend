@@ -208,6 +208,7 @@ export default function RegisterComponent() {
             {i18n.t("register.haveAccount")}{" "}
             <Link to="/auth/login">{i18n.t("register.loginLink")}</Link>
           </p>
+          <p className={styles.loginLink}><a href={`/privacy/#${i18n.language}`}>{i18n.t("settings.data.privacy")}</a></p>
         </form>
       </div>
     </div>

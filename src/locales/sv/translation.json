@@ -1638,6 +1638,7 @@
       "download": "Ladda ner mina transaktioner (CSV)",
       "done": "Filen har laddats ner.",
       "loadError": "Transaktionerna kunde inte laddas.",
+      "privacy": "Integritetspolicy",
       "delete": {
         "title": "Radera konto",
         "hint": "Raderar ditt konto och all din data för alltid. Ladda ner dina transaktioner först om du vill behålla dem.",
