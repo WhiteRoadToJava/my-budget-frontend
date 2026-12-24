@@ -1647,7 +1647,19 @@
       "download": "Download my transactions (CSV)",
       "done": "The file was downloaded.",
       "loadError": "The transactions could not be loaded.",
-      "deleteHint": "To delete your account, contact support.",
+      "delete": {
+        "title": "Delete account",
+        "hint": "Deletes your account and all your data for good. Download your transactions first if you want to keep them.",
+        "open": "Delete my account",
+        "warning": "Your accounts, transactions, debts, projects and images are deleted at once and can not be restored.",
+        "kept": "We only keep the record of your subscription payments, with your email, for our accounting.",
+        "password": "Password",
+        "sure": "I understand that this is permanent and can not be undone.",
+        "confirm": "Delete my account for good",
+        "admin": "An admin account can not be deleted here. Another admin deletes it.",
+        "error": "The account was not deleted. Check your internet connection and try again.",
+        "done": "Your account and your data have been deleted."
+      },
       "cancelled": "Cancelled",
       "reversal": "Reversal",
       "columns": {
