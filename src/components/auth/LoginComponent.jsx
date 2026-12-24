@@ -13,6 +13,7 @@ import { TURNSTILE_SITE_KEY } from "../../utils/auth/turnstile.js";
 import PasswordInput from "../inputs/PasswordInput.jsx";
 import DeviceCodeForm from "./DeviceCodeForm.jsx";
 import { afterLoginPath } from "../../utils/projects/workerInvite.js";
+import { forgetAccountDeleted, wasAccountDeleted } from "../../utils/user/deleteAccount.js";
 
 export default function LoginComponent() {
   const [user, setUser] = useState({ username: "", password: "" });
@@ -27,6 +28,9 @@ export default function LoginComponent() {
   const [captchaRound, setCaptchaRound] = useState(0);
   // a new browser: the server sent a code by email, { challengeId, email }
   const [challenge, setChallenge] = useState(null);
+  // the user just deleted the account: say so once
+  const [accountDeleted] = useState(() => wasAccountDeleted());
+  useEffect(() => forgetAccountDeleted(), []);
   const navigation = useNavigate();
   const { login, currentUser, loading } = useAuth();
 
@@ -102,6 +106,7 @@ export default function LoginComponent() {
       <div className={styles.header}>
         <p>{challenge ? i18n.t("deviceCode.header") : i18n.t("login.header")}</p>
       </div>
+      {accountDeleted && <p role="status" style={{ textAlign: "center" }}>{i18n.t("settings.data.delete.done")}</p>}
       <div className={styles.lForm}>
         {challenge ? (
           <DeviceCodeForm
@@ -130,6 +135,8 @@ export default function LoginComponent() {
               {i18n.t("login.noAccount")}{" "}
               <Link to="/auth/register">{i18n.t("login.registerLink")}</Link>
             </p>
+            {/* the public page (public/privacy), outside the app; same tab, so the Android app keeps its mode */}
+            <p className={styles.registerLink}><a href={`/privacy/#${i18n.language}`}>{i18n.t("settings.data.privacy")}</a></p>
           </form>
         )}
       </div>

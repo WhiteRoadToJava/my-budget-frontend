@@ -19,3 +19,7 @@ export const updateUser = async (userData) => {
     throw error;
   }
 };
+
+
+// deletes the signed-in user and all their data; errors go to the form
+export const deleteMyAccount = (password) => api.post("/user/delete-account", { password });

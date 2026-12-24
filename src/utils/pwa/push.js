@@ -78,3 +78,13 @@ export const disablePushQuietly = async (waitMs = LOGOUT_PUSH_WAIT_MS) => {
     clearTimeout(timer);
   }
 };
+
+
+// the account is deleted, and the server's side with it: only this browser is left
+export const forgetPushHere = async () => {
+  try {
+    await (await currentSubscription())?.unsubscribe();
+  } catch {
+    // the push service forgets it later
+  }
+};

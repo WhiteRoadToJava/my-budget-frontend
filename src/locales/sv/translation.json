@@ -155,7 +155,7 @@
     "noMatch": "Inga transaktioner matchar filtret.",
     "showMore": "Visa fler ({{count}} kvar)",
     "movements": "Rörelser",
-    "pick": {"partner": "Delägare", "worker": "Arbetare", "client": "Kund"},
+    "pick": { "partner": "Delägare", "worker": "Arbetare", "client": "Kund" },
     "searchName": "Sök på namn"
   },
   "workMessages": {
@@ -495,7 +495,7 @@
           "Säkerhet: byt lösenord.",
           "Preferenser: språk, basvaluta, veckans första dag, standardkonto och att slå på projekt.",
           "Data: ladda ner alla dina transaktioner som en CSV-fil som öppnas i Excel, eller importera transaktioner från en fil.",
-          "Prenumeration: du börjar med en provperiod och förnyar sedan via WhatsApp. När den har gått ut ser du dina uppgifter men kan inte lägga till något förrän du förnyar."
+          "Prenumeration: du börjar med en provperiod och förnyar sedan från sidan Mitt abonnemang. När den har gått ut ser du dina uppgifter men kan inte lägga till något förrän du förnyar."
         ]
       },
       "import": {
@@ -1217,6 +1217,7 @@
     "state": "Status",
     "noEndDate": "Inget slutdatum",
     "lastDay": "Sista dagen med full åtkomst",
+    "androidRenew": "Du kan förnya ditt abonnemang på vår webbplats, mybudget.win.",
     "howToPay": "Så betalar du",
     "howToPayText": "Betala med Sham Cash, Syriatel Cash, MTN Cash, banköverföring eller kontant.\nSkicka sedan transaktionsnumret nedan, eller skriv till oss på WhatsApp.",
     "iPaid": "Jag har betalat",
@@ -1637,7 +1638,20 @@
       "download": "Ladda ner mina transaktioner (CSV)",
       "done": "Filen har laddats ner.",
       "loadError": "Transaktionerna kunde inte laddas.",
-      "deleteHint": "Kontakta supporten för att radera ditt konto.",
+      "privacy": "Integritetspolicy",
+      "delete": {
+        "title": "Radera konto",
+        "hint": "Raderar ditt konto och all din data för alltid. Ladda ner dina transaktioner först om du vill behålla dem.",
+        "open": "Radera mitt konto",
+        "warning": "Dina konton, transaktioner, skulder, projekt och bilder raderas direkt och kan inte återställas.",
+        "kept": "Vi sparar bara uppgifterna om dina abonnemangsbetalningar, med din e-post, för vår bokföring.",
+        "password": "Lösenord",
+        "sure": "Jag förstår att det är permanent och inte kan ångras.",
+        "confirm": "Radera mitt konto för alltid",
+        "admin": "Ett administratörskonto kan inte raderas här. En annan administratör raderar det.",
+        "error": "Kontot raderades inte. Kontrollera internetanslutningen och försök igen.",
+        "done": "Ditt konto och din data har raderats."
+      },
       "cancelled": "Makulerad",
       "reversal": "Motpost",
       "columns": {

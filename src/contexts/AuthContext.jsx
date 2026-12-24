@@ -1,11 +1,13 @@
 import { createContext, useState, useEffect } from "react";
 import { useContext } from "react";
-import { getUser } from "../api/userService";
+
 import { useQueryClient } from "@tanstack/react-query";
 import { forgetUser, rememberUser, userWhenOffline } from "../utils/pwa/offlineAuth";
 import { cacheOwner, clearOfflineCache, isOtherUser } from "../utils/pwa/offlineCache";
 import { itemsOf, keepOnlyUser, loadOutbox, removeUser } from "../utils/pwa/outbox";
-import { disablePushQuietly } from "../utils/pwa/push";
+import { deleteMyAccount, getUser } from "../api/userService";
+import { disablePushQuietly, forgetPushHere } from "../utils/pwa/push";
+import { markAccountDeleted } from "../utils/user/deleteAccount";
 import i18n from "../configuration/i18n";
 import api, { refreshAccessToken } from "../api/axios";
 import { clearAccessToken, getAccessToken, setAccessToken, takeLegacyToken } from "../api/session";
@@ -142,6 +144,31 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // nothing of this user stays on the device
+  const clearDevice = async (user) => {
+    clearAccessToken();
+    localStorage.removeItem("token");
+    localStorage.removeItem("profiles");
+    forgetUser();
+    // cached accounts and transactions must not be shown to the next person,
+    // on the screen or from the device
+    queryClient.clear();
+    await clearOfflineCache();
+    if (user) await removeUser(user);
+    setCurrentUser(null);
+  };
+
+  // Deletes the account on the server (throws when it was not deleted), then clears this device.
+  const deleteAccount = async (password) => {
+    const user = cacheOwner();
+    await deleteMyAccount(password);
+    markAccountDeleted();
+    forgetPushHere();
+    // only clears the cookies: the login itself went with the account
+    api.post("/auth/logout").catch(() => { });
+    await clearDevice(user);
+  };
+
   // The server ends the refresh token and clears its cookie; the access token in memory
   // is dropped here. The local cleanup runs even when the request fails.
   const logout = async () => {
@@ -156,16 +183,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error("Error during logout:", error.response?.data || error.message);
     } finally {
-      clearAccessToken();
-      localStorage.removeItem("token");
-      localStorage.removeItem("profiles");
-      forgetUser();
-      // cached accounts and transactions must not be shown to the next person,
-      // on the screen or from the device
-      queryClient.clear();
-      await clearOfflineCache();
-      if (user) await removeUser(user);
-      setCurrentUser(null);
+      await clearDevice(user);
     }
   };
 
@@ -176,6 +194,7 @@ export const AuthProvider = ({ children }) => {
     resendDeviceCode,
     register,
     logout,
+    deleteAccount,
     checkAuthStatus,
     loading,
   };

@@ -28,10 +28,12 @@
   <meta property="og:locale" content="ar_AR" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- someone already logged in goes straight to the app (search engines have no token) -->
+  <!-- someone already logged in goes straight to the app; not from a link to #install (search
+       engines are never logged in). "authUser" is kept by src/utils/pwa/offlineAuth.js; the
+       sign-in page sends each role to its own start page -->
   <script>
     try {
-      if (localStorage.getItem("token")) window.location.replace("/user");
+      if (localStorage.getItem("authUser") && !window.location.hash) window.location.replace("/auth/login");
     } catch (e) { /* storage blocked: show the page */ }
   </script>
 
@@ -448,7 +450,8 @@
         <a href="/auth/register">إنشاء حساب</a> ·
         <a href="/auth/login">دخول</a> ·
         <a href="/help/">دليل الاستخدام</a> ·
-        <a href="https://wa.me/46762638940">الدعم على واتساب</a>
+        <a href="https://wa.me/46762638940">الدعم على واتساب</a> ·
+        <a href="/privacy/">سياسة الخصوصية</a>
       </span>
     </div>
   </footer>

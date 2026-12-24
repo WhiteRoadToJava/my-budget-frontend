@@ -10,6 +10,7 @@ import { csvFileName, transactionsCsv } from "../../../utils/export/transactions
 import { savePdfFile } from "../../../utils/projects/pdf";
 import styles from "../../../styles/pages/setting/settingPage.module.scss";
 import i18n from "../../../configuration/i18n";
+import DeleteAccountSection from "./DeleteAccountSection";
 
 // The user's data: download all the transactions as a CSV file (opens in Excel)
 const DataSection = () => {
@@ -55,7 +56,9 @@ const DataSection = () => {
         <Link to="/user/import">{i18n.t("settings.data.importLink")}</Link>
       </div>
 
-      <p className={styles.label}>{i18n.t("settings.data.deleteHint")}</p>
+      <DeleteAccountSection />
+      {/* the public page (public/privacy), outside the app; same tab, so the Android app keeps its mode */}
+      <p className={styles.label}><a href={`/privacy/#${i18n.language}`}>{i18n.t("settings.data.privacy")}</a></p>
     </section>
   );
 };

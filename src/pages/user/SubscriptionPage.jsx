@@ -8,6 +8,7 @@ import Button from "../../components/btns/Button";
 import {
   SUPPORT_WHATSAPP, USER_PAYMENT_METHODS, toPaymentRequest, validatePaymentRequest, whatsappLink,
 } from "../../utils/subscription/subscription";
+import { isAndroidApp } from "../../utils/pwa/androidApp";
 import { dateFnsLocale, toCalendarDay } from "../../utils/dates";
 import styles from "../../styles/components/admin/admin.module.scss";
 import sheet from "../../styles/components/forms/formSheet.module.scss";
@@ -72,6 +73,12 @@ const SubscriptionPage = () => {
         {info?.endsAt && <span className={styles.muted}>{i18n.t("subscription.lastDay")}</span>}
       </section>
 
+      {/* Google Play: the Android app shows the state only, with no way to pay and no link to one */}
+      {isAndroidApp() ? (
+        <section className={styles.card}>
+          <p className={styles.muted} style={{ margin: 0 }}>{i18n.t("subscription.androidRenew")}</p>
+        </section>
+      ) : (<>
       <section className={styles.card} aria-labelledby="sub-how">
         <h3 id="sub-how" className={styles.cardTitle}>{i18n.t("subscription.howToPay")}</h3>
         <p className={styles.muted} style={{ whiteSpace: "pre-line", margin: 0 }}>{i18n.t("subscription.howToPayText")}</p>
@@ -156,6 +163,7 @@ const SubscriptionPage = () => {
           </ul>
         </section>
       )}
+      </>)}
     </div>
   );
 };
