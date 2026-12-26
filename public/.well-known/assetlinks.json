@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "win.mybudget.app",
       "sha256_cert_fingerprints": [
-        "76:32:67:11:74:31:DA:BD:09:ED:6A:17:E1:A1:6D:BB:E5:F5:E3:2F:44:8D:93:CF:0B:DD:81:80:3C:D4:0F:95"
+        "76:32:67:11:74:31:DA:BD:09:ED:6A:17:E1:A1:6D:BB:E5:F5:E3:2F:44:8D:93:CF:0B:DD:81:80:3C:D4:0F:95",
+        "99:5E:64:3E:F6:A6:1D:4B:7A:B3:42:65:D6:F5:14:15:19:A3:6B:8C:BF:6C:FE:E0:FE:96:12:5A:F1:32:EA:E7"
       ]
     }
   }
